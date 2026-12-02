@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Schools: Free Study Guides | Ben Shaw, Author</title>
+<meta name="description" content="Free study guides on Bryan Blundell, Christopher Bassnett and Liverpool’s part in the slave trade, for Years 4 and 5, Years 8 and 9, and students aged 16 and over.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .intro { font-size: 1.15rem; }
+  .step-label {
+    font-variant: small-caps; letter-spacing: 0.1em; color: var(--gold);
+    font-size: 1rem; margin: 2rem 0 0.6rem; text-align: center;
+  }
+  .age-tabs { display: none; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
+  .js .age-tabs { display: flex; }
+  .age-tabs button {
+    font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; font-variant: small-caps;
+    letter-spacing: 0.06em; cursor: pointer; padding: 0.7rem 1.4rem; min-width: 11rem;
+    background: var(--parchment-dark); color: var(--navy);
+    border: 1px solid var(--rule); border-radius: 4px;
+  }
+  .age-tabs button span { display: block; font-size: 0.85rem; font-variant: normal; letter-spacing: 0; color: #6b5f49; }
+  .age-tabs button:hover { border-color: var(--gold); }
+  .age-tabs button[aria-selected="true"] { background: var(--navy); color: var(--parchment); border-color: var(--navy); }
+  .age-tabs button[aria-selected="true"] span { color: var(--gold-light); }
+  .age-tabs button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .age-panel { margin-top: 1.5rem; }
+  .js .age-panel[hidden] { display: none; }
+  .age-panel > h3 { text-align: center; margin-bottom: 0.2rem; }
+  .age-panel > .panel-note { text-align: center; color: #6b5f49; margin-top: 0; }
+
+  .guides { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem; }
+  @media (max-width: 700px) { .guides { grid-template-columns: 1fr; } }
+  .guide {
+    background: var(--parchment-dark); border: 1px solid var(--rule); border-top: 3px solid var(--gold);
+    border-radius: 4px; padding: 1.2rem 1.4rem; display: flex; flex-direction: column;
+  }
+  .guide .who { font-variant: small-caps; letter-spacing: 0.1em; color: var(--gold); font-size: 0.95rem; margin: 0; }
+  .guide h4 { font-family: 'IM Fell English', Georgia, serif; font-size: 1.45rem; color: var(--navy); margin: 0.2rem 0 0.5rem; line-height: 1.25; }
+  .guide p { margin: 0 0 0.8rem; }
+  .guide .meta { font-size: 0.95rem; color: #6b5f49; }
+  .guide .download {
+    display: inline-block; align-self: flex-start; margin-top: auto; padding: 0.55rem 1.1rem;
+    background: var(--navy); color: var(--parchment); text-decoration: none; border-radius: 3px;
+    font-variant: small-caps; letter-spacing: 0.06em;
+  }
+  .guide .download:hover { background: var(--gold); color: var(--navy-deep); }
+  .guide .extras { font-size: 0.95rem; margin: 0.9rem 0 0; padding-top: 0.7rem; border-top: 1px dotted var(--rule); }
+  .guide .extras a { white-space: normal; }
+  .small-note { font-size: 1rem; color: #6b5f49; }
+</style>
+</head>
+<body>
+<header>
+  <div class="site-title"><a href="index.html">Ben Shaw · Author</a></div>
+</header>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="the-slave-trader.html">The Book</a>
+  <a href="reviews.html">Reviews</a>
+  <a href="bryan-blundell.html">Bryan Blundell</a>
+  <a href="blue-coat.html">The Blue Coat School</a>
+  <a href="christopher-bassnett.html">Christopher Bassnett</a>
+  <a href="breeches-bible.html">The Breeches Bible</a>
+  <a href="walking-tour.html">Walking Tour</a>
+  <a href="events.html">Events</a>
+  <a href="listen.html">Listen</a>
+  <a href="in-the-news.html">In the News</a>
+  <a href="study-guides.html" class="current">For Schools</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+  <h2>For Schools: Free Study Guides</h2>
+  <p class="intro">Free, ready-to-teach study guides on Liverpool’s part in the transatlantic slave trade, told through two real people: the sea captain and merchant <a href="bryan-blundell.html">Bryan Blundell</a>, and the minister <a href="christopher-bassnett.html">Christopher Bassnett</a>, who warned Blundell’s crew about the trade in 1711.</p>
+  <p>Each guide includes teacher notes, a lesson plan, sources and activities. They are free to download, print and use in class.</p>
+
+  <p class="step-label">Choose an age group</p>
+  <div class="age-tabs" role="tablist" aria-label="Age group">
+    <button role="tab" id="tab-years-4-5" aria-controls="years-4-5" aria-selected="true">Years 4 and 5<span>Ages 8 to 10</span></button>
+    <button role="tab" id="tab-years-8-9" aria-controls="years-8-9" aria-selected="false" tabindex="-1">Years 8 and 9<span>Key Stage 3</span></button>
+    <button role="tab" id="tab-ages-16" aria-controls="ages-16" aria-selected="false" tabindex="-1">Ages 16 and over<span>A level</span></button>
+  </div>
+
+  <section class="age-panel" id="years-4-5" role="tabpanel" aria-labelledby="tab-years-4-5">
+    <h3>Years 4 and 5</h3>
+    <p class="panel-note">History (local study), RE and PSHE · Choose Blundell or Bassnett</p>
+    <div class="guides">
+      <div class="guide">
+        <p class="who">Bryan Blundell</p>
+        <h4>Bryan Blundell and Liverpool</h4>
+        <p>The true story of a Liverpool boy who went to sea, helped start a school, and made money from the slave trade. Children think about how one person can do both good and harm.</p>
+        <p class="meta">One lesson of about 50 minutes · 4 pages</p>
+        <a class="download" href="files/Years%204-5%20-%20Blundell%20-%20Bryan%20Blundell%20and%20Liverpool%20-%20Study%20Guide.pdf" target="_blank" rel="noopener">Download the guide (PDF)</a>
+      </div>
+      <div class="guide">
+        <p class="who">Christopher Bassnett</p>
+        <h4>The Captain and the Preacher</h4>
+        <p>The true story of a Liverpool sea captain and the minister who spoke to his sailors in 1711. Children think about right and wrong, speaking up, and treating everyone fairly.</p>
+        <p class="meta">One lesson of about 45 minutes · 4 pages</p>
+        <a class="download" href="files/Years%204-5%20-%20Bassnett%20-%20The%20Captain%20and%20the%20Preacher%20-%20Study%20Guide.pdf" target="_blank" rel="noopener">Download the guide (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="age-panel" id="years-8-9" role="tabpanel" aria-labelledby="tab-years-8-9">
+    <h3>Years 8 and 9</h3>
+    <p class="panel-note">Key Stage 3 History and RE · Works well for Black History Month · Choose Blundell or Bassnett</p>
+    <div class="guides">
+      <div class="guide">
+        <p class="who">Bryan Blundell</p>
+        <h4>How Should Liverpool Remember Bryan Blundell?</h4>
+        <p>A sea captain, a school founder and a slave trader. Students weigh the evidence of one Liverpool life, learn how the triangular trade worked, and decide how he should be remembered.</p>
+        <p class="meta">Two lessons · 7 pages</p>
+        <a class="download" href="files/Years%208-9%20-%20Blundell%20-%20How%20Should%20Liverpool%20Remember%20Bryan%20Blundell%20-%20Study%20Guide.pdf" target="_blank" rel="noopener">Download the guide (PDF)</a>
+        <p class="extras">You will also need: <a href="files/Years%208-9%20-%20Blundell%20-%20Printable%20Source%20Cards%20and%20Card%20Sort%20-%20Support.pdf" target="_blank" rel="noopener">printable source cards and card sort</a> (PDF, 2 pages)</p>
+      </div>
+      <div class="guide">
+        <p class="who">Christopher Bassnett</p>
+        <h4>The Sermon That Warned a Slave Trader</h4>
+        <p>A real sermon preached in Liverpool in December 1711. Students read it as a historical source, explore how people at the time thought about the slave trade, and discuss five lessons for today.</p>
+        <p class="meta">One lesson of about an hour · 6 pages</p>
+        <a class="download" href="files/Years%208-9%20-%20Bassnett%20-%20The%20Sermon%20That%20Warned%20a%20Slave%20Trader%20-%20Study%20Guide.pdf" target="_blank" rel="noopener">Download the guide (PDF)</a>
+        <p class="extras">Optional: <a href="files/Christopher%20Bassnett%20-%20A%20Seamans%20Calling.pdf" target="_blank" rel="noopener">the full sermon, transcribed with notes</a> (PDF), and <a href="bassnett-today.html">Five Lessons We Can Learn from Bassnett</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="age-panel" id="ages-16" role="tabpanel" aria-labelledby="tab-ages-16">
+    <h3>Ages 16 and over</h3>
+    <p class="panel-note">A level History · Choose Blundell or Bassnett</p>
+    <div class="guides">
+      <div class="guide">
+        <p class="who">Bryan Blundell</p>
+        <h4>Mariner, Philanthropist, Slave Trader</h4>
+        <p>Students weigh the evidence for both sides of a Liverpool life, from a ship’s journal and a voyage database to civic records, compare competing interpretations, and judge how he should be remembered.</p>
+        <p class="meta">Two lessons, with an essay for homework · 7 pages</p>
+        <a class="download" href="files/Ages%2016%20-%20Blundell%20-%20Mariner%20Philanthropist%20Slave%20Trader%20-%20Study%20Guide.pdf" target="_blank" rel="noopener">Download the guide (PDF)</a>
+      </div>
+      <div class="guide">
+        <p class="who">Christopher Bassnett</p>
+        <h4>The Preacher and the Trade</h4>
+        <p>A close reading of an unusually early criticism of the slave trade, made in the town that would become its centre. Was Bassnett an early opponent of slavery, or a cautious moralist?</p>
+        <p class="meta">Two lessons, with a third or homework · 6 pages</p>
+        <a class="download" href="files/Ages%2016%20-%20Bassnett%20-%20The%20Preacher%20and%20the%20Trade%20-%20Study%20Guide.pdf" target="_blank" rel="noopener">Download the guide (PDF)</a>
+        <p class="extras">You will also need: <a href="files/Christopher%20Bassnett%20-%20A%20Seamans%20Calling.pdf" target="_blank" rel="noopener">the full sermon, transcribed with notes</a> (PDF, 38 pages)</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="flourish">
+
+  <p class="small-note" style="text-align:center;">The guides deal with slavery, so please read the teacher notes in each one before the lesson. For questions about the guides, or to tell Ben how you used them, please <a href="contact.html">get in touch</a>.</p>
+</main>
+
+<footer>
+  <p>© 2026 Ben Shaw · <a href="contact.html">Contact the author</a></p>
+</footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.age-tabs [role="tab"]'));
+  function show(id, focus) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      var id = t.getAttribute('aria-controls');
+      show(id);
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+    });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!n) return;
+      var next = tabs[(i + n + tabs.length) % tabs.length];
+      show(next.getAttribute('aria-controls'), true);
+    });
+  });
+  var start = location.hash.slice(1);
+  show(document.getElementById(start) && /^(years-4-5|years-8-9|ages-16)$/.test(start) ? start : 'years-4-5');
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50ad4c76dd9146de8ef9f88a80dfe9ea"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
