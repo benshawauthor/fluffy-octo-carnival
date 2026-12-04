@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Five Lessons We Can Learn from Bassnett | Ben Shaw, Author</title>
 <meta name="description" content="Five lessons from Christopher Bassnett’s 1711 sermon to Bryan Blundell and the crew of the Cleveland, and why they still matter today.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261204">
 <style>
   .breadcrumb { font-size: 0.95rem; color: #6b5f49; margin-bottom: -1rem; }
   .breadcrumb a { color: #6b5f49; }
@@ -40,23 +40,16 @@
 <header>
   <div class="site-title"><a href="index.html">Ben Shaw · Author</a></div>
 </header>
-<nav>
+<nav class="mainnav" aria-label="Main">
   <a href="index.html">Home</a>
-  <a href="the-slave-trader.html">The Book</a>
-  <a href="reviews.html">Reviews</a>
-  <a href="bryan-blundell.html">Bryan Blundell</a>
-  <a href="blue-coat.html">The Blue Coat School</a>
-  <a href="christopher-bassnett.html" class="current">Christopher Bassnett</a>
-  <a href="breeches-bible.html">The Breeches Bible</a>
-  <a href="walking-tour.html">Walking Tour</a>
-  <a href="blundell-voyages/">Interactive Voyages</a>
-  <a href="blundell-liverpool/">Liverpool Then and Now</a>
+  <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">The Book</button><div class="dd-menu"><a href="the-slave-trader.html">About the Book</a><a href="reviews.html">Reviews</a><a href="in-the-news.html">In the News</a><a href="listen.html">Listen</a></div></div>
+  <div class="dd"><button type="button" class="dd-btn current" aria-expanded="false">The History</button><div class="dd-menu"><a href="bryan-blundell.html">Bryan Blundell</a><a href="blue-coat.html">The Blue Coat School</a><a href="christopher-bassnett.html">Christopher Bassnett</a><a href="bassnett-today.html" class="current" aria-current="page">Five Lessons from Bassnett</a><a href="breeches-bible.html">The Breeches Bible</a></div></div>
+  <div class="dd explore"><button type="button" class="dd-btn" aria-expanded="false">Explore</button><div class="dd-menu"><a href="blundell-voyages/">Interactive Voyages<small>Map of every voyage</small></a><a href="blundell-liverpool/">Liverpool Then and Now<small>The town he knew, and today</small></a><a href="walking-tour.html">Walking Tour<small>Self-guided walk and PDF</small></a></div></div>
   <a href="events.html">Events</a>
-  <a href="listen.html">Listen</a>
-  <a href="in-the-news.html">In the News</a>
   <a href="study-guides.html">For Schools</a>
   <a href="contact.html">Contact</a>
 </nav>
+<script>(function(){var d=document.querySelectorAll(".dd");function shut(x){d.forEach(function(e){if(e!==x){e.classList.remove("open");e.querySelector(".dd-btn").setAttribute("aria-expanded","false")}})}d.forEach(function(e){var b=e.querySelector(".dd-btn");b.addEventListener("click",function(ev){ev.stopPropagation();var o=!e.classList.contains("open");shut(e);e.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(){shut()});document.addEventListener("keydown",function(ev){if(ev.key==="Escape")shut()})})();</script>
 
 <main>
   <p class="breadcrumb"><a href="christopher-bassnett.html">Christopher Bassnett</a> › Five Lessons We Can Learn from Bassnett</p>
@@ -133,6 +126,13 @@
     <p class="note"><em>The Seaman’s Character and Calling Consider’d and Improv’d</em> (1712), a new transcription with notes by Ben Shaw. Page numbers above refer to the 1712 edition, shown in square brackets in the transcription. You can also <a href="https://archive.org/details/bim_eighteenth-century_the-seamans-character-a_bassnett-christopher_1712" target="_blank" rel="noopener">view the original 1712 pages at the Internet Archive</a>.</p>
     <p class="note"><a href="christopher-bassnett.html">Back to Christopher Bassnett</a></p>
   </div>
+
+  <section class="explore-panel" aria-label="Follow the story">
+    <p class="ex-kicker">Explore</p>
+    <h2>Follow the story</h2>
+    <p>The interactive voyages map includes a guided story of Blundell’s life, from the river to the slave trade.</p>
+    <div class="explore-cards"><a class="explore-card" href="blundell-voyages/"><img src="blundell-voyages/squall.jpg" alt="" loading="lazy"><span><b>Interactive Voyages</b>Follow Blundell across the Atlantic on an animated map, from cabin boy in 1687 to every slaving voyage his family sent out, 1718 to 1808.<em>Open the map →</em></span></a><a class="explore-card" href="blundell-liverpool/"><img src="blundell-liverpool/stnicholas.jpg" alt="" loading="lazy"><span><b>Liverpool Then and Now</b>Seventeen places in the town he knew, from St Nicholas to the Old Dock and the Bluecoat, with old pictures beside today’s.<em>Explore the town →</em></span></a></div>
+  </section>
 </main>
 
 <footer>

@@ -41,16 +41,21 @@ nav {
   padding: 0.5rem 0;
   border-bottom: 3px solid var(--gold);
 }
-nav a {
-  color: var(--parchment);
-  text-decoration: none;
-  padding: 0.4rem 0.9rem;
-  display: inline-block;
-  font-variant: small-caps;
-  letter-spacing: 0.06em;
-  font-size: 1.05rem;
-}
-nav a:hover, nav a.current { color: var(--gold-light); }
+/* Grouped menu with dropdowns */
+.mainnav{position:relative;z-index:100;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1rem .2rem}
+.mainnav>a,.mainnav .dd-btn{color:#f6f1e5;text-decoration:none;padding:.4rem .9rem;display:inline-block;font-variant:small-caps;letter-spacing:.06em;font-size:1.05rem;font-family:inherit;background:none;border:0;cursor:pointer;line-height:1.5}
+.mainnav .dd-btn::after{content:"";display:inline-block;margin-left:.4em;border:.28em solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:.18em}
+.mainnav>a:hover,.mainnav>a.current,.mainnav .dd-btn:hover,.mainnav .dd-btn.current,.mainnav .dd.open .dd-btn{color:#d4b878}
+.mainnav .dd{position:relative}
+.mainnav .dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:15rem;background:#142538;border:1px solid #b08d3e;border-top:3px solid #b08d3e;padding:.4rem 0;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.mainnav .dd:hover .dd-menu,.mainnav .dd.open .dd-menu{display:block}
+.mainnav .dd-menu a{display:block;color:#f6f1e5;text-decoration:none;padding:.45rem 1.1rem;font-size:1.02rem;letter-spacing:.02em;font-variant:normal;white-space:nowrap}
+.mainnav .dd-menu a small{display:block;font-size:.82rem;color:#c9bfa8;letter-spacing:0}
+.mainnav .dd-menu a:hover,.mainnav .dd-menu a.current{background:rgba(176,141,62,.18);color:#d4b878}
+.mainnav .explore .dd-btn{background:#b08d3e;color:#142538;border-radius:999px;margin:0 .3rem;padding:.3rem 1rem;font-weight:600}
+.mainnav .explore .dd-btn:hover,.mainnav .explore.open .dd-btn,.mainnav .explore .dd-btn.current{background:#d4b878;color:#142538}
+@media (max-width:700px){.mainnav .dd{position:static}.mainnav .dd-menu{left:.5rem;right:.5rem;transform:none;min-width:0}.mainnav .dd-menu a{white-space:normal}.mainnav>a,.mainnav .dd-btn{padding:.35rem .6rem;font-size:1rem}}
+@media (hover:none){.mainnav .dd:hover .dd-menu{display:none}.mainnav .dd.open .dd-menu{display:block}}
 
 /* Hero (home page) */
 .hero {
@@ -300,3 +305,16 @@ footer a { color: var(--gold-light); }
 @media (max-width: 600px) {
   .image-row.gallery figure { flex-basis: calc(50% - 0.5rem); }
 }
+
+/* "Explore" panels linking to the interactive pages */
+.explore-panel { margin: 2.5rem 0 1rem; padding: 1.4rem 1.5rem 1.5rem; background: var(--navy-deep); color: var(--parchment); border-top: 4px solid var(--gold); }
+.explore-panel .ex-kicker { font-variant: small-caps; letter-spacing: .1em; color: var(--gold-light); font-size: .95rem; margin: 0; }
+.explore-panel h2 { color: var(--parchment); margin: .1rem 0 .4rem; }
+.explore-panel > p { margin: 0 0 1rem; }
+.explore-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.explore-card { display: flex; flex-direction: column; background: var(--parchment); color: var(--ink); text-decoration: none; border: 1px solid var(--gold); transition: transform .15s, box-shadow .15s; }
+.explore-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.explore-card img { width: 100%; height: 150px; object-fit: cover; display: block; filter: sepia(.25); }
+.explore-card span { padding: .7rem .9rem .9rem; display: block; font-size: 1rem; line-height: 1.5; }
+.explore-card b { display: block; font-family: 'IM Fell English', serif; font-weight: normal; font-size: 1.3rem; color: var(--navy); }
+.explore-card em { display: block; margin-top: .4rem; font-style: normal; font-variant: small-caps; letter-spacing: .05em; color: var(--navy); }

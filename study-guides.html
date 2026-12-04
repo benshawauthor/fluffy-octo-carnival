@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Schools: Free Study Guides | Ben Shaw, Author</title>
 <meta name="description" content="Free study guides on Bryan Blundell, Christopher Bassnett and Liverpool’s part in the slave trade, for Years 4 and 5, Years 8 and 9, and students aged 16 and over.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261204">
 <style>
   .intro { font-size: 1.15rem; }
   .step-label {
@@ -56,23 +56,16 @@
 <header>
   <div class="site-title"><a href="index.html">Ben Shaw · Author</a></div>
 </header>
-<nav>
+<nav class="mainnav" aria-label="Main">
   <a href="index.html">Home</a>
-  <a href="the-slave-trader.html">The Book</a>
-  <a href="reviews.html">Reviews</a>
-  <a href="bryan-blundell.html">Bryan Blundell</a>
-  <a href="blue-coat.html">The Blue Coat School</a>
-  <a href="christopher-bassnett.html">Christopher Bassnett</a>
-  <a href="breeches-bible.html">The Breeches Bible</a>
-  <a href="walking-tour.html">Walking Tour</a>
-  <a href="blundell-voyages/">Interactive Voyages</a>
-  <a href="blundell-liverpool/">Liverpool Then and Now</a>
+  <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">The Book</button><div class="dd-menu"><a href="the-slave-trader.html">About the Book</a><a href="reviews.html">Reviews</a><a href="in-the-news.html">In the News</a><a href="listen.html">Listen</a></div></div>
+  <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">The History</button><div class="dd-menu"><a href="bryan-blundell.html">Bryan Blundell</a><a href="blue-coat.html">The Blue Coat School</a><a href="christopher-bassnett.html">Christopher Bassnett</a><a href="bassnett-today.html">Five Lessons from Bassnett</a><a href="breeches-bible.html">The Breeches Bible</a></div></div>
+  <div class="dd explore"><button type="button" class="dd-btn" aria-expanded="false">Explore</button><div class="dd-menu"><a href="blundell-voyages/">Interactive Voyages<small>Map of every voyage</small></a><a href="blundell-liverpool/">Liverpool Then and Now<small>The town he knew, and today</small></a><a href="walking-tour.html">Walking Tour<small>Self-guided walk and PDF</small></a></div></div>
   <a href="events.html">Events</a>
-  <a href="listen.html">Listen</a>
-  <a href="in-the-news.html">In the News</a>
-  <a href="study-guides.html" class="current">For Schools</a>
+  <a href="study-guides.html" class="current" aria-current="page">For Schools</a>
   <a href="contact.html">Contact</a>
 </nav>
+<script>(function(){var d=document.querySelectorAll(".dd");function shut(x){d.forEach(function(e){if(e!==x){e.classList.remove("open");e.querySelector(".dd-btn").setAttribute("aria-expanded","false")}})}d.forEach(function(e){var b=e.querySelector(".dd-btn");b.addEventListener("click",function(ev){ev.stopPropagation();var o=!e.classList.contains("open");shut(e);e.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(){shut()});document.addEventListener("keydown",function(ev){if(ev.key==="Escape")shut()})})();</script>
 
 <main>
   <h2>For Schools: Free Study Guides</h2>
@@ -155,6 +148,13 @@
   <hr class="flourish">
 
   <p class="small-note" style="text-align:center;">The guides deal with slavery, so please read the teacher notes in each one before the lesson. For questions about the guides, or to tell Ben how you used them, please <a href="contact.html">get in touch</a>.</p>
+
+  <section class="explore-panel" aria-label="Interactive resources">
+    <p class="ex-kicker">For the classroom</p>
+    <h2>Interactive resources</h2>
+    <p>Both pages work on a whiteboard, laptop or phone and suit the study guides above: the guided story is a ready-made lesson starter.</p>
+    <div class="explore-cards"><a class="explore-card" href="blundell-voyages/"><img src="blundell-voyages/squall.jpg" alt="" loading="lazy"><span><b>Interactive Voyages</b>Follow Blundell across the Atlantic on an animated map, from cabin boy in 1687 to every slaving voyage his family sent out, 1718 to 1808.<em>Open the map →</em></span></a><a class="explore-card" href="blundell-liverpool/"><img src="blundell-liverpool/stnicholas.jpg" alt="" loading="lazy"><span><b>Liverpool Then and Now</b>Seventeen places in the town he knew, from St Nicholas to the Old Dock and the Bluecoat, with old pictures beside today’s.<em>Explore the town →</em></span></a><a class="explore-card" href="walking-tour.html"><img src="blundell-liverpool/bluecoat.jpg" alt="" loading="lazy"><span><b>The Walking Tour</b>A self-guided walk through Blundell’s Liverpool, with a printable guide to take with you.<em>Plan the walk →</em></span></a></div>
+  </section>
 </main>
 
 <footer>
