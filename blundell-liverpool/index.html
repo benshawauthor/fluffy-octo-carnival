@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blundell’s Liverpool, Then and Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: grave, archival, a walk through a town that has gone.
+   IDEA: an engraved town plan of about 1725 with a guidebook beside it.
+   PICTURE: the plan fills the screen; numbered pins take you from St Nicholas round the town and back.
+   COLOUR and TYPE: parchment and iron-gall ink, gold for today. IM Fell English titles, Libre Caslon text.
+   LAYOUT: plan left, guidebook right; stacks on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#efe5cd,#10171c);--paper:light-dark(#f6eedb,#172129);--ink:light-dark(#2a2016,#e8dfca);--soft:light-dark(#6b5a43,#a99b82);
+ --line:light-dark(#cdbb94,#33414b);--land:light-dark(#e2d1a8,#26343d);--landedge:light-dark(#7a6440,#7d8f99);--sea:light-dark(#f3ead4,#121c23);
+ --route:light-dark(#1f3b57,#9cc0de);--gold:light-dark(#9a7a32,#d0b46a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Caslon Text",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:12px max(2vw,14px) 10px;border-bottom:1px solid var(--line);flex:none}
+.top h1{font-size:clamp(28px,2.8vw,40px)}
+.top .sub{color:var(--soft);font-size:13.5px;margin-top:3px}
+.top nav{margin-left:auto}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px dashed var(--line);border-radius:999px;color:inherit;text-decoration:none;font-size:14px}
+</style>
+<header class="top">
+ <div>
+  <h1>Blundell’s Liverpool, then and now</h1>
+  <div class="sub">The town Bryan Blundell grew up in, governed and helped to build, and what stands there today. From Ben Shaw’s <i>The Slave Trader</i>.</div>
+ </div>
+ <nav><a id="voyLink" href="../blundell-voyages/">Bryan Blundell’s voyages</a></nav>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 420px;flex:1;min-height:520px}
+.mapwrap{position:relative;background:var(--sea);overflow:hidden;border-right:1px solid var(--line)}
+.mapwrap svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
+.key{position:absolute;left:12px;bottom:10px;background:color-mix(in srgb,var(--paper) 88%,transparent);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;max-width:min(380px,75%)}
+.ocean{font-family:"IM Fell English",serif;font-style:italic;fill:var(--soft);letter-spacing:.3em;text-anchor:middle;pointer-events:none}
+.cont{font-family:"IM Fell English",serif;fill:var(--soft);opacity:.75;letter-spacing:.25em;text-anchor:middle;pointer-events:none}
+.plabel{fill:var(--soft);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+@media (max-width:900px){body{height:auto}.stage{grid-template-columns:1fr;flex:none}.mapwrap{height:64vh;border-right:0}#panel{max-height:none}}
+</style>
+<main class="stage">
+ <div class="mapwrap" id="mapwrap">
+  <svg id="liv" role="img" aria-label="Illustrative plan of Liverpool about 1725 with numbered places"></svg>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Show whole plan" style="font-size:15px">⤢</button></div>
+  <div class="key">Plan of the town about 1725, drawn for illustration. Solid shore: about 1725. Dashed blue: today’s waterfront; places beyond the old shore stand on land reclaimed later. Dashed circles: position approximate.</div>
+ </div>
+
+<style>
+#panel{overflow-y:auto;background:var(--paper);padding:20px 22px 40px;min-height:0}
+.stage>#panel{max-height:100%}
+#panel h3{font-size:30px;margin:0}
+.subt{color:var(--soft);font-style:italic;margin:2px 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.links a{display:inline-flex;align-items:center;min-height:38px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--route);text-decoration:none;font-size:14px}
+.nav2{display:flex;gap:8px;margin:0 0 14px}
+.nav2 button{flex:1;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:14px}
+.step{font-size:13px;color:var(--soft)}
+.lbl{font-family:"IM Fell English",serif;font-size:20px;display:block;margin:16px 0 6px}
+figure{margin:0 0 8px}
+figure img{width:100%;display:block;border-radius:3px;background:var(--line);aspect-ratio:3/2;object-fit:cover}
+figure.old img{filter:sepia(.35) contrast(1.02)}
+figure img.tall{aspect-ratio:auto;max-height:440px;object-fit:contain;background:none}
+figcaption{font-size:13px;color:var(--soft);font-style:italic;margin-top:5px}
+.now{border-left:3px solid var(--gold);padding-left:10px}
+.list{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
+.list li button{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;cursor:pointer;font-size:14px}
+.list li button[aria-current=true]{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.list .n{color:var(--soft);font-variant-numeric:tabular-nums}
+.list .s{display:block;color:var(--soft);font-size:12.5px}
+.small{font-size:13px;color:var(--soft)}
+</style>
+ <aside id="panel" aria-live="polite"></aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+/* Address of the voyages page on your site. Change this if you put it somewhere else. */
+document.getElementById('voyLink').href='../blundell-voyages/';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const site=Object.fromEntries(SITES.map(s=>[s.id,s]));
+const N=SITES.length;
+let sel='stnicholas';
+try{const h=location.hash.slice(1); if(site[h]) sel=h}catch(e){}
+
+/* ---------- Plan ---------- */
+const liv=d3.select('#liv'); let lproj,gL,zL;
+function compass(g,x,y){
+  const c=g.append('g').attr('transform',`translate(${x},${y})`).attr('opacity',.55).attr('pointer-events','none');
+  c.append('circle').attr('r',38).attr('fill','none').attr('stroke','var(--landedge)');
+  c.append('circle').attr('r',30).attr('fill','none').attr('stroke','var(--landedge)').attr('stroke-dasharray','1 3');
+  for(let i=0;i<8;i++){const L=i%2?22:44;c.append('path').attr('d',`M0,${-L}L5,0L0,${L*.1}L-5,0Z`).attr('fill',i%2?'var(--land)':'var(--landedge)').attr('stroke','var(--landedge)').attr('stroke-width',.6).attr('transform',`rotate(${i*45})`)}
+  c.append('text').attr('y',-48).attr('text-anchor','middle').attr('font-family','IM Fell English').attr('font-size',14).attr('fill','var(--ink)').text('N');
+}
+function drawLiv(){
+  const r=$('#mapwrap').getBoundingClientRect(); const w=r.width,h=r.height;
+  lproj=d3.geoMercator().fitExtent([[24,24],[w-70,h-30]],{type:'MultiPoint',coordinates:[[-3.0005,53.3975],[-2.9715,53.4140]]});
+  const X=d=>lproj(d)[0], Y=d=>lproj(d)[1];
+  const lp=d3.line().curve(d3.curveCatmullRom.alpha(.5)).x(X).y(Y), ls=d3.line().x(X).y(Y);
+  const t0=gL?d3.zoomTransform(liv.node()):d3.zoomIdentity;
+  liv.selectAll('*').remove(); gL=liv.append('g');
+  gL.append('rect').attr('x',-w).attr('y',-h).attr('width',w*3).attr('height',h*3).attr('fill','var(--land)').attr('opacity',.55);
+  [[10,.10],[6,.16],[3,.28]].forEach(([sw,o])=>gL.append('path').attr('d',lp(TOWN.river1725)).attr('fill','none').attr('stroke','var(--landedge)').attr('stroke-width',sw).attr('opacity',o));
+  gL.append('path').attr('d',ls([[-3.02,53.416],...TOWN.river1725,[-3.02,53.397]])+'Z').attr('fill','var(--sea)').attr('stroke','var(--landedge)').attr('stroke-width',1.2);
+  gL.append('path').attr('d',lp(TOWN.riverNow)).attr('fill','none').attr('stroke','var(--route)').attr('stroke-width',1.6).attr('stroke-dasharray','6 5').attr('opacity',.7);
+  gL.append('path').attr('d',lp(TOWN.pool)).attr('fill','none').attr('stroke','var(--sea)').attr('stroke-width',13).attr('stroke-linecap','round');
+  gL.append('path').attr('d',lp(TOWN.pool)).attr('fill','none').attr('stroke','var(--landedge)').attr('stroke-width',.8).attr('stroke-dasharray','2 3');
+  gL.append('path').attr('d',ls(TOWN.dock)+'Z').attr('fill','var(--sea)').attr('stroke','var(--ink)').attr('stroke-width',1.4);
+  const sg=gL.append('g');
+  TOWN.streets.forEach(([n,pts])=>{
+    sg.append('path').attr('d',lp(pts)).attr('fill','none').attr('stroke','var(--paper)').attr('stroke-width',7).attr('stroke-linecap','round');
+    sg.append('path').attr('d',lp(pts)).attr('fill','none').attr('stroke','var(--landedge)').attr('stroke-width',.8).attr('opacity',.8);
+  });
+  TOWN.streets.forEach(([n,pts])=>{
+    const a=lproj(pts[0]),b=lproj(pts[pts.length-1]); let ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI; if(ang>90)ang-=180; if(ang<-90)ang+=180;
+    const m=lproj(pts[Math.floor((pts.length-1)/2)]), m2=lproj(pts[Math.ceil((pts.length-1)/2)]);
+    sg.append('text').attr('transform',`translate(${(m[0]+m2[0])/2},${(m[1]+m2[1])/2+(['School Lane','Church St'].includes(n)?15:-6)}) rotate(${ang})`).attr('text-anchor','middle').attr('font-size',11).attr('font-style','italic').attr('class','plabel').text(n);
+  });
+  const T=(t,ll,s,c)=>{const [x,y]=lproj(ll);gL.append('text').attr('x',x).attr('y',y).attr('font-size',s).attr('class',c).text(t)};
+  T('THE RIVER MERSEY',[-2.99905,53.4005],15,'ocean'); T('The Pool',[-2.9832,53.4082],12,'cont'); T('LIVERPOOL',[-2.9790,53.4022],20,'cont');
+  compass(liv.append('g'),w-110,h-100);
+  const pins=gL.append('g');
+  SITES.forEach((s,i)=>{ if(s.same) return;
+    const [x,y]=lproj(s.at); const on=sel===s.id||site[sel].same===s.id;
+    const lab=s.id==='stnicholas'?`1 · ${N}`:String(i+1);
+    const g=pins.append('g').attr('transform',`translate(${x},${y})`).style('cursor','pointer').attr('tabindex',0).attr('role','button').attr('aria-label',s.name)
+      .on('click',()=>select(s.id)).on('keydown',e=>{if(e.key==='Enter')select(s.id)});
+    const rr=(on?14:11)+(lab.length>2?5:0);
+    g.append('circle').attr('r',rr).attr('fill',s.today?'var(--gold)':(on?'var(--ink)':'var(--paper)')).attr('stroke',s.today?'var(--gold)':'var(--ink)').attr('stroke-width',1.5).attr('stroke-dasharray',s.approx?'3 2':null);
+    g.append('text').attr('text-anchor','middle').attr('dy',4).attr('font-size',on?13:11.5).attr('font-weight',700).attr('fill',on||s.today?'var(--bg)':'var(--ink)').text(lab);
+    g.append('title').text(s.name);
+  });
+  zL=d3.zoom().scaleExtent([1,6]).translateExtent([[-w*.4,-h*.4],[w*1.4,h*1.4]]).on('zoom',e=>gL.attr('transform',e.transform));
+  liv.call(zL).on('dblclick.zoom',null); liv.call(zL.transform,t0);
+}
+$('#zin').onclick=()=>liv.transition().duration(300).call(zL.scaleBy,1.6);
+$('#zout').onclick=()=>liv.transition().duration(300).call(zL.scaleBy,1/1.6);
+$('#zreset').onclick=()=>liv.transition().duration(400).call(zL.transform,d3.zoomIdentity);
+
+/* ---------- Guidebook ---------- */
+const COMMONS=n=>`https://commons.wikimedia.org/wiki/Special:FilePath/${n}?width=900`;
+const FILEPAGE=n=>`https://commons.wikimedia.org/wiki/File:${n}`;
+function fig(img,cap,credit,old,tall){
+  if(!img) return '';
+  const remote=img[0]==='@', src=remote?COMMONS(img.slice(1)):`img/${img}.jpg`;
+  const cr=credit?` <span>(${remote?`<a href="${FILEPAGE(img.slice(1))}" target="_blank" rel="noopener">${esc(credit)}</a>`:esc(credit)})</span>`:'';
+  return `<figure class="${old?'old':''}"><img src="${src}" alt="${esc(cap)}" loading="lazy" ${tall?'class="tall"':''} onerror="this.closest('figure').remove()"><figcaption>${esc(cap)}${cr}</figcaption></figure>`;
+}
+function panel(){
+  const s=site[sel], i=SITES.indexOf(s);
+  const links=[...s.links,['Google Maps',`https://www.google.com/maps/search/?api=1&query=${s.at[1]},${s.at[0]}`]];
+  $('#panel').innerHTML=`<div class="step">Stop ${i+1} of ${N}</div>
+  <h3>${esc(s.name)}</h3><div class="subt">${esc(s.sub)}</div>
+  <div class="nav2"><button data-go="${SITES[(i-1+N)%N].id}">Previous place</button><button data-go="${SITES[(i+1)%N].id}">Next place</button></div>
+  <div class="links">${links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>
+  ${s.then?`<span class="lbl">Then</span>${fig(s.thenImg,s.thenCap,s.thenCredit,true,s.tall)}<p>${esc(s.then)}</p>${fig(s.midImg,s.midCap,null,true)}`:''}
+  <span class="lbl">Today</span>${fig(s.nowImg,s.nowCap,s.nowCredit,false)}<p class="now">${esc(s.now)}</p>
+  ${s.approx?'<p class="small">Position on the plan is approximate.</p>':''}
+  <ul class="list">${SITES.map((v,j)=>`<li><button data-go="${v.id}" aria-current="${v.id===sel}"><span class="n">${j+1}</span><span>${esc(v.name)}<span class="s">${esc(v.sub)}</span></span></button></li>`).join('')}</ul>
+  <p class="small" style="margin-top:14px">Old pictures are public domain and appear in The Slave Trader. Today’s photographs are from Wikimedia Commons and are credited to their photographers.</p>`;
+  $('#panel').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(b.dataset.go));
+}
+function select(id){
+  sel=id; drawLiv(); panel(); $('#panel').scrollTop=0;
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const i=SITES.indexOf(site[sel]);
+  if(e.key==='ArrowRight')select(SITES[(i+1)%N].id); if(e.key==='ArrowLeft')select(SITES[(i-1+N)%N].id)});
+
+const ro=new ResizeObserver(()=>drawLiv()); ro.observe($('#mapwrap'));
+drawLiv(); panel();
+}
+</script>
+</body>
+</html>
