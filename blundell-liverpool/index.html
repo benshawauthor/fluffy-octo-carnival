@@ -41,12 +41,14 @@ button{font:inherit;color:inherit}
   <h1>Blundell’s Liverpool, then and now</h1>
   <div class="sub">The town Bryan Blundell grew up in, governed and helped to build, and what stands there today. From Ben Shaw’s <i>The Slave Trader</i>.</div>
  </div>
- <nav><a id="voyLink" href="../blundell-voyages/">Bryan Blundell’s voyages</a></nav>
+ <nav><a href="../walking-tour.html">The walking tour</a> <a id="voyLink" href="../blundell-voyages/">Bryan Blundell’s voyages</a></nav>
 </header>
 
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 420px;flex:1;min-height:520px}
-.mapwrap{position:relative;background:var(--sea);overflow:hidden;border-right:1px solid var(--line)}
+.left{display:grid;grid-template-rows:auto minmax(0,1fr);border-right:1px solid var(--line);min-height:0}
+.vnav{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--paper);border-bottom:1px solid var(--line)}.vnav button{flex:none;min-height:38px;padding:4px 14px;border:1px solid var(--gold);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}.vnav button:hover{background:var(--gold);color:#fff}.vnav .lab{flex:1;min-width:0;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vnav .lab small{display:block;font-size:12px;color:var(--soft);letter-spacing:.04em}@media (max-width:520px){.vnav button{padding:4px 10px;font-size:14px}.vnav .lab{font-size:14px}}
+.mapwrap{position:relative;background:var(--sea);overflow:hidden}
 .mapwrap svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
@@ -54,13 +56,16 @@ button{font:inherit;color:inherit}
 .ocean{font-family:"IM Fell English",serif;font-style:italic;fill:var(--soft);letter-spacing:.3em;text-anchor:middle;pointer-events:none}
 .cont{font-family:"IM Fell English",serif;fill:var(--soft);opacity:.75;letter-spacing:.25em;text-anchor:middle;pointer-events:none}
 .plabel{fill:var(--soft);paint-order:stroke;stroke:var(--land);stroke-width:3px}
-@media (max-width:900px){body{height:auto}.stage{grid-template-columns:1fr;flex:none}.mapwrap{height:64vh;border-right:0}#panel{max-height:none}}
+@media (max-width:900px){.key{font-size:12px;padding:5px 8px}.key .long{display:none}body{height:auto}.stage{grid-template-columns:1fr;flex:none}.left{border-right:0}.mapwrap{height:64vh}#panel{max-height:none}}
 </style>
 <main class="stage">
+ <div class="left">
+ <div class="vnav" id="vnav"><button id="vprev">‹ Previous</button><div class="lab" id="vlab" aria-live="polite"></div><button id="vnext">Next ›</button></div>
  <div class="mapwrap" id="mapwrap">
   <svg id="liv" role="img" aria-label="Illustrative plan of Liverpool about 1725 with numbered places"></svg>
   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Show whole plan" style="font-size:15px">⤢</button></div>
-  <div class="key">Plan of the town about 1725, drawn for illustration. Solid shore: about 1725. Dashed blue: today’s waterfront; places beyond the old shore stand on land reclaimed later. Dashed circles: position approximate.</div>
+  <div class="key"><span class="long">Plan of the town about 1725, drawn for illustration. Solid shore: about 1725. Dashed blue: today’s waterfront; places beyond the old shore stand on land reclaimed later. Dashed circles: position approximate. </span><span style="color:var(--gold)">Gold dashes</span>: the walking tour, stops 1 to 8, with places along the way (3a, 4a…).</div>
+ </div>
  </div>
 
 <style>
@@ -86,6 +91,8 @@ figcaption{font-size:13px;color:var(--soft);font-style:italic;margin-top:5px}
 .list .n{color:var(--soft);font-variant-numeric:tabular-nums}
 .list .s{display:block;color:var(--soft);font-size:12.5px}
 .small{font-size:13px;color:var(--soft)}
+.dir{background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:6px;padding:8px 11px;font-size:15px;margin:0 0 14px}
+.list li.m button{font-weight:600}.list li.a button{padding-left:22px;font-size:13.5px}.list li.m .n{color:var(--ink)}
 </style>
  <aside id="panel" aria-live="polite"></aside>
 </main>
@@ -101,6 +108,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const site=Object.fromEntries(SITES.map(s=>[s.id,s]));
 const N=SITES.length;
+const isMain=s=>/^\d+$/.test(s.stop);
+const MAINS=SITES.filter(isMain).length;
+const where=s=>isMain(s)?`Walking tour · stop ${s.stop} of ${MAINS}`:`Along the way · ${s.stop}, between stops ${parseInt(s.stop)} and ${parseInt(s.stop)+1}`;
 let sel='stnicholas';
 try{const h=location.hash.slice(1); if(site[h]) sel=h}catch(e){}
 
@@ -140,15 +150,17 @@ function drawLiv(){
   const T=(t,ll,s,c)=>{const [x,y]=lproj(ll);gL.append('text').attr('x',x).attr('y',y).attr('font-size',s).attr('class',c).text(t)};
   T('THE RIVER MERSEY',[-2.99905,53.4005],15,'ocean'); T('The Pool',[-2.9832,53.4082],12,'cont'); T('LIVERPOOL',[-2.9790,53.4022],20,'cont');
   compass(liv.append('g'),w-110,h-100);
+  const rt=SITES.map(s=>s.at);
+  gL.append('path').attr('d',d3.line().curve(d3.curveCatmullRom.alpha(.5)).x(X).y(Y)(rt)).attr('fill','none').attr('stroke','var(--gold)').attr('stroke-width',3).attr('stroke-dasharray','2 6').attr('stroke-linecap','round').attr('opacity',.9);
   const pins=gL.append('g');
-  SITES.forEach((s,i)=>{ if(s.same) return;
+  [...SITES].sort((a,b)=>isMain(a)-isMain(b)).forEach(s=>{ if(s.same) return;
     const [x,y]=lproj(s.at); const on=sel===s.id||site[sel].same===s.id;
-    const lab=s.id==='stnicholas'?`1 · ${N}`:String(i+1);
+    const lab=s.id==='stnicholas'?`1 · 8`:s.stop;
     const g=pins.append('g').attr('transform',`translate(${x},${y})`).style('cursor','pointer').attr('tabindex',0).attr('role','button').attr('aria-label',s.name)
       .on('click',()=>select(s.id)).on('keydown',e=>{if(e.key==='Enter')select(s.id)});
-    const rr=(on?14:11)+(lab.length>2?5:0);
+    const rr=(isMain(s)?(on?15:12.5):(on?13:10))+(lab.length>2?5:0);
     g.append('circle').attr('r',rr).attr('fill',s.today?'var(--gold)':(on?'var(--ink)':'var(--paper)')).attr('stroke',s.today?'var(--gold)':'var(--ink)').attr('stroke-width',1.5).attr('stroke-dasharray',s.approx?'3 2':null);
-    g.append('text').attr('text-anchor','middle').attr('dy',4).attr('font-size',on?13:11.5).attr('font-weight',700).attr('fill',on||s.today?'var(--bg)':'var(--ink)').text(lab);
+    g.append('text').attr('text-anchor','middle').attr('dy',4).attr('font-size',isMain(s)?(on?13.5:12):(on?12:10.5)).attr('font-weight',isMain(s)?700:600).attr('fill',on||s.today?'var(--bg)':'var(--ink)').text(lab);
     g.append('title').text(s.name);
   });
   zL=d3.zoom().scaleExtent([1,6]).translateExtent([[-w*.4,-h*.4],[w*1.4,h*1.4]]).on('zoom',e=>gL.attr('transform',e.transform));
@@ -170,26 +182,33 @@ function fig(img,cap,credit,old,tall){
 function panel(){
   const s=site[sel], i=SITES.indexOf(s);
   const links=[...s.links,['Google Maps',`https://www.google.com/maps/search/?api=1&query=${s.at[1]},${s.at[0]}`]];
-  $('#panel').innerHTML=`<div class="step">Stop ${i+1} of ${N}</div>
+  $('#panel').innerHTML=`<div class="step">${esc(where(s))}${s.walk?' · '+esc(s.walk)+' walk from the last stop':''}</div>
   <h3>${esc(s.name)}</h3><div class="subt">${esc(s.sub)}</div>
+  ${s.dir?`<p class="dir"><b>Getting there.</b> ${esc(s.dir)}</p>`:''}
   <div class="nav2"><button data-go="${SITES[(i-1+N)%N].id}">Previous place</button><button data-go="${SITES[(i+1)%N].id}">Next place</button></div>
   <div class="links">${links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>
   ${s.then?`<span class="lbl">Then</span>${fig(s.thenImg,s.thenCap,s.thenCredit,true,s.tall)}<p>${esc(s.then)}</p>${fig(s.midImg,s.midCap,null,true)}`:''}
   <span class="lbl">Today</span>${fig(s.nowImg,s.nowCap,s.nowCredit,false)}<p class="now">${esc(s.now)}</p>
   ${s.approx?'<p class="small">Position on the plan is approximate.</p>':''}
-  <ul class="list">${SITES.map((v,j)=>`<li><button data-go="${v.id}" aria-current="${v.id===sel}"><span class="n">${j+1}</span><span>${esc(v.name)}<span class="s">${esc(v.sub)}</span></span></button></li>`).join('')}</ul>
-  <p class="small" style="margin-top:14px">Old pictures are public domain and appear in The Slave Trader. Today’s photographs are from Wikimedia Commons and are credited to their photographers.</p>`;
+  <span class="lbl" style="margin-top:22px">The walk</span>
+  <ul class="list">${SITES.map((v,j)=>`<li class="${isMain(v)?'m':'a'}"><button data-go="${v.id}" aria-current="${v.id===sel}"><span class="n">${v.stop}</span><span>${esc(v.name)}<span class="s">${esc(v.sub)}</span></span></button></li>`).join('')}</ul>
+  <p class="small" style="margin-top:14px">Old pictures are public domain and appear in The Slave Trader. Today’s photographs are from Wikimedia Commons and are credited to their photographers.</p>
+  <p class="small">The plan shows the town about 1725 and is drawn for illustration. The solid shore is the river’s edge then; the dashed blue line is today’s waterfront. Dashed circles mark approximate positions.</p>
+  <p class="small">The order follows Ben’s walk <a href="../walking-tour.html">In the Footsteps of Bryan Blundell</a>: about one and a half hours, roughly two miles, starting and ending at St Nicholas. <a href="../files/In%20The%20Footsteps%20of%20Bryan%20Blundell%20-%20Walking%20Tour.pdf">Download the printable guide (PDF)</a>.</p>`;
   $('#panel').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(b.dataset.go));
 }
+function updateNav(){const s=site[sel];$('#vlab').innerHTML=`<small>${isMain(s)?`WALKING TOUR · STOP ${s.stop} OF ${MAINS}`:`ALONG THE WAY · ${s.stop}`}</small>${esc(s.name)}`}
+const step=d=>{const i=SITES.indexOf(site[sel]);select(SITES[(i+d+N)%N].id)};
+$('#vprev').onclick=()=>step(-1); $('#vnext').onclick=()=>step(1);
 function select(id){
-  sel=id; drawLiv(); panel(); $('#panel').scrollTop=0;
+  sel=id; drawLiv(); panel(); updateNav(); $('#panel').scrollTop=0;
   try{history.replaceState(null,'','#'+id)}catch(e){}
 }
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const i=SITES.indexOf(site[sel]);
   if(e.key==='ArrowRight')select(SITES[(i+1)%N].id); if(e.key==='ArrowLeft')select(SITES[(i-1+N)%N].id)});
 
 const ro=new ResizeObserver(()=>drawLiv()); ro.observe($('#mapwrap'));
-drawLiv(); panel();
+drawLiv(); panel(); updateNav();
 }
 </script>
 </body>
