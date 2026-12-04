@@ -64,7 +64,7 @@ button{font:inherit;color:inherit}
  <div class="mapwrap" id="mapwrap">
   <svg id="liv" role="img" aria-label="Illustrative plan of Liverpool about 1725 with numbered places"></svg>
   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Show whole plan" style="font-size:15px">⤢</button></div>
-  <div class="key"><span class="long">Plan of the town about 1725, drawn for illustration. Solid shore: about 1725. Dashed blue: today’s waterfront; places beyond the old shore stand on land reclaimed later. Dashed circles: position approximate. </span><span style="color:var(--gold)">Gold dashes</span>: the walking tour, stops 1 to 8, with places along the way (3a, 4a…).</div>
+  <div class="key"><span class="long">Plan of the town about 1725, drawn for illustration. Solid shore: about 1725. Dashed blue: today’s waterfront; places beyond the old shore stand on land reclaimed later. Dashed circles: position approximate. </span><span style="color:var(--gold)">Gold dashes</span>: a walking loop, 1 to 17, starting and ending at St Nicholas.</div>
  </div>
  </div>
 
@@ -92,13 +92,13 @@ figcaption{font-size:13px;color:var(--soft);font-style:italic;margin-top:5px}
 .list .s{display:block;color:var(--soft);font-size:12.5px}
 .small{font-size:13px;color:var(--soft)}
 .dir{background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:6px;padding:8px 11px;font-size:15px;margin:0 0 14px}
-.list li.m button{font-weight:600}.list li.a button{padding-left:22px;font-size:13.5px}.list li.m .n{color:var(--ink)}
+
 </style>
  <aside id="panel" aria-live="polite"></aside>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="data.js?v=20261204"></script>
+<script src="data.js?v=20261204b"></script>
 <script>
 {
 /* Address of the voyages page on your site. Change this if you put it somewhere else. */
@@ -108,9 +108,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const site=Object.fromEntries(SITES.map(s=>[s.id,s]));
 const N=SITES.length;
-const isMain=s=>/^\d+$/.test(s.stop);
-const MAINS=SITES.filter(isMain).length;
-const where=s=>isMain(s)?`Walking tour · stop ${s.stop} of ${MAINS}`:`Along the way · ${s.stop}, between stops ${parseInt(s.stop)} and ${parseInt(s.stop)+1}`;
+const num=s=>SITES.indexOf(s)+1;
+const where=s=>`Stop ${num(s)} of ${N}`;
 let sel='stnicholas';
 try{const h=location.hash.slice(1); if(site[h]) sel=h}catch(e){}
 
@@ -153,14 +152,14 @@ function drawLiv(){
   const rt=SITES.map(s=>s.at);
   gL.append('path').attr('d',d3.line().curve(d3.curveCatmullRom.alpha(.5)).x(X).y(Y)(rt)).attr('fill','none').attr('stroke','var(--gold)').attr('stroke-width',3).attr('stroke-dasharray','2 6').attr('stroke-linecap','round').attr('opacity',.9);
   const pins=gL.append('g');
-  [...SITES].sort((a,b)=>isMain(a)-isMain(b)).forEach(s=>{ if(s.same) return;
+  SITES.forEach(s=>{ if(s.same) return;
     const [x,y]=lproj(s.at); const on=sel===s.id||site[sel].same===s.id;
-    const lab=s.id==='stnicholas'?`1 · 8`:s.stop;
+    const lab=s.id==='stnicholas'?`1 · ${N}`:String(num(s));
     const g=pins.append('g').attr('transform',`translate(${x},${y})`).style('cursor','pointer').attr('tabindex',0).attr('role','button').attr('aria-label',s.name)
       .on('click',()=>select(s.id)).on('keydown',e=>{if(e.key==='Enter')select(s.id)});
-    const rr=(isMain(s)?(on?15:12.5):(on?13:10))+(lab.length>2?5:0);
+    const rr=(on?14:11)+(lab.length>2?5:0);
     g.append('circle').attr('r',rr).attr('fill',s.today?'var(--gold)':(on?'var(--ink)':'var(--paper)')).attr('stroke',s.today?'var(--gold)':'var(--ink)').attr('stroke-width',1.5).attr('stroke-dasharray',s.approx?'3 2':null);
-    g.append('text').attr('text-anchor','middle').attr('dy',4).attr('font-size',isMain(s)?(on?13.5:12):(on?12:10.5)).attr('font-weight',isMain(s)?700:600).attr('fill',on||s.today?'var(--bg)':'var(--ink)').text(lab);
+    g.append('text').attr('text-anchor','middle').attr('dy',4).attr('font-size',on?13:11.5).attr('font-weight',700).attr('fill',on||s.today?'var(--bg)':'var(--ink)').text(lab);
     g.append('title').text(s.name);
   });
   zL=d3.zoom().scaleExtent([1,6]).translateExtent([[-w*.4,-h*.4],[w*1.4,h*1.4]]).on('zoom',e=>gL.attr('transform',e.transform));
@@ -182,7 +181,7 @@ function fig(img,cap,credit,old,tall){
 function panel(){
   const s=site[sel], i=SITES.indexOf(s);
   const links=[...s.links,['Google Maps',`https://www.google.com/maps/search/?api=1&query=${s.at[1]},${s.at[0]}`]];
-  $('#panel').innerHTML=`<div class="step">${esc(where(s))}${s.walk?' · '+esc(s.walk)+' walk from the last stop':''}</div>
+  $('#panel').innerHTML=`<div class="step">${esc(where(s))}</div>
   <h3>${esc(s.name)}</h3><div class="subt">${esc(s.sub)}</div>
   ${s.dir?`<p class="dir"><b>Getting there.</b> ${esc(s.dir)}</p>`:''}
   <div class="nav2"><button data-go="${SITES[(i-1+N)%N].id}">Previous place</button><button data-go="${SITES[(i+1)%N].id}">Next place</button></div>
@@ -191,13 +190,13 @@ function panel(){
   <span class="lbl">Today</span>${fig(s.nowImg,s.nowCap,s.nowCredit,false)}<p class="now">${esc(s.now)}</p>
   ${s.approx?'<p class="small">Position on the plan is approximate.</p>':''}
   <span class="lbl" style="margin-top:22px">The walk</span>
-  <ul class="list">${SITES.map((v,j)=>`<li class="${isMain(v)?'m':'a'}"><button data-go="${v.id}" aria-current="${v.id===sel}"><span class="n">${v.stop}</span><span>${esc(v.name)}<span class="s">${esc(v.sub)}</span></span></button></li>`).join('')}</ul>
+  <ul class="list">${SITES.map((v,j)=>`<li><button data-go="${v.id}" aria-current="${v.id===sel}"><span class="n">${j+1}</span><span>${esc(v.name)}<span class="s">${esc(v.sub)}</span></span></button></li>`).join('')}</ul>
   <p class="small" style="margin-top:14px">Old pictures are public domain and appear in The Slave Trader. Today’s photographs are from Wikimedia Commons and are credited to their photographers.</p>
   <p class="small">The plan shows the town about 1725 and is drawn for illustration. The solid shore is the river’s edge then; the dashed blue line is today’s waterfront. Dashed circles mark approximate positions.</p>
-  <p class="small">The order follows Ben’s walk <a href="../walking-tour.html">In the Footsteps of Bryan Blundell</a>: about one and a half hours, roughly two miles, starting and ending at St Nicholas. <a href="../files/In%20The%20Footsteps%20of%20Bryan%20Blundell%20-%20Walking%20Tour.pdf">Download the printable guide (PDF)</a>.</p>`;
+  <p class="small">The places are in walking order, a loop from St Nicholas and back. For a guided route with directions and walking times, see Ben’s walk <a href="../walking-tour.html">In the Footsteps of Bryan Blundell</a>. <a href="../files/In%20The%20Footsteps%20of%20Bryan%20Blundell%20-%20Walking%20Tour.pdf">Download the printable guide (PDF)</a>.</p>`;
   $('#panel').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(b.dataset.go));
 }
-function updateNav(){const s=site[sel];$('#vlab').innerHTML=`<small>${isMain(s)?`WALKING TOUR · STOP ${s.stop} OF ${MAINS}`:`ALONG THE WAY · ${s.stop}`}</small>${esc(s.name)}`}
+function updateNav(){const s=site[sel];$('#vlab').innerHTML=`<small>${`STOP ${num(s)} OF ${N}`}</small>${esc(s.name)}`}
 const step=d=>{const i=SITES.indexOf(site[sel]);select(SITES[(i+d+N)%N].id)};
 $('#vprev').onclick=()=>step(-1); $('#vnext').onclick=()=>step(1);
 function select(id){
