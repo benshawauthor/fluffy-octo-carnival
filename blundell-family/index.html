@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blundell Family and Their Circle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: archival and plain; a register of names, not a celebration of them.
+   IDEA: six family trees from the appendix, laid down a single timeline and stitched together where marriages joined them.
+   PICTURE: an engraved genealogical chart, generations falling down the page by year of birth, gold threads marking the marriages.
+   COLOUR and TYPE: parchment and iron-gall ink; one muted ink per family; the slave trade alone in oxblood. IM Fell English titles, Libre Caslon text.
+   LAYOUT: chart left and wide, register card right; a network view and an A to Z register as the other two tabs. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#efe5cd,#10171c);--paper:light-dark(#f6eedb,#172129);--ink:light-dark(#2a2016,#e8dfca);--soft:light-dark(#6b5a43,#a99b82);
+ --line:light-dark(#cdbb94,#33414b);--sea:light-dark(#f3ead4,#121c23);
+ --blood:light-dark(#8a1c17,#e46a5e);--gold:light-dark(#9a7a32,#d0b46a);
+ --fP:light-dark(#4f6b3a,#9cbf84);--fC:light-dark(#355a7a,#8fb5d6);--fB:light-dark(#5a3d22,#d2b48c);
+ --fS:light-dark(#2f6b68,#7fc4bf);--fW:light-dark(#8a6418,#d8b25e);--fN:light-dark(#6a3d6b,#c99bd0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Caslon Text",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px max(2vw,14px) 10px;border-bottom:1px solid var(--line);flex:none}
+.top h1{font-size:clamp(26px,2.6vw,38px)}
+.top .sub{color:var(--soft);font-size:13.5px;margin-top:3px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;align-items:center}
+.tabs button,.tabs a{flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 13px;min-height:44px;cursor:pointer;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs a{border-style:dashed}
+@media(max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;width:calc(100% + 28px)}}
+
+.searchrow{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px max(2vw,14px);border-bottom:1px solid var(--line);background:var(--paper);flex:none}
+.sbox{position:relative;flex:1 1 320px;max-width:520px}
+.sbox input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:8px 16px 8px 40px;font-size:15px}
+.sbox svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:17px;height:17px;stroke:var(--soft);fill:none;stroke-width:2}
+#results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.18);z-index:30;max-height:60vh;overflow:auto;display:none;padding:4px}
+#results.on{display:block}
+#results button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer}
+#results button:hover,#results button.hi{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+#results .k{font-size:12px;color:var(--soft);margin-left:auto;white-space:nowrap}
+#results .none{padding:10px;color:var(--soft);font-style:italic}
+.totals{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft)}
+.totals b{color:var(--blood);font-weight:700}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 420px;flex:1;min-height:0}
+.view{position:relative;background:var(--sea);overflow:hidden;border-right:1px solid var(--line)}
+.view>svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.view>svg:active{cursor:grabbing}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zoom button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
+.key{position:absolute;left:12px;bottom:10px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12.5px;max-width:min(560px,80%);display:flex;flex-wrap:wrap;gap:3px 14px;z-index:5}
+.key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--soft);background:var(--paper)}
+.key i.tr{background:var(--blood)}
+.key i.my{outline:1.3px solid var(--gold);outline-offset:2px}
+.key i.mar{width:22px;height:0;border:0;border-top:2px dashed var(--gold);border-radius:0}
+.hint{position:absolute;left:12px;top:10px;max-width:calc(100% - 84px);font-size:12.5px;color:var(--soft);font-style:italic;z-index:5;background:color-mix(in srgb,var(--sea) 80%,transparent);padding:2px 6px;border-radius:6px}
+
+/* tree */
+.yr line{stroke:var(--line);stroke-dasharray:2 5}
+.yr text{fill:var(--soft);font-size:12px;font-family:"IM Fell English",serif}
+.bandbg{opacity:.07}
+.bandlab{font-family:"IM Fell English",serif;font-size:26px;text-anchor:middle}
+.bandsub{font-size:12px;fill:var(--soft);text-anchor:middle;font-style:italic}
+.kid{fill:none;stroke:var(--soft);stroke-width:1.2;opacity:.75}
+.mar{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-dasharray:5 4}
+.mar.near{stroke-dasharray:none;stroke-width:1.4}
+.nd{cursor:pointer}
+.nd circle.c{fill:var(--paper);stroke-width:2.6}
+.nd.tr circle.c{fill:var(--blood)}
+.nd circle.my{fill:none;stroke:var(--gold);stroke-width:1.3}
+.nd text{fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--sea);stroke-width:3.5px;stroke-linejoin:round}
+.nd .nm{font-size:13.5px}
+.nd .dt{font-size:11.5px;fill:var(--soft)}
+.nd.grp rect{fill:var(--paper);stroke-width:1.4;stroke-dasharray:3 3}
+.nd.grp text{font-size:12px;font-style:italic}
+.nd:hover .nm{text-decoration:underline}
+.nd.sel circle.c{stroke-width:4}
+.nd.sel .nm{font-weight:700}
+.dim .nd,.dim .kid,.dim .mar{opacity:.18;transition:opacity .2s}
+.dim .on{opacity:1!important}
+.ring{fill:none;stroke:var(--gold);stroke-width:2.5;pointer-events:none}
+
+/* network */
+.lk{stroke:var(--soft);stroke-opacity:.35}
+.lk.ff{stroke:var(--blood);stroke-opacity:.5}
+.nn{cursor:pointer}
+.nn circle{stroke:var(--sea);stroke-width:1.5}
+.nn text{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3px;pointer-events:none}
+.nn.ot circle{fill:var(--soft);opacity:.75}
+.nn.ot text{fill:var(--soft);font-size:11px}
+.netdim .nn,.netdim .lk{opacity:.12}
+.netdim .on{opacity:1!important}
+
+/* register (directory) */
+#dir{overflow:auto;background:var(--paper);padding:26px max(3vw,20px) 60px;cursor:auto}
+#dir .wrap{max-width:900px;margin:0 auto}
+#dir h2{font-size:34px;margin:30px 0 6px}
+#dir h2:first-child{margin-top:0}
+#dir .lede{color:var(--soft);max-width:65ch}
+.fam{margin-top:22px}
+.fam h3{font-size:25px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.fam h3 i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.ent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.ent button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:16.5px;min-height:28px}
+.ent button:hover{text-decoration:underline}
+.ent .ds{color:var(--soft);font-size:13.5px}
+.ent .rl{font-size:13.5px;color:var(--soft);grid-column:1/-1}
+.ent .vc{font-size:13px;color:var(--blood);white-space:nowrap;align-self:start;padding-top:4px}
+.cols{columns:3 220px;column-gap:28px;margin-top:10px}
+.cols button{display:block;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;font-size:15px;break-inside:avoid;width:100%}
+.cols button:hover{text-decoration:underline}
+.cols small{color:var(--soft)}
+
+/* panel */
+#panel{overflow-y:auto;background:var(--paper);padding:20px 22px 48px;min-height:0}
+#panel .eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#panel .eyebrow i{width:11px;height:11px;border-radius:50%;display:inline-block}
+#panel h2{font-size:34px;margin:6px 0 2px}
+#panel .dates{color:var(--soft);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.chip.st{border-color:var(--blood);color:var(--blood)}
+.chip.my{border-color:var(--gold);color:var(--gold)}
+.rel{margin:14px 0 4px;font-size:15px}
+.rel dt{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:10px}
+.rel dd{margin:2px 0 0}
+.lnk{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-align:left}
+.lnk:hover{text-decoration-color:currentColor}
+.lnk.fm{color:var(--fB)}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.stat div{font-size:12px;color:var(--soft);line-height:1.25}
+.stat b{display:block;font-size:22px;color:var(--ink);font-family:"IM Fell English",serif;font-weight:400}
+.stat .bl b{color:var(--blood)}
+.src{font-size:12.5px;color:var(--soft);font-style:italic}
+.vh{margin:22px 0 6px}
+.vh h3{font-size:23px}
+.vh span{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.voy{border-top:1px solid var(--line);padding:9px 0 8px;font-size:14.5px}
+.voy .l1{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.voy .yr{font-family:"IM Fell English",serif;font-size:19px;color:var(--blood);min-width:42px}
+.voy .rt{color:var(--soft);font-size:13.5px}
+.voy .nums{font-size:13.5px}
+.voy .pt{font-size:13px;color:var(--soft);margin-top:3px;line-height:1.6}
+.voy .pt .lnk{color:var(--ink)}
+.voy .pt .lnk.fm{color:var(--blood)}
+.voy .oc{font-size:12.5px;color:var(--soft);font-style:italic}
+.voy .id{font-size:12px;color:var(--soft);margin-left:auto}
+.go{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-height:40px;background:var(--bg);cursor:pointer;text-decoration:none;font-size:14px}
+.welcome p{margin:0 0 12px}
+.welcome .try{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.closep{display:none}
+.more{margin-top:8px}
+
+@media (max-width:900px){
+ body{height:auto}
+ .stage{grid-template-columns:1fr;flex:none}
+ .view{height:68vh;border-right:0;border-bottom:1px solid var(--line)}
+ #dir{height:auto;overflow:visible}
+ #panel{max-height:none}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>.sitebar{flex:none;position:relative;z-index:100;background:#142538;border-bottom:3px solid #b08d3e;font-family:"EB Garamond","Libre Caslon Text",Georgia,serif}.sitebar .in{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px 10px;padding:4px max(2vw,14px)}.sitebar .home{font-family:"IM Fell English",Georgia,serif;font-size:17px;color:#f6f1e5;text-decoration:none;white-space:nowrap}.sitebar .mainnav{background:none;border:0;padding:0}.sitebar .mainnav>a,.sitebar .mainnav .dd-btn{font-size:14.5px;padding:3px 8px}.sitebar .mainnav .explore .dd-btn{padding:2px 12px}.sitebar .mainnav .dd-menu a{font-size:15px}
+.mainnav{position:relative;z-index:100;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1rem .2rem}.mainnav>a,.mainnav .dd-btn{color:#f6f1e5;text-decoration:none;padding:.4rem .9rem;display:inline-block;font-variant:small-caps;letter-spacing:.06em;font-size:1.05rem;font-family:inherit;background:none;border:0;cursor:pointer;line-height:1.5}.mainnav .dd-btn::after{content:"";display:inline-block;margin-left:.4em;border:.28em solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:.18em}.mainnav>a:hover,.mainnav>a.current,.mainnav .dd-btn:hover,.mainnav .dd-btn.current,.mainnav .dd.open .dd-btn{color:#d4b878}.mainnav .dd{position:relative}.mainnav .dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:15rem;background:#142538;border:1px solid #b08d3e;border-top:3px solid #b08d3e;padding:.4rem 0;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.3)}.mainnav .dd:hover .dd-menu,.mainnav .dd.open .dd-menu{display:block}.mainnav .dd-menu a{display:block;color:#f6f1e5;text-decoration:none;padding:.45rem 1.1rem;font-size:1.02rem;letter-spacing:.02em;font-variant:normal;white-space:nowrap}.mainnav .dd-menu a.buy{color:#d4b878;font-weight:600;border-bottom:1px solid rgba(176,141,62,.4);margin-bottom:.2rem}.mainnav .dd-menu a small{display:block;font-size:.82rem;color:#c9bfa8;letter-spacing:0}.mainnav .dd-menu a:hover,.mainnav .dd-menu a.current{background:rgba(176,141,62,.18);color:#d4b878}.mainnav .explore .dd-btn{background:#b08d3e;color:#142538;border-radius:999px;margin:0 .3rem;padding:.3rem 1rem;font-weight:600}.mainnav .explore .dd-btn:hover,.mainnav .explore.open .dd-btn,.mainnav .explore .dd-btn.current{background:#d4b878;color:#142538}@media (max-width:700px){.mainnav .dd{position:static}.mainnav .dd-menu{left:.5rem;right:.5rem;transform:none;min-width:0}.mainnav .dd-menu a{white-space:normal}.mainnav>a,.mainnav .dd-btn{padding:.35rem .6rem;font-size:1rem}}@media (hover:none){.mainnav .dd:hover .dd-menu{display:none}.mainnav .dd.open .dd-menu{display:block}}</style>
+<div class="sitebar"><div class="in"><a class="home" href="../index.html">Ben Shaw · Author</a><nav class="mainnav" aria-label="Main"><a href="../index.html">Home</a>
+  <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">The Book</button><div class="dd-menu"><a class="buy" href="../the-slave-trader.html#buy">Buy the Book<small>Pen &amp; Sword, Amazon, Waterstones and more</small></a><a href="../the-slave-trader.html">About the Book</a><a href="../reviews.html">Reviews</a><a href="../in-the-news.html">In the News</a><a href="../listen.html">Listen</a></div></div>
+  <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">The History</button><div class="dd-menu"><a href="../bryan-blundell.html">Bryan Blundell</a><a href="../blue-coat.html">The Blue Coat School</a><a href="../christopher-bassnett.html">Christopher Bassnett</a><a href="../bassnett-today.html">Five Lessons from Bassnett</a><a href="../breeches-bible.html">The Breeches Bible</a></div></div>
+  <div class="dd explore"><button type="button" class="dd-btn current" aria-expanded="false">Explore</button><div class="dd-menu"><a href="../blundell-voyages/">Interactive Voyages<small>Map of every voyage</small></a><a href="../blundell-liverpool/">Liverpool Then and Now<small>The town he knew, and today</small></a><a href="../blundell-family/" class="current" aria-current="page">Family Tree and Network<small>Six families, linked by marriage and trade</small></a><a href="../walking-tour.html">Walking Tour<small>Self-guided walk and PDF</small></a></div></div>
+  <a href="../events.html">Events</a>
+  <a href="../study-guides.html">For Schools</a>
+  <a href="../contact.html">Contact</a></nav></div></div><script>(function(){var d=document.querySelectorAll(".dd");function shut(x){d.forEach(function(e){if(e!==x){e.classList.remove("open");e.querySelector(".dd-btn").setAttribute("aria-expanded","false")}})}d.forEach(function(e){var b=e.querySelector(".dd-btn");b.addEventListener("click",function(ev){ev.stopPropagation();var o=!e.classList.contains("open");shut(e);e.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(){shut()});document.addEventListener("keydown",function(ev){if(ev.key==="Escape")shut()})})();</script>
+<header class="top">
+ <div>
+  <h1>The Blundell Family and Their Circle</h1>
+  <div class="sub">Six family trees from Appendix C, joined where marriages joined them, with every slaving voyage the family invested in. From Ben Shaw’s <i>The Slave Trader</i>.</div>
+ </div>
+ <nav class="tabs" aria-label="Views">
+  <button data-tab="tree" aria-pressed="true">Family tree</button>
+  <button data-tab="net" aria-pressed="false">Trading network</button>
+  <button data-tab="dir" aria-pressed="false">A to Z register</button>
+  <a href="../blundell-voyages/">Voyages map</a>
+  <a href="../blundell-liverpool/">Liverpool, then and now</a>
+ </nav>
+</header>
+
+<div class="searchrow">
+ <div class="sbox" role="combobox" aria-expanded="false" aria-owns="results" aria-haspopup="listbox">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  <input id="q" type="search" placeholder="Search a name or a ship, e.g. Crosbie, Duke of Cumberland" autocomplete="off" aria-label="Search people and ships" aria-controls="results">
+  <div id="results" role="listbox"></div>
+ </div>
+ <div class="totals" id="totals"></div>
+</div>
+
+<main class="stage">
+ <section class="view" id="treeView" aria-label="Family tree">
+  <div class="hint">Drag to move, scroll or pinch to zoom. Generations fall down the page by year of birth.</div>
+  <svg id="treeSvg" role="img" aria-label="Combined family tree of the Blundell, Preeson, Williamson, Shaw, Bassnett and Crosbie families"></svg>
+  <div class="zoom"><button data-z="1.4" aria-label="Zoom in">+</button><button data-z="0.7" aria-label="Zoom out">−</button><button data-z="0" aria-label="Show whole tree" style="font-size:15px">⤢</button></div>
+  <div class="key">
+   <span><i></i>Family member</span><span><i class="tr" style="border-color:var(--soft)"></i>Slave trader</span><span><i class="my"></i>Mayor of Liverpool</span><span><i class="mar"></i>Marriage joining two trees</span>
+  </div>
+ </section>
+ <section class="view" id="netView" aria-label="Trading network" hidden>
+  <div class="hint">Each line joins two people named on the same voyage. Thicker lines mean more voyages together.</div>
+  <svg id="netSvg" role="img" aria-label="Network of family members and their trading partners"></svg>
+  <div class="zoom"><button data-nz="1.4" aria-label="Zoom in">+</button><button data-nz="0.7" aria-label="Zoom out">−</button><button data-nz="0" aria-label="Fit" style="font-size:15px">⤢</button></div>
+  <div class="key" id="netKey"></div>
+ </section>
+ <section class="view" id="dir" aria-label="A to Z register" hidden></section>
+ <aside id="panel" aria-live="polite"></aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data.js?v=20261204"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n.toLocaleString('en-GB');
+const BANDS=[['P','The Preesons','Tree 2'],['C','The Crosbies','Tree 6'],['B','The Blundells','Tree 1'],['S','The Shaws','Tree 4'],['W','The Williamsons','Tree 3'],['N','The Bassnetts','Tree 5']];
+const BANDNAME=Object.fromEntries(BANDS.map(b=>[b[0],b[1]]));
+const col=b=>`var(--f${b})`;
+const VOY_URL='../blundell-voyages/';
+
+/* ---------- index the data ---------- */
+const P=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
+const GR=Object.fromEntries(GROUPS.map(g=>[g.id,g]));
+PEOPLE.forEach(p=>{p.par=[];p.sp=[];p.kids=[];p.voy=[]});
+UNIONS.forEach((u,i)=>{
+  u.i=i;
+  [u.a,u.b].forEach(x=>{if(x){const o=x===u.a?u.b:u.a;if(o&&!P[x].sp.includes(o))P[x].sp.push(o);u.k.forEach(k=>{if(!P[x].kids.includes(k))P[x].kids.push(k)})}});
+  u.k.forEach(k=>P[k].par.push(...[u.a,u.b].filter(Boolean)));
+  const band=u.k.length?P[u.k[0]].band:null;
+  u.host=u.b&&band&&P[u.b].band===band&&P[u.a].band!==band?u.b:u.a;
+});
+GROUPS.forEach(g=>{g.n=`${g.m.length} other children`;g.isG=true;g.par=[UNIONS[g.u].a,UNIONS[g.u].b].filter(Boolean)});
+VOYAGES.forEach(v=>{const seen=new Set();v.en.forEach(e=>{if(e[2]&&!seen.has(e[2])){seen.add(e[2]);P[e[2]].voy.push(v)}})});
+const isTrader=p=>p.roles.includes('Slave trader')||p.voy.length>0;
+const yrs=p=>p.b||p.d?`${p.b||'?'} – ${p.d||''}`.replace(/ – $/,' – '):'dates not recorded';
+const life=p=>p.b||p.d?`(${p.b||'?'}–${p.d||''})`:'';
+
+/* traders outside the family */
+const TR={};
+VOYAGES.forEach(v=>{const seen=new Set();v.en.forEach(e=>{if(e[2])return;const k=e[1];if(!TR[k])TR[k]={id:'t:'+k,n:k,voy:[],cap:0,inv:0};if(e[0]==='C')TR[k].cap++;else TR[k].inv++;if(!seen.has(k)){seen.add(k);TR[k].voy.push(v)}})});
+const TRL=Object.values(TR).sort((a,b)=>b.voy.length-a.voy.length||a.n.localeCompare(b.n));
+const TRADER_NOTES={
+ 'Charles Pole':"Described in the book as Blundell’s brother-in-law. In 1754 he captained the Nancy, whose investors included Jonathan Blundell and Samuel Shaw.",
+ 'Robert Armitage':"A prominent merchant and future Mayor of Liverpool. With Bryan Blundell and Owen Pritchard he owned the Martha, Blundell’s first slaving voyage, in 1722, and he was part owner of the Tarleton Gally.",
+ 'John Williamson':"Named on the Ellin in 1750. Possibly one of the Williamsons in Tree 3, but the tree does not settle which.",
+};
+/* ships */
+const SH={};
+VOYAGES.forEach(v=>{(SH[v.s]=SH[v.s]||{id:'s:'+v.s,n:v.s,voy:[]}).voy.push(v)});
+
+/* ---------- totals ---------- */
+$('#totals').innerHTML=`<span>Appendix E, 1722–1808:</span><span><b>${APPE_TOTAL.voyages}</b> voyages</span><span><b>${fmt(APPE_TOTAL.e)}</b> people embarked</span><span><b>${fmt(APPE_TOTAL.d)}</b> landed</span><span><b>${fmt(APPE_TOTAL.dead)}</b> died at sea</span>`;
+
+/* ---------- state ---------- */
+const S={tab:'tree',sel:null};
+
+/* ================= TREE ================= */
+const SLOT=150, PX=13, Y0=1582, TOP=120;
+const yOf=by=>TOP+(by-Y0)*PX;
+const TN={}; // tree nodes by id: {x,y,node}
+function treeLayout(){
+  const kidsOf=id=>{ // children via unions hosted by id, plus groups
+    let out=[];
+    UNIONS.forEach(u=>{if(u.host===id&&u.k.length){out.push(...u.k.map(k=>P[k]));GROUPS.filter(g=>g.u===u.i).forEach(g=>out.push(g))}});
+    return out.sort((a,b)=>a.by-b.by);
+  };
+  const insOf=id=>{const r=P[id].sp.filter(s=>P[s].ins&&P[s].band===P[id].band&&!P[s]._placed).map(s=>P[s]);
+    r.forEach(s=>s._placed=true);
+    if(id==='wbass')r.push(P.jpemb); return r};
+  const W={};
+  const measure=n=>{if(n.isG)return W[n.id]=1;const ins=insOf(n.id);n._ins=ins;const ks=kidsOf(n.id);n._kids=ks;
+    const kw=ks.reduce((s,k)=>s+measure(k),0);return W[n.id]=Math.max(1+ins.length,kw)};
+  const place=(n,x0)=>{const w=W[n.id];
+    if(n.isG){TN[n.id]={x:x0+SLOT/2,y:yOf(n.by),node:n};return}
+    const ks=n._kids,kw=ks.reduce((s,k)=>s+W[k.id],0);let x=x0+(w-kw)*SLOT/2;
+    ks.forEach(k=>{place(k,x);x+=W[k.id]*SLOT});
+    const c=x0+w*SLOT/2, blk=(1+n._ins.length)*SLOT;
+    let px=c-blk/2+SLOT/2;
+    TN[n.id]={x:px,y:yOf(n.by),node:n};
+    n._ins.forEach((s,i)=>{TN[s.id]={x:px+(i+1)*SLOT,y:yOf(n.by),node:s}});
+  };
+  let x0=0; const bands=[];
+  BANDS.forEach(([b,name,tree])=>{
+    const roots=PEOPLE.filter(p=>p.band===b&&!p.ins&&!p.par.some(q=>P[q].band===b)).sort((a,c)=>a.by-c.by);
+    const start=x0;
+    roots.forEach(r=>{measure(r)});
+    roots.forEach(r=>{place(r,x0);x0+=W[r.id]*SLOT});
+    bands.push({b,name,tree,x0:start,x1:x0});
+    x0+=SLOT*.7;
+  });
+  PEOPLE.forEach(p=>{if(!TN[p.id])console.warn('unplaced',p.id)});
+  return {bands,width:x0,height:yOf(1760)+40};
+}
+let tz, tsvg, tg, TL;
+function drawTree(){
+  TL=treeLayout();
+  tsvg=d3.select('#treeSvg'); tg=tsvg.append('g');
+  // year grid
+  const yg=tg.append('g').attr('class','yr');
+  for(let y=1600;y<=1750;y+=25){yg.append('line').attr('x1',-60).attr('x2',TL.width).attr('y1',yOf(y)).attr('y2',yOf(y));
+    yg.append('text').attr('x',-56).attr('y',yOf(y)-5).text('born '+y)}
+  // bands
+  TL.bands.forEach(b=>{
+    tg.append('rect').attr('class','bandbg').attr('x',b.x0).attr('y',30).attr('width',b.x1-b.x0).attr('height',TL.height-30).attr('fill',col(b.b)).attr('rx',18);
+    tg.append('text').attr('class','bandlab').attr('x',(b.x0+b.x1)/2).attr('y',70).attr('fill',col(b.b)).text(b.name);
+    tg.append('text').attr('class','bandsub').attr('x',(b.x0+b.x1)/2).attr('y',90).text(b.tree+', Appendix C');
+  });
+  // child links
+  const lk=tg.append('g');
+  UNIONS.forEach(u=>{
+    const kids=[...u.k,...GROUPS.filter(g=>g.u===u.i).map(g=>g.id)]; if(!kids.length)return;
+    const h=TN[u.host]; let sx=h.x;
+    const o=u.host===u.a?u.b:u.a;
+    if(o&&TN[o]&&Math.abs(TN[o].x-h.x)<=SLOT+1&&P[o].band===P[u.host].band)sx=(h.x+TN[o].x)/2;
+    const sy=h.y+34, minK=Math.min(...kids.map(k=>TN[k].y)), bus=sy+Math.max(14,(minK-sy-12)*.5);
+    kids.forEach(k=>{const t=TN[k];
+      lk.append('path').attr('class','kid').attr('data-a',u.a).attr('data-b',u.b||'').attr('data-k',k)
+        .attr('d',`M${sx},${sy}V${bus}H${t.x}V${t.y-12}`)});
+  });
+  // marriages
+  const mg=tg.append('g');
+  UNIONS.forEach(u=>{ if(!u.b)return; const a=TN[u.a],b=TN[u.b];
+    const near=Math.abs(a.x-b.x)<=SLOT+1&&P[u.a].band===P[u.b].band;
+    let d;
+    if(near){d=`M${a.x+10},${a.y}L${b.x-10},${b.y}`}
+    else{const dx=b.x-a.x, lift=Math.min(140,Math.abs(dx)*.12);d=`M${a.x},${a.y-12}C${a.x+dx*.25},${Math.min(a.y,b.y)-lift} ${b.x-dx*.25},${Math.min(a.y,b.y)-lift} ${b.x},${b.y-12}`}
+    mg.append('path').attr('class','mar'+(near?' near':'')).attr('data-a',u.a).attr('data-b',u.b).attr('d',d)
+      .append('title').text(`${P[u.a].n} married ${P[u.b].n}`);
+  });
+  // nodes
+  const ng=tg.append('g');
+  Object.values(TN).forEach(({x,y,node:n})=>{
+    const g=ng.append('g').attr('class','nd'+(n.isG?' grp':'')+(!n.isG&&isTrader(n)?' tr':'')).attr('data-id',n.id)
+      .attr('transform',`translate(${x},${y})`).attr('tabindex',0).attr('role','button').attr('aria-label',n.isG?n.n:`${n.n} ${life(n)}`);
+    if(n.isG){
+      g.append('rect').attr('x',-58).attr('y',-13).attr('width',116).attr('height',26).attr('rx',13).attr('stroke',col(n.band));
+      g.append('text').attr('y',4).text('+ '+n.n);
+    } else {
+      if(n.mayor||n.roles.includes('Mayor'))g.append('circle').attr('class','my').attr('r',13);
+      g.append('circle').attr('class','c').attr('r',9).attr('stroke',col(n.band));
+      const nm=n.n.replace(' (Crosbie)','');
+      g.append('text').attr('class','nm').attr('y',29).text(nm);
+      g.append('text').attr('class','dt').attr('y',45).text(n.b||n.d?`${n.b||'?'}–${n.d||''}`:'');
+    }
+    g.on('click',()=>select(n.id,{from:'tree'}));
+    g.on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.id,{from:'tree'})}});
+  });
+  tg.append('circle').attr('class','ring').attr('r',20).attr('opacity',0);
+  tz=d3.zoom().scaleExtent([.12,2.4]).on('zoom',e=>tg.attr('transform',e.transform));
+  tsvg.call(tz).on('dblclick.zoom',null);
+  tsvg.on('click',e=>{if(e.target===tsvg.node())clearSel()});
+  const t=TN.bryan, r=$('#treeSvg').getBoundingClientRect(), k=.8;
+  tsvg.call(tz.transform,d3.zoomIdentity.translate(r.width*.45-t.x*k,r.height*.38-t.y*k).scale(k));
+}
+function fitTree(anim=true){
+  const r=$('#treeSvg').getBoundingClientRect(); if(!r.width)return;
+  const k=Math.min(r.width/(TL.width+120),r.height/(TL.height+20));
+  const t=d3.zoomIdentity.translate((r.width-TL.width*k)/2+30*k,10).scale(k);
+  (anim?tsvg.transition().duration(600):tsvg).call(tz.transform,t);
+}
+function treeFocus(id){
+  const t=TN[id]; if(!t)return; const r=$('#treeSvg').getBoundingClientRect(); if(!r.width)return;
+  const cur=d3.zoomTransform(tsvg.node()); const k=Math.max(cur.k,.8);
+  tsvg.transition().duration(700).call(tz.transform,d3.zoomIdentity.translate(r.width/2-t.x*k,r.height*.42-t.y*k).scale(k));
+}
+function treeHighlight(id){
+  const root=tg; if(!root)return;
+  const svg=d3.select('#treeSvg');
+  svg.selectAll('.nd').classed('sel',false).classed('on',false);
+  svg.selectAll('.kid,.mar').classed('on',false);
+  if(!id||!TN[id]){svg.classed('dim',false);tg.select('.ring').attr('opacity',0);return}
+  const n=TN[id].node, set=new Set([id]);
+  if(n.isG){n.par.forEach(x=>set.add(x))}
+  else{n.par.forEach(x=>set.add(x));n.sp.forEach(x=>set.add(x));n.kids.forEach(x=>set.add(x));
+    GROUPS.forEach(g=>{if(g.par.includes(id))set.add(g.id)});
+    sibs(n).forEach(x=>set.add(x.id))}
+  svg.classed('dim',true);
+  svg.selectAll('.nd').classed('on',function(){return set.has(this.dataset.id)}).classed('sel',function(){return this.dataset.id===id});
+  svg.selectAll('.mar').classed('on',function(){return this.dataset.a===id||this.dataset.b===id});
+  svg.selectAll('.kid').classed('on',function(){return (this.dataset.k===id)||((this.dataset.a===id||this.dataset.b===id))});
+  const t=TN[id]; tg.select('.ring').attr('cx',t.x).attr('cy',t.y).attr('opacity',1).raise();
+}
+function sibs(n){ if(n.isG)return[]; const us=UNIONS.filter(u=>u.k.includes(n.id));
+  const s=new Set(); us.forEach(u=>u.k.forEach(k=>k!==n.id&&s.add(k)));
+  return [...s].map(k=>P[k]).sort((a,b)=>a.by-b.by)}
+
+/* ================= NETWORK ================= */
+let nz,nsvg,ng,netDrawn=false,NN={};
+function drawNet(){
+  netDrawn=true;
+  const fam=PEOPLE.filter(p=>p.voy.length);
+  const others=TRL.filter(t=>t.voy.length>=8);
+  const nodes=[...fam.map(p=>({id:p.id,n:p.n.replace(' (Crosbie)','')+(p.b?` (${p.b.replace('c.','')})`:''),f:true,band:p.band,c:p.voy.length})),...others.map(t=>({id:t.id,n:t.n,f:false,c:t.voy.length}))];
+  let ids=new Set(nodes.map(n=>n.id));
+  const pair={};
+  VOYAGES.forEach(v=>{const who=[...new Set(v.en.map(e=>e[2]||'t:'+e[1]))].filter(x=>ids.has(x));
+    for(let i=0;i<who.length;i++)for(let j=i+1;j<who.length;j++){const k=[who[i],who[j]].sort().join('|');pair[k]=(pair[k]||0)+1}});
+  const links=Object.entries(pair).map(([k,w])=>{const [s,t]=k.split('|');return{source:s,target:t,w,ff:!s.startsWith('t:')&&!t.startsWith('t:')}}).filter(l=>l.ff||l.w>=2);
+  const linked=new Set(links.flatMap(l=>[l.source,l.target]));
+  for(let i=nodes.length-1;i>=0;i--)if(!linked.has(nodes[i].id))nodes.splice(i,1);
+  nsvg=d3.select('#netSvg'); ng=nsvg.append('g');
+  const r=$('#netSvg').getBoundingClientRect(), W=r.width||900, H=r.height||700;
+  const rad=d=>4+Math.sqrt(d.c)*(d.f?2.6:1.6);
+  const L=ng.append('g').selectAll('line').data(links).join('line').attr('class',d=>'lk'+(d.ff?' ff':'')).attr('stroke-width',d=>Math.min(7,.6+Math.sqrt(d.w)*.9));
+  const N=ng.append('g').selectAll('g').data(nodes).join('g').attr('class',d=>'nn'+(d.f?'':' ot')).attr('tabindex',0).attr('role','button').attr('aria-label',d=>d.n)
+    .on('click',(e,d)=>select(d.id,{from:'net'})).on('keydown',(e,d)=>{if(e.key==='Enter'){select(d.id,{from:'net'})}});
+  N.append('circle').attr('r',rad).attr('fill',d=>d.f?col(d.band):null);
+  N.filter(d=>d.f).select('circle').attr('stroke',d=>'var(--blood)').attr('stroke-width',2.5);
+  N.append('text').attr('dx',d=>rad(d)+4).attr('dy',4).text(d=>d.f||d.c>=12?d.n:'');
+  N.append('title').text(d=>`${d.n}: ${d.c} voyage${d.c>1?'s':''}`);
+  const sim=d3.forceSimulation(nodes)
+    .force('link',d3.forceLink(links).id(d=>d.id).distance(d=>d.ff?130:170).strength(d=>Math.min(.6,.03+d.w*.02)))
+    .force('charge',d3.forceManyBody().strength(d=>d.f?-900:-380))
+    .force('collide',d3.forceCollide().radius(d=>rad(d)+(d.f?30:8)))
+    .force('x',d3.forceX(W/2).strength(.05)).force('y',d3.forceY(H/2).strength(.06))
+    .force('center',d3.forceCenter(W/2,H/2)).stop();
+  for(let i=0;i<400;i++)sim.tick();
+  L.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+  N.attr('transform',d=>`translate(${d.x},${d.y})`);
+  nodes.forEach(n=>NN[n.id]=n);
+  NN._links=links;
+  nz=d3.zoom().scaleExtent([.2,4]).on('zoom',e=>ng.attr('transform',e.transform));
+  nsvg.call(nz).on('dblclick.zoom',null);
+  nsvg.on('click',e=>{if(e.target===nsvg.node())clearSel()});
+  fitNet(false);
+  $('#netKey').innerHTML=BANDS.filter(b=>fam.some(p=>p.band===b[0])).map(b=>`<span><i style="background:${col(b[0])};border-color:var(--blood)"></i>${b[1]}</span>`).join('')+
+   `<span><i style="background:var(--soft);border-color:transparent;opacity:.75"></i>Partner outside the family (8+ voyages with them)</span>`;
+  if(S.sel)netHighlight(S.sel);
+}
+function fitNet(anim=true){
+  const ns=Object.values(NN).filter(n=>n&&n.x!=null); if(!ns.length)return;
+  const r=$('#netSvg').getBoundingClientRect();
+  const x0=d3.min(ns,n=>n.x)-40,x1=d3.max(ns,n=>n.x)+160,y0=d3.min(ns,n=>n.y)-30,y1=d3.max(ns,n=>n.y)+30;
+  const k=Math.min(r.width/(x1-x0),r.height/(y1-y0),1.4);
+  const t=d3.zoomIdentity.translate((r.width-(x1-x0)*k)/2-x0*k,(r.height-(y1-y0)*k)/2-y0*k).scale(k);
+  (anim?nsvg.transition().duration(500):nsvg).call(nz.transform,t);
+}
+function netHighlight(id){
+  if(!netDrawn)return; const svg=d3.select('#netSvg');
+  if(!id||!NN[id]){svg.classed('netdim',false);svg.selectAll('.on').classed('on',false);return}
+  const set=new Set([id]);
+  svg.selectAll('.lk').classed('on',d=>{const h=d.source.id===id||d.target.id===id;if(h){set.add(d.source.id);set.add(d.target.id)}return h});
+  svg.selectAll('.nn').classed('on',d=>set.has(d.id));
+  svg.classed('netdim',true);
+}
+
+/* ================= REGISTER ================= */
+function drawDir(){
+  const fams=BANDS.map(([b,name,tree])=>{
+    const ps=PEOPLE.filter(p=>p.band===b).sort((a,c)=>a.n.split(' ').pop().localeCompare(c.n.split(' ').pop())||a.by-c.by);
+    const gs=GROUPS.filter(g=>g.band===b);
+    return `<div class="fam"><h3><i style="background:${col(b)}"></i>${name} <small style="font-family:'Libre Caslon Text';font-size:14px;color:var(--soft)">${tree}</small></h3>`+
+     ps.map(p=>`<div class="ent"><div><button data-open="${p.id}">${esc(p.n)}</button> <span class="ds">${esc(life(p))}</span></div>`+
+       `<div class="vc">${p.voy.length?`${p.voy.length} voyage${p.voy.length>1?'s':''}`:''}</div>`+
+       `<div class="rl">${esc(p.roles.join(' · '))}${p.roles.length?'. ':''}${esc(firstSentence(p.note))}</div></div>`).join('')+
+     gs.map(g=>`<div class="ent"><div><button data-open="${g.id}">Other children</button></div><div></div><div class="rl">${esc(g.m.join('; '))}</div></div>`).join('')+'</div>';
+  }).join('');
+  const parts=TRL.filter(t=>t.voy.length>=2).sort((a,b)=>surname(a.n).localeCompare(surname(b.n)));
+  const ships=Object.values(SH).sort((a,b)=>a.n.localeCompare(b.n));
+  $('#dir').innerHTML=`<div class="wrap">
+   <h2>A to Z register</h2>
+   <p class="lede">Everyone in the six family trees of Appendix C, followed by the traders and captains who appear alongside the family in the slaving voyages, and the ships themselves. Select any name to open their entry.</p>
+   ${fams}
+   <h2>Partners in the trade</h2>
+   <p class="lede">Investors and captains outside the trees who are named on at least two of the family’s voyages, with the number of voyages shared.</p>
+   <div class="cols">${parts.map(t=>`<button data-open="${esc(t.id)}">${esc(t.n)} <small>${t.voy.length}</small></button>`).join('')}</div>
+   <h2>The ships</h2>
+   <p class="lede">Every vessel in the family’s voyages, with the number of slaving voyages recorded under that name.</p>
+   <div class="cols">${ships.map(s=>`<button data-open="${esc(s.id)}">${esc(s.n)} <small>${s.voy.length}</small></button>`).join('')}</div>
+   <p class="src" style="margin-top:28px">Family relationships from Appendix C of <i>The Slave Trader</i>. Totals from Appendix E. Voyage details from the SlaveVoyages database (Voyages: The Trans-Atlantic Slave Trade Database, slavevoyages.org).</p>
+  </div>`;
+}
+const surname=n=>{const w=n.replace(/ \(Jr\)$/,'').split(' ');return w[w.length-1]+' '+n};
+const firstSentence=s=>{const m=String(s).match(/^.*?[.!?](\s|$)/);return m?m[0].trim():s};
+
+/* ================= PANEL ================= */
+function relLinks(ids){return ids.map(id=>{const n=P[id]||GR[id];return `<button class="lnk" data-open="${id}">${esc(n.isG?'Other children: '+n.m.length:n.n)}</button> <span class="src" style="font-style:normal">${esc(n.isG?'':life(n))}</span>`}).join('<br>')}
+function partyLinks(v,self){
+  const m=new Map();
+  v.en.forEach(e=>{const id=e[2]||'t:'+e[1];if(id===self)return;if(!m.has(id))m.set(id,{e,r:new Set()});m.get(id).r.add(e[0])});
+  return [...m].map(([id,{e,r}])=>{const nm=e[2]?P[e[2]].n.replace(' (Crosbie)',''):e[1];
+    return `<button class="lnk${e[2]?' fm':''}" data-open="${esc(id)}">${esc(nm)}</button>${r.has('C')?(r.size>1?' (captain and investor)':' (captain)'):''}`}).join(', ');
+}
+function voyList(list,self,title){
+  if(!list.length)return'';
+  const sorted=[...list].sort((a,b)=>(a.y||0)-(b.y||0));
+  const e=d3.sum(sorted,v=>v.e), d=d3.sum(sorted,v=>v.d);
+  return `<div class="vh"><h3>${title}</h3><span>${sorted.length} voyage${sorted.length>1?'s':''} · ${fmt(e)} embarked · ${fmt(d)} landed</span></div>`+
+   sorted.map(v=>{const me=self?v.en.filter(x=>(x[2]||'t:'+x[1])===self).map(x=>x[0]==='C'?'Captain':'Investor'):[];
+     return `<div class="voy"><div class="l1"><span class="yr">${v.y||'?'}</span><button class="lnk" data-open="${esc('s:'+v.s)}"><b>${esc(v.s)}</b></button>${me.length?`<span class="rt">${[...new Set(me)].join(' and ')}</span>`:''}<span class="id">Voyage ID ${v.id}</span></div>
+     <div class="rt">${esc(v.f||'Africa')} → ${esc(v.t||'not recorded')}</div>
+     <div class="nums">${fmt(v.e)} embarked, ${fmt(v.d)} landed${v.e&&v.e>=v.d?`, <span style="color:var(--blood)">${fmt(v.e-v.d)} died</span>`:''}</div>
+     ${v.o&&v.o!=='Voyage completed as intended'?`<div class="oc">${esc(v.o)}</div>`:''}${v.r?`<div class="oc">Resistance recorded: ${esc(v.r.toLowerCase())}</div>`:''}
+     <div class="pt">${partyLinks(v,self)}</div></div>`}).join('');
+}
+function panel(){
+  const el=$('#panel'), id=S.sel; let h='';
+  if(!id){
+    h=`<div class="welcome"><div class="eyebrow">How to use this page</div><h2>Find a name</h2>
+     <p>This chart joins the six family trees from Appendix C of <i>The Slave Trader</i> into one. Each family keeps its own colour and column; the dashed gold threads show the marriages that bound them together, and each generation sits at the height of its year of birth.</p>
+     <p>Search for anyone you met in the book, or select a name on the chart. Each entry gives what the book records about them, their family, and, where they were slave traders, every voyage that names them, with the people embarked, landed and lost, and the partners who invested alongside them.</p>
+     <p class="src">Start with:</p><div class="try">${['bryan','hannah','jonathan','elizabeth','shaw2','johnshaw','cbass','foster'].map(i=>`<button class="go" data-open="${i}">${esc(P[i].n.replace(' (Crosbie)',''))}</button>`).join('')}</div>
+     <p class="src" style="margin-top:18px">Numbers in the summary come from Appendix E. Voyage lists come from the SlaveVoyages database export and can differ slightly from the appendix figures.</p></div>`;
+  } else if(P[id]){
+    const p=P[id], ap=APPE[id];
+    const tags=p.roles.map(r=>`<span class="chip${r==='Slave trader'||r==='Slave captain'?' st':''}${r==='Mayor'?' my':''}">${esc(r==='Mayor'&&p.mayor?'Mayor of Liverpool, '+p.mayor:r)}</span>`).join('');
+    const pars=[...new Set(p.par)], sp=p.sp, kids=[...p.kids,...GROUPS.filter(g=>g.par.includes(id)).map(g=>g.id)], sb=sibs(p).map(s=>s.id);
+    h=`<div class="eyebrow"><i style="background:${col(p.band)}"></i>${esc(BANDNAME[p.band])} · ${esc(p.tree)}${p.ins?' · married in':''}</div>
+     <h2>${esc(p.n)}</h2><div class="dates">${esc(yrs(p))}</div>
+     <div class="chips">${tags}</div>
+     <p>${esc(p.note)}</p>
+     ${ap?`<div class="stat"><div><b>${ap[0]}</b>voyages</div><div><b>${fmt(ap[1])}</b>embarked</div><div><b>${fmt(ap[2])}</b>landed</div><div class="bl"><b>${fmt(ap[3])}</b>died</div></div>
+       <div class="src">Appendix E, active ${ap[4]}. Mortality ${Math.round(ap[3]/ap[1]*100)}%.</div>`:''}
+     <dl class="rel">
+      ${pars.length?`<dt>Parents</dt><dd>${relLinks(pars)}</dd>`:''}
+      ${sp.length?`<dt>${sp.length>1?'Spouses':'Married'}</dt><dd>${relLinks(sp)}</dd>`:''}
+      ${kids.length?`<dt>Children</dt><dd>${relLinks(kids)}</dd>`:''}
+      ${sb.length?`<dt>Brothers and sisters</dt><dd>${relLinks(sb)}</dd>`:''}
+      ${id==='jpemb'?`<dt>Sister</dt><dd>${relLinks(['epemb'])}</dd>`:''}
+      ${id==='epemb'?`<dt>Brother</dt><dd>${relLinks(['jpemb'])}</dd>`:''}
+     </dl>
+     <div>${S.tab!=='tree'?`<button class="go" data-show="${id}">Show in the family tree</button>`:''}${id==='bryan'?`<a class="go" href="${VOY_URL}">Follow his voyages on the map →</a>`:''}</div>
+     ${voyList(p.voy,id,'Voyages naming '+(p.n.split(' ')[0]==='Rev.'?p.n:p.n.split(' ')[0]))}
+     ${p.voy.length&&ap&&ap[0]!==p.voy.length?`<p class="src">${p.voy.length} voyages name ${esc(p.n.split(' ')[0])} in the SlaveVoyages export; Appendix E gives ${ap[0]}. Names in the database are matched to people here by name and date.</p>`:''}
+     ${!p.voy.length&&ap?`<p class="src">This voyage is recorded in Appendix E but is not in the SlaveVoyages export used for this page.</p>`:''}
+     ${!p.voy.length&&!ap&&p.roles.includes('Slave trader')?`<p class="src">Described as a slave trader in the family tree. No voyage in the SlaveVoyages export names ${esc(p.n.split(' ')[0])} directly.</p>`:''}`;
+  } else if(GR[id]){
+    const g=GR[id];
+    h=`<div class="eyebrow"><i style="background:${col(g.band)}"></i>${esc(BANDNAME[g.band])} · ${esc(g.tree)}</div><h2>Other children</h2>
+     <div class="dates">Children of ${relLinks(g.par).replace(/<br>/g,' and ')}</div>
+     <p>The tree lists these children together. Many died young.</p><ul>${g.m.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`;
+  } else if(id.startsWith('t:')){
+    const t=TR[id.slice(2)];
+    const fam={}; t.voy.forEach(v=>new Set(v.en.filter(e=>e[2]).map(e=>e[2])).forEach(f=>fam[f]=(fam[f]||0)+1));
+    const fl=Object.entries(fam).sort((a,b)=>b[1]-a[1]);
+    const ys=t.voy.map(v=>v.y).filter(Boolean);
+    h=`<div class="eyebrow">Partner in the trade</div><h2>${esc(t.n)}</h2>
+     <div class="dates">Named on ${t.voy.length} of the family’s voyages, ${d3.min(ys)}${d3.max(ys)!==d3.min(ys)?'–'+d3.max(ys):''}</div>
+     <div class="chips">${t.cap?`<span class="chip st">Captain ×${t.cap}</span>`:''}${t.inv?`<span class="chip">Investor ×${t.inv}</span>`:''}</div>
+     ${TRADER_NOTES[t.n]?`<p>${esc(TRADER_NOTES[t.n])}</p>`:'<p class="src">Not in the family trees. The entry lists the voyages where this name appears alongside the family.</p>'}
+     <dl class="rel"><dt>Sailed or invested with</dt><dd>${fl.map(([f,c])=>`<button class="lnk fm" data-open="${f}">${esc(P[f].n.replace(' (Crosbie)',''))}</button> <span class="src" style="font-style:normal">${c}</span>`).join('<br>')}</dd></dl>
+     ${S.tab==='net'||t.voy.length<8?'':`<button class="go" data-shownet="${esc(id)}">Show in the trading network</button>`}
+     ${voyList(t.voy,id,'Shared voyages')}`;
+  } else if(id.startsWith('s:')){
+    const s=SH[id.slice(2)];
+    h=`<div class="eyebrow">Ship</div><h2>${esc(s.n)}</h2><div class="dates">${s.voy.length} slaving voyage${s.voy.length>1?'s':''} linked to the family</div>
+     ${s.n==='Duke of Cumberland'?'<p>A family ship. When the book finds her in Liverpool in 1754, her owners included Bryan Blundell, his sons William and Richard, his son-in-law James Crosbie and his grandson Samuel Shaw, and her captain was John Crosbie.</p>':''}
+     ${voyList(s.voy,null,'Voyages')}`;
+  }
+  h+=`<p class="src" style="margin-top:22px">Voyage IDs refer to the SlaveVoyages database at <a href="https://www.slavevoyages.org/" target="_blank" rel="noopener">slavevoyages.org</a>, where each voyage can be looked up by its ID.</p>`;
+  el.innerHTML=h; el.scrollTop=0;
+}
+
+/* ================= selection, tabs, search ================= */
+function select(id,o={}){
+  S.sel=id; panel();
+  if(S.tab==='tree'){treeHighlight(P[id]||GR[id]?id:null); if((P[id]||GR[id])&&o.from!=='tree')treeFocus(id)}
+  if(S.tab==='net')netHighlight(id);
+  history.replaceState(null,'','#'+encodeURIComponent(id));
+  if(innerWidth<=900&&o.from!=='panel')$('#panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearSel(){S.sel=null;panel();treeHighlight(null);netHighlight(null);history.replaceState(null,'',location.pathname)}
+function setTab(t){
+  S.tab=t; $$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+  $('#treeView').hidden=t!=='tree'; $('#netView').hidden=t!=='net'; $('#dir').hidden=t!=='dir';
+  if(t==='net'&&!netDrawn)requestAnimationFrame(drawNet);
+  if(t==='tree')treeHighlight(S.sel&&(P[S.sel]||GR[S.sel])?S.sel:null);
+  if(t==='net')netHighlight(S.sel);
+  panel();
+}
+$$('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'); if(o){e.preventDefault();select(o.dataset.open,{from:o.closest('#panel')?'panel':'x'});
+    if(o.closest('#panel')&&S.tab==='tree'&&(P[o.dataset.open]||GR[o.dataset.open]))treeFocus(o.dataset.open);return}
+  const s=e.target.closest('[data-show]'); if(s){setTab('tree');select(s.dataset.show);treeFocus(s.dataset.show);return}
+  const n=e.target.closest('[data-shownet]'); if(n){setTab('net');select(n.dataset.shownet);return}
+  const z=e.target.closest('[data-z]'); if(z){const k=+z.dataset.z;k?tsvg.transition().duration(300).call(tz.scaleBy,k):fitTree();return}
+  const nzb=e.target.closest('[data-nz]'); if(nzb){const k=+nzb.dataset.nz;k?nsvg.transition().duration(300).call(nz.scaleBy,k):fitNet();return}
+  if(!e.target.closest('.sbox'))closeRes();
+});
+
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
+const IDX=[
+  ...PEOPLE.map(p=>({id:p.id,t:p.n,s:`${life(p)} · ${BANDNAME[p.band].replace('The ','')}`,k:'Family',w:3})),
+  ...GROUPS.flatMap(g=>g.m.map(m=>({id:g.id,t:m,s:BANDNAME[g.band].replace('The ',''),k:'Family',w:2}))),
+  ...TRL.map(t=>({id:t.id,t:t.n,s:`${t.voy.length} voyage${t.voy.length>1?'s':''} with the family`,k:'Partner',w:1})),
+  ...Object.values(SH).map(s=>({id:s.id,t:s.n,s:`${s.voy.length} voyage${s.voy.length>1?'s':''}`,k:'Ship',w:1})),
+];
+IDX.forEach(x=>x.nz=norm(x.t));
+let hits=[],hi=-1;
+function search(q){
+  const w=norm(q).split(' ').filter(Boolean); if(!w.length){closeRes();return}
+  hits=IDX.filter(x=>w.every(t=>x.nz.split(' ').some(p=>p.startsWith(t))||x.nz.includes(t)))
+    .sort((a,b)=>b.w-a.w||a.t.localeCompare(b.t)).slice(0,14);
+  hi=hits.length?0:-1;
+  const r=$('#results'); r.classList.add('on'); $('.sbox').setAttribute('aria-expanded','true');
+  r.innerHTML=hits.length?hits.map((x,i)=>`<button role="option" data-i="${i}" class="${i===hi?'hi':''}"><span>${esc(x.t)} <span class="src" style="font-style:normal">${esc(x.s)}</span></span><span class="k">${x.k}</span></button>`).join('')
+    :`<div class="none">No match. Try a surname, such as Shaw or Crosbie, or a ship.</div>`;
+}
+function closeRes(){$('#results').classList.remove('on');$('.sbox').setAttribute('aria-expanded','false')}
+function pick(i){const x=hits[i];if(!x)return;closeRes();$('#q').value=x.t;
+  if(S.tab==='dir'&&(P[x.id]||GR[x.id]))setTab('tree');
+  if(S.tab==='net'&&(P[x.id]&&!NN[x.id]))setTab('tree');
+  select(x.id)}
+$('#q').addEventListener('input',e=>search(e.target.value));
+$('#q').addEventListener('focus',e=>{if(e.target.value)search(e.target.value)});
+$('#q').addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!hits.length)return;hi=(hi+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;
+    $$('#results button').forEach((b,i)=>b.classList.toggle('hi',i===hi));$$('#results button')[hi]?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();pick(hi<0?0:hi)}
+  else if(e.key==='Escape'){closeRes()}
+});
+$('#results').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){e.stopPropagation();pick(+b.dataset.i)}});
+
+/* ---------- start ---------- */
+drawTree(); drawDir(); panel();
+function fromHash(){const h0=decodeURIComponent(location.hash.slice(1));
+if(h0&&h0!==S.sel&&(P[h0]||GR[h0]||TR[h0.slice(2)]||SH[h0.slice(2)])){select(h0);if(P[h0]||GR[h0])treeFocus(h0)}}
+addEventListener('hashchange',fromHash);
+setTimeout(fromHash,50);
+</script>
+</body>
+</html>

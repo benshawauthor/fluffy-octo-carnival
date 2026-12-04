@@ -327,3 +327,4 @@ footer a { color: var(--gold-light); }
 .buy-links { display: flex; flex-wrap: wrap; gap: .5rem; }
 .buy-links a { display: inline-block; padding: .35rem .95rem; border: 1px solid var(--navy); color: var(--navy); text-decoration: none; font-variant: small-caps; letter-spacing: .05em; font-size: 1rem; }
 .buy-links a:hover { background: var(--navy); color: var(--gold-light); }
+.explore-cards.four { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
