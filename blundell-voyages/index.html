@@ -142,6 +142,7 @@ a{color:var(--route)}
 #storybox .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;width:40px;height:40px;cursor:pointer}
 #storybox .bar{height:3px;background:var(--line);border-radius:2px;margin:6px 0 10px}#storybox .bar i{display:block;height:100%;background:var(--gold);border-radius:2px}
 @media (max-width:900px){#storybox{bottom:12px;max-height:56vh}#storybox figure img{max-height:120px}#storybox figcaption{display:none}}
+@media (min-width:901px){.stage{position:relative}#storybox{position:absolute;top:0;right:0;bottom:0;left:auto;width:400px;max-height:none;border-radius:0;border:0;border-left:1px solid var(--gold);box-shadow:-6px 0 18px rgba(0,0,0,.12)}}
 </style>
 <div id="storybox" role="dialog" aria-label="Guided story">
  <button class="x" id="sx" aria-label="Close story">×</button>
@@ -408,5 +409,6 @@ fetch('land.json').then(r=>r.json()).then(j=>{land=topojson.feature(j,j.objects.
 });
 }
 </script>
+<script>(function(){var s=document.querySelector(".stage"),b=document.getElementById("storybox");if(s&&b)s.appendChild(b)})();</script>
 </body>
 </html>
