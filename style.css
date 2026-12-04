@@ -50,6 +50,7 @@ nav {
 .mainnav .dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:15rem;background:#142538;border:1px solid #b08d3e;border-top:3px solid #b08d3e;padding:.4rem 0;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .mainnav .dd:hover .dd-menu,.mainnav .dd.open .dd-menu{display:block}
 .mainnav .dd-menu a{display:block;color:#f6f1e5;text-decoration:none;padding:.45rem 1.1rem;font-size:1.02rem;letter-spacing:.02em;font-variant:normal;white-space:nowrap}
+.mainnav .dd-menu a.buy{color:#d4b878;font-weight:600;border-bottom:1px solid rgba(176,141,62,.4);margin-bottom:.2rem}
 .mainnav .dd-menu a small{display:block;font-size:.82rem;color:#c9bfa8;letter-spacing:0}
 .mainnav .dd-menu a:hover,.mainnav .dd-menu a.current{background:rgba(176,141,62,.18);color:#d4b878}
 .mainnav .explore .dd-btn{background:#b08d3e;color:#142538;border-radius:999px;margin:0 .3rem;padding:.3rem 1rem;font-weight:600}
@@ -318,3 +319,11 @@ footer a { color: var(--gold-light); }
 .explore-card span { padding: .7rem .9rem .9rem; display: block; font-size: 1rem; line-height: 1.5; }
 .explore-card b { display: block; font-family: 'IM Fell English', serif; font-weight: normal; font-size: 1.3rem; color: var(--navy); }
 .explore-card em { display: block; margin-top: .4rem; font-style: normal; font-variant: small-caps; letter-spacing: .05em; color: var(--navy); }
+
+/* Buy the book box */
+.buy-box { scroll-margin-top: 1rem; }
+.buy-box .buy-title { font-family: 'IM Fell English', serif; font-size: 1.4rem; margin: 1rem 0 .5rem; color: var(--navy); }
+.buy-box .buy-also { margin: 1rem 0 .4rem; font-size: 1rem; }
+.buy-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.buy-links a { display: inline-block; padding: .35rem .95rem; border: 1px solid var(--navy); color: var(--navy); text-decoration: none; font-variant: small-caps; letter-spacing: .05em; font-size: 1rem; }
+.buy-links a:hover { background: var(--navy); color: var(--gold-light); }
