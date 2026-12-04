@@ -26,6 +26,8 @@ button{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<style>.sitebar{flex:none;background:#142538;border-bottom:3px solid #b08d3e;font-family:"EB Garamond","Libre Caslon Text",Georgia,serif}.sitebar .in{display:flex;align-items:center;gap:2px 0;flex-wrap:wrap;justify-content:center;padding:4px max(2vw,14px)}.sitebar .home{font-family:"IM Fell English",Georgia,serif;font-size:17px;color:#f6f1e5;text-decoration:none;margin-right:14px;white-space:nowrap}.sitebar nav{display:contents}.sitebar a{flex:none}.sitebar nav a{color:#f6f1e5;text-decoration:none;font-variant:small-caps;letter-spacing:.05em;font-size:14px;padding:3px 8px;white-space:nowrap}.sitebar nav a:hover,.sitebar nav a.current{color:#d4b878}@media(max-width:900px){.sitebar .in{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}}</style>
+<div class="sitebar"><div class="in"><a class="home" href="../index.html">Ben Shaw · Author</a><nav aria-label="Site"><a href="../index.html">Home</a><a href="../the-slave-trader.html">The Book</a><a href="../reviews.html">Reviews</a><a href="../bryan-blundell.html">Bryan Blundell</a><a href="../blue-coat.html">The Blue Coat School</a><a href="../christopher-bassnett.html">Christopher Bassnett</a><a href="../breeches-bible.html">The Breeches Bible</a><a href="../walking-tour.html">Walking Tour</a><a href="../blundell-voyages/" class="current">Interactive Voyages</a><a href="../blundell-liverpool/">Liverpool Then and Now</a><a href="../events.html">Events</a><a href="../listen.html">Listen</a><a href="../in-the-news.html">In the News</a><a href="../study-guides.html">For Schools</a><a href="../contact.html">Contact</a></nav></div></div>
 
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:12px max(2vw,14px) 10px;border-bottom:1px solid var(--line);flex:none}
@@ -54,7 +56,8 @@ button{font:inherit;color:inherit}
 
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 400px;flex:1;min-height:520px}
-.left{display:grid;grid-template-rows:minmax(0,1fr) auto;border-right:1px solid var(--line)}
+.left{display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-right:1px solid var(--line)}
+.vnav{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--paper);border-bottom:1px solid var(--line)}.vnav button{flex:none;min-height:38px;padding:4px 14px;border:1px solid var(--gold);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}.vnav button:hover:not(:disabled){background:var(--gold);color:#fff}.vnav button:disabled{opacity:.35;cursor:default}.vnav .lab{flex:1;min-width:0;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vnav .lab small{display:block;font-size:12px;color:var(--soft);letter-spacing:.04em}@media (max-width:520px){.vnav button{padding:4px 10px;font-size:14px}.vnav .lab{font-size:14px}}
 .mapwrap{position:relative;background:var(--sea);overflow:hidden}
 .mapwrap svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
@@ -66,7 +69,7 @@ button{font:inherit;color:inherit}
 #tl{height:100px;position:relative;background:var(--paper);border-top:1px solid var(--line)}
 #tl svg{position:absolute;inset:0;width:100%;height:100%}
 .tlbar{position:absolute;left:10px;top:8px;display:flex;gap:6px;z-index:2}
-.tlbar button{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:13.5px}
+.tlbar button{min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:13.5px}.tlbar button:disabled{opacity:.4;cursor:default}.tlbar .spd{align-self:center;font-size:13.5px;min-width:2.2em;text-align:center;font-variant-numeric:tabular-nums}
 .land{fill:var(--land);stroke:var(--landedge);stroke-width:.8;vector-effect:non-scaling-stroke}
 .ripple{fill:none;stroke:var(--landedge);stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .grat{fill:none;stroke:var(--line);stroke-width:.6;stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
@@ -80,10 +83,11 @@ button{font:inherit;color:inherit}
 .fp circle{fill:var(--fam);stroke:none}.fp text{fill:var(--soft);paint-order:stroke;stroke:var(--sea);stroke-width:3px}
 .ship{fill:var(--gold);stroke:var(--ink);stroke-width:1}
 .lost{font-family:"IM Fell English",serif;fill:var(--blood);text-anchor:middle}
-@media (max-width:900px){body{height:auto}.stage{grid-template-columns:1fr;flex:none}.left{border-right:0;grid-template-rows:64vh auto}#panel{max-height:none}}
+@media (max-width:900px){body{height:auto}.stage{grid-template-columns:1fr;flex:none}.left{border-right:0;grid-template-rows:auto 64vh auto}#panel{max-height:none}}
 </style>
 <main class="stage">
  <div class="left">
+  <div class="vnav" id="vnav"><button id="vprev">‹ Previous</button><div class="lab" id="vlab" aria-live="polite"></div><button id="vnext">Next ›</button></div>
   <div class="mapwrap" id="mapwrap">
    <div class="loading" id="loading">Unrolling the chart…</div>
    <svg id="atl" role="img" aria-label="Chart of the Atlantic showing Blundell's voyages"></svg>
@@ -132,14 +136,15 @@ a{color:var(--route)}
 </main>
 
 <style>
-#storybox{position:fixed;left:max(2vw,14px);bottom:120px;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 240px);overflow:auto;background:var(--paper);border:1px solid var(--gold);border-radius:10px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20;display:none}
+#storybox{position:fixed;left:max(2vw,14px);bottom:120px;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 280px);overflow:auto;background:var(--paper);border:1px solid var(--gold);border-radius:10px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20;display:none}
 #storybox h3{font-size:26px;margin:2px 0 8px}
 #storybox .st{font-size:13px;color:var(--soft)}
 #storybox p{margin:0 0 12px;font-size:15.5px}
 #storybox figure img{aspect-ratio:16/9}
 #storybox .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;width:40px;height:40px;cursor:pointer}
 #storybox .bar{height:3px;background:var(--line);border-radius:2px;margin:6px 0 10px}#storybox .bar i{display:block;height:100%;background:var(--gold);border-radius:2px}
-@media (max-width:900px){#storybox{bottom:12px;max-height:56vh}#storybox figure img{max-height:120px}#storybox figcaption{display:none}}
+@media (max-width:900px){#storybox{position:static;order:1;width:auto;max-height:none;border-radius:0;border:0;border-top:2px solid var(--gold);border-bottom:1px solid var(--line);box-shadow:none;padding:14px 16px 18px}#storybox figure img{max-height:150px}#storybox figcaption{display:none}body.story-on .left{grid-template-rows:auto 48svh auto}body.story-on #tl,body.story-on #panel{display:none}body.story-on .key{display:none}#storybox .x{top:2px}}
+@media (min-width:901px){.stage{position:relative}#storybox{position:absolute;top:0;right:0;bottom:0;left:auto;width:400px;max-height:none;border-radius:0;border:0;border-left:1px solid var(--gold);box-shadow:-6px 0 18px rgba(0,0,0,.12)}}
 </style>
 <div id="storybox" role="dialog" aria-label="Guided story">
  <button class="x" id="sx" aria-label="Close story">×</button>
@@ -160,8 +165,52 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=d3.format(',');
-const SLA=[...SLAVING,...FAMILY_VOYAGES].sort((a,b)=>a.y-b.y);
-const S={tab:'mar',sel:{mar:'v1',sla:'s1'},story:-1,playing:null,fast:false};
+/* ---------- Family slaving voyages: routes from the database places ---------- */
+const TPL=k=>k&&TPLACES[k]?[TPLACES[k][0],TPLACES[k][1]]:null;
+const OUTA=['liverpool','nchan','ni','af1','af2','af3'];
+function toAfrica(b){const p=[...OUTA]; if(b[1]>12) return [...p,b]; p.push([-17.5,10]); if(b[0]<-9) return [...p,b];
+  p.push([-10,3.6]); if(b[1]>=0){if(b[0]>4)p.push([3,2.8]); return [...p,b]} p.push([2,0],[8,-3]); return [...p,b]}
+function crossing(b,a,name){
+  const p=[b];
+  if(b[1]<0) p.push([4,-3],[-12,-1.5]); else if(b[0]>-1) p.push([3,2],[-10,1.5]); else if(b[1]<12) p.push([-17,6.5]); else p.push([-22,14.5]);
+  if(a[1]<9){p.push([-40,7],[-50,7.6]);return [...p,a]}
+  if(a[1]>30){p.push([-45,14],[-58,19],[-66,25.5],[-73,31]); if(a[0]>-78) p.push('capes','bay'); else p.push([a[0]+2.2,a[1]-.6]); return [...p,a]}
+  if(name==='Cap Français'||name==='Bahamas'){p.push([-45,14],[-60,20.5],[-68,22.4]); return [...p,a]}
+  p.push([-45,13]);
+  if(a[0]>-66.2&&a[1]<19){p.push([a[0]+4.5,a[1]-.4]);return [...p,a]}
+  p.push([-60,14.4],[-66,15.2]);
+  if(name==='Havana'){p.push([-73,16.2],[-80,18.6],[-85,21.4],[-84.2,22.7]);return [...p,a]}
+  if(name==='Puerto Rico'){p.push([-66.1,17.3]);return [...p,a]}
+  p.push([(a[0]-66)/2+(-.5),Math.min(16.3,a[1]-1.2)]); return [...p,a];
+}
+function homeFrom(a){
+  if(a[1]>30) return [...HOME_VA,'liverpool'];
+  if(a[0]<-70) return [[-74.3,19.9],[-74.2,30.5],'h2','h3','h4','ni','nchan','liverpool'];
+  if(a[1]<9) return [[-55,11],'b2','b3','b4','h4','ni','nchan','liverpool'];
+  return [...HOME_BB,'liverpool'];
+}
+const OUTC={'Voyage completed as intended':'Completed','Captured by slaves: ship did not reach the Americas':'Seized by the captives; the ship never reached the Americas','Captured by slaves, recaptured and landed slaves in the Americas':'Seized by the captives, then recaptured; captives landed in the Americas'};
+const outText=o=>OUTC[o]||String(o||'').replace(/slaves/g,'captives');
+TRADE.forEach(v=>{
+  const b=TPL(v.buy), a=TPL(v.land), lab=k=>k&&TPLACES[k]?TPLACES[k][2]:null;
+  v.title=v.ship; v.d=v.n-v.l; v.buyL=lab(v.buy); v.landL=lab(v.land);
+  v.vague=(v.buy&&TPLACES[v.buy][3])||(v.land&&TPLACES[v.land][3]);
+  v.mp=b&&a?crossing(b,a,v.landL):null;
+  let p=null, mark=null;
+  if(v.c==='ok'||v.c==='unknown'||((v.c==='wreck'||v.c==='captured'||v.c==='revolt')&&a)){
+    if(b&&a){p=[...toAfrica(b),...crossing(b,a,v.landL).slice(1)]; if(v.c==='ok'&&!/fate unknown|Sold in|condemned|Returned direct/i.test(v.out)) p=[...p,...homeFrom(a).slice(0)]}
+    else if(b){p=toAfrica(b)}
+    else if(a){p=[...OUTA,[-17.5,10],[-10,3.6],[-4,4.6],...crossing([-4,4.6],a,v.landL).slice(1)]}
+    if(v.c!=='ok') mark=p?p[p.length-1]:null;
+    if(v.c==='unknown'&&!a&&b) mark=b;
+  } else if(b){p=toAfrica(b); mark=b}
+  else {p=['liverpool','nchan','ni','af1','af2']; mark=W.af2}
+  if(v.c!=='ok'&&!mark&&p) mark=p[p.length-1];
+  v.path=p; v.mark=mark?(Array.isArray(mark)?mark:(P[mark]||W[mark])):null;
+});
+const SLA=[...SLAVING,...TRADE].sort((a,b)=>a.y-b.y||((a.b&&a.b[0])||a.y)-((b.b&&b.b[0])||b.y)||((a.b&&a.b[1])||0)-((b.b&&b.b[1])||0));
+const SPEEDS=[.5,1,2,4];
+const S={tab:'mar',sel:{mar:'v1',sla:'s1'},story:-1,playing:null,fast:false,speed:1};
 const ALL=[...VOYAGES,...SLA];
 const byId=Object.fromEntries(ALL.map(v=>[v.id,v]));
 const pt=k=>Array.isArray(k)?k:(P[k]||W[k]);
@@ -216,13 +265,28 @@ function declutter(){
     if(placed.some(q=>!(r.right<q.left||r.left>q.right||r.bottom<q.top||r.top>q.bottom))) n.style.display='none'; else placed.push(r)});
 }
 const LEFT=['philadelphia','potomac','rappahannock','jamesriver','jamaica','montserrat','nevis','demerara','dublin','derry','cork','westafrica','sierraleone'];
+function updateNav(){
+  const pv=$('#vprev'),nx=$('#vnext'),lb=$('#vlab'); if(!pv) return;
+  if(S.story>=0){const s=STORY[S.story];lb.innerHTML=`<small>GUIDED STORY · ${S.story+1} OF ${STORY.length}</small>${esc(s.h)}`;pv.disabled=S.story===0;nx.disabled=false;nx.textContent=S.story===STORY.length-1?'Finish':'Next ›';return}
+  const list=S.tab==='mar'?VOYAGES:SLA, i=list.findIndex(v=>v.id===S.sel[S.tab]), v=list[i];
+  lb.innerHTML=`<small>VOYAGE ${i+1} OF ${list.length}</small>${v?'<i>'+esc(v.ship)+'</i>, '+(S.tab==='mar'?yrs(v):v.y):''}`;
+  pv.disabled=false;nx.disabled=false;nx.textContent='Next ›';
+}
+function stepNav(d){
+  if(S.story>=0){if(d<0){if(S.story>0)showStory(S.story-1)}else if(S.story<STORY.length-1)showStory(S.story+1);else closeStory();return}
+  if(S.playing){clearInterval(S.playing);S.playing=null;S.fast=false}
+  const list=S.tab==='mar'?VOYAGES:SLA, i=list.findIndex(v=>v.id===S.sel[S.tab]);
+  select(list[(i+d+list.length)%list.length].id);
+}
 function renderAtl(){
+  updateNav();
   if(!gA) return;
   const R=gA.select('#routes').html(''), Pg=gA.select('#ports').html(''), F=gA.select('#fpl').html(''); gA.select('#fx').html('');
   const sel=S.story>=0&&!STORY[S.story].sel?null:S.sel[S.tab];
-  let set=S.tab==='mar'?VOYAGES:SLA.filter(v=>v.path);
-  if(S.tab==='sla') famPlaces(F);
-  const selV=byId[sel], selIdx=set.findIndex(v=>v.id===sel);
+  const selV=byId[sel];
+  if(S.tab==='sla'){renderTrade(R,Pg,selV);counter(K);if(selV&&selV.path)sail(R.select('.rt[data-on="1"]').node());key();return}
+  let set=VOYAGES;
+  const selIdx=set.findIndex(v=>v.id===sel);
   set.forEach((v,i)=>{
     const on=v.id===sel, before=S.tab!=='mar'||selIdx<0||i<=selIdx;
     const w=on?3.2:(before?1.4:.8), o=on?1:(before?.45:.14);
@@ -247,6 +311,36 @@ function renderAtl(){
   if(selV&&selV.path) sail(R.select('.rt[data-on="1"]').node());
   key();
 }
+function renderTrade(R,Pg,selV){
+  const bg=R.append('g').attr('class','bg');
+  TRADE.forEach(v=>{if(!v.mp||v===selV)return;
+    const g=bg.append('g');
+    g.append('path').attr('class','rt sl').attr('d',line(v.mp.map(k=>proj(pt(k))))).attr('data-w',.7).attr('opacity',v.c==='ok'?.16:.3);
+    g.append('path').attr('class','hit').attr('d',line(v.mp.map(k=>proj(pt(k))))).on('click',()=>select(v.id)).append('title').text(`${v.y} ${v.ship}`)});
+  SLAVING.forEach(v=>{if(!v.path||v===selV)return;
+    const g=R.append('g');
+    g.append('path').attr('class','rt sl vague').attr('d',dOf(v)).attr('data-w',1.1).attr('opacity',.45);
+    g.append('path').attr('class','hit').attr('d',dOf(v)).on('click',()=>select(v.id)).append('title').text(`${v.y} ${v.ship}`)});
+  if(selV&&selV.path){
+    const g=R.append('g');
+    g.append('path').attr('class',`rt sl ${selV.vague?'vague':''}`).attr('d',dOf(selV)).attr('data-w',3).attr('opacity',1).attr('data-on',1);
+  }
+  const use={}; TRADE.forEach(v=>{[v.buy,v.land].forEach(k=>{if(k&&!TPLACES[k][3])use[k]=(use[k]||0)+1})});
+  const selK=new Set(selV?[selV.buy,selV.land].filter(Boolean):[]);
+  const done=new Set();
+  const dot=(ll,name,big,left,pr)=>{const [x,y]=proj(ll); const key=Math.round(x)+','+Math.round(y); if(done.has(key)&&!big)return; done.add(key);
+    const g=Pg.append('g').attr('class',big?'port':'fp').attr('opacity',big?1:.85);
+    g.append('circle').attr('cx',x).attr('cy',y).attr('data-r',big?4.2:2.4).attr('r',(big?4.2:2.4)/K);
+    g.append('text').attr('x',x).attr('y',y).attr('data-dx',left?-6:6).attr('data-dy',4).attr('data-s',big?12:10.5).attr('data-p',pr).attr('text-anchor',left?'end':'start').text(name)};
+  dot(P.liverpool.slice(0,2),'Liverpool',true,false,99);
+  [...selK].forEach(k=>{const t=TPLACES[k];dot([t[0],t[1]],t[2]+(t[3]?' (port not recorded)':''),true,t[4]==='am',90)});
+  Object.entries(use).sort((a,b)=>b[1]-a[1]).forEach(([k,c])=>{if(selK.has(k))return;const t=TPLACES[k];dot([t[0],t[1]],t[2],false,t[4]==='am',c)});
+  if(selV&&selV.mark){const [x,y]=proj(selV.mark);const fx=gA.select('#fx');
+    fx.append('text').attr('class','lost').attr('x',x).attr('y',y).attr('data-dx',0).attr('data-dy',8).attr('data-s',24).text('✕');
+    const word={wreck:'wrecked',captured:'captured',revolt:'seized by the captives',unknown:'no further record'}[selV.c];
+    if(word) fx.append('text').attr('class','lost').attr('x',x).attr('y',y).attr('data-dx',0).attr('data-dy',30).attr('data-s',14).text(word)}
+  if(selV&&selV.lost){const [x,y]=proj(P.madagascar);gA.select('#fx').append('text').attr('class','lost').attr('x',x).attr('y',y).attr('data-dx',-30).attr('data-dy',34).attr('data-s',20).text('lost?')}
+}
 function famPlaces(F){
   const gl=F.append('g').attr('opacity',.2);
   FPLACES.africa.forEach(a=>gl.append('path').attr('class','rt fm').attr('data-w',.7).attr('d',line([proj(P.liverpool),proj(W.ni),proj(W.af1),proj([a[1]-6,a[2]+4]),proj([a[1],a[2]])])));
@@ -261,7 +355,7 @@ let shipT=null;
 function sail(node){
   if(shipT){shipT.stop();shipT=null}
   if(!node||reduce) return;
-  const L=node.getTotalLength(); const dur=S.fast?Math.min(2000,700+L*1.5):Math.min(5200,1400+L*4);
+  const L=node.getTotalLength(); const dur=(S.fast?Math.min(2600,900+L*1.6):Math.min(5200,1400+L*4))/S.speed;
   node.setAttribute('stroke-dasharray',`${L} ${L}`); node.setAttribute('stroke-dashoffset',L);
   const ship=gA.select('#fx').append('circle').attr('class','ship').attr('r',5/K);
   shipT=d3.timer(e=>{const t=Math.min(1,e/dur), q=d3.easeCubicInOut(t), p=node.getPointAtLength(q*L);
@@ -279,30 +373,36 @@ function zoomTo(v){
 const VIEW={mar:null,sla:{path:['liverpool','madagascar','demerara','jamaica','jamesriver',[-80,20]]},liv:{path:[[-9,57],[1,51.3],[-6,52]]}};
 function key(){
   $('#key').innerHTML={mar:'<i></i>Voyages Blundell sailed in, 1687–1714. Click a route or a year.',
-    sla:'<i class="b"></i>Bryan’s own slaving voyages <i class="b d" style="margin-left:6px"></i>port not exact<br><i class="f"></i>Places named in his family’s voyages, 1722–1808'}[S.tab];
+    sla:'<i class="b"></i>The crossing from Africa of each of the family’s 179 recorded voyages, 1722–1808. Click a line, a dot or a year. <span style="color:var(--blood)">✕</span> wrecked, captured or seized'}[S.tab];
 }
 
 /* ---------- Timeline ---------- */
 function drawTL(){
   const svg=d3.select('#tlsvg'); svg.selectAll('*').remove();
   const w=$('#tl').clientWidth, h=$('#tl').clientHeight, narrow=w<520;
-  $('#tlbar').innerHTML=`<button id="play">${S.playing?'Pause':(S.tab==='mar'?'Play the voyages':'Play the voyages')}</button>`;
+  $('#tlbar').innerHTML=`<button id="play">${S.playing?'Pause':'Play the voyages'}</button><button id="slower" aria-label="Slower" title="Slower">−</button><span class="spd" aria-live="polite">${S.speed<1?'½':S.speed}×</span><button id="faster" aria-label="Faster" title="Faster">+</button>`;
   $('#play').onclick=togglePlay;
+  $('#slower').onclick=()=>setSpeed(-1); $('#faster').onclick=()=>setSpeed(1);
+  $('#slower').disabled=S.speed===SPEEDS[0]; $('#faster').disabled=S.speed===SPEEDS[SPEEDS.length-1];
   const dom=S.tab==='mar'?[1686.5,1715]:[1716,1810];
   const x=d3.scaleLinear().domain(dom).range([16,w-16]);
   const ax=svg.append('g').attr('transform',`translate(0,${h-20})`);
   ax.append('line').attr('x1',16).attr('x2',w-16).attr('stroke','var(--line)');
   x.ticks(narrow?5:12).filter(Number.isInteger).forEach(t=>{ax.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y2',4).attr('stroke','var(--soft)');ax.append('text').attr('x',x(t)).attr('y',16).attr('text-anchor','middle').attr('font-size',12).attr('fill','var(--soft)').text(t)});
   const sel=S.sel[S.tab];
-  const items=(S.tab==='mar'?VOYAGES:SLA).map(v=>({id:v.id,a:v.y,b:v.y2||v.y,l:v.ship,f:v.id[0]==='f'}));
-  const lanes={}; items.forEach(it=>{let l=0;while((lanes[l]??-1e9)>it.a-0.6)l++;lanes[l]=it.b;it.lane=l});
   if(S.tab==='sla'){
-    const lh=Math.max(1.5,(h-72)/12);
-    FAMILY.forEach((f,i)=>svg.append('rect').attr('x',x(f[3])).attr('width',Math.max(3,x(f[4]+1)-x(f[3]))).attr('y',52+i*lh).attr('height',Math.max(1.2,lh-.8)).attr('fill','var(--fam)').attr('opacity',.55).append('title').text(`${f[0]}, ${f[3]}–${f[4]}: ${f[5]} voyages`));
-    if(!narrow) svg.append('text').attr('x',w-16).attr('y',46).attr('text-anchor','end').attr('font-size',11.5).attr('fill','var(--soft)').text('Below: years each family member was trading');
+    const cnt={}, per={}; SLA.forEach(v=>{const yy=Math.round(v.y);per[yy]=(per[yy]||0)+1}); const stp=Math.min(7,(h-(narrow?58:34))/Math.max(...Object.values(per))), rr=Math.min(3,stp/2+.4);
+    SLA.forEach(v=>{const yy=Math.round(v.y); const k=cnt[yy]=(cnt[yy]||0)+1; const on=v.id===sel;
+      const cy=h-27-(k-1)*stp, cx=x(yy+.5);
+      const g=svg.append('g').style('cursor','pointer').on('click',()=>select(v.id));
+      g.append('circle').attr('cx',cx).attr('cy',cy).attr('r',on?4.2:rr).attr('fill',on?'var(--gold)':(v.src==='book'?'var(--paper)':(v.c&&v.c!=='ok'?'var(--ink)':'var(--blood)'))).attr('stroke',v.src==='book'||on?'var(--ink)':'none').attr('stroke-width',1).attr('opacity',on?1:.85);
+      g.append('title').text(`${v.y} ${v.ship}${v.c&&v.c!=='ok'?' ('+outText(v.out)+')':''}${v.src==='book'?' (from the book)':''}`)});
     svg.append('line').attr('x1',x(1807)).attr('x2',x(1807)).attr('y1',8).attr('y2',h-20).attr('stroke','var(--blood)').attr('stroke-dasharray','2 3');
     if(!narrow) svg.append('text').attr('x',x(1807)-4).attr('y',18).attr('text-anchor','end').attr('font-size',11.5).attr('fill','var(--blood)').text('Abolition Act');
+    return;
   }
+  const items=VOYAGES.map(v=>({id:v.id,a:v.y,b:v.y2||v.y,l:v.ship}));
+  const lanes={}; items.forEach(it=>{let l=0;while((lanes[l]??-1e9)>it.a-0.6)l++;lanes[l]=it.b;it.lane=l});
   items.forEach(it=>{const on=it.id===sel; const y=(S.tab==='mar'?54:36)-it.lane*9;
     const g=svg.append('g').style('cursor','pointer').on('click',()=>select(it.id));
     g.append('rect').attr('x',x(it.a)-3).attr('y',y-5).attr('width',Math.max(8,x(it.b+.9)-x(it.a))).attr('height',8).attr('rx',2)
@@ -310,20 +410,30 @@ function drawTL(){
     g.append('title').text(`${it.a}${it.b!==it.a?'–'+it.b:''} ${it.l}`);
   });
 }
+function playGap(){return (S.tab==='mar'?(reduce?2500:4200):(reduce?2000:2800))/S.speed}
+function startTimer(){
+  const list=S.tab==='mar'?VOYAGES:SLA;
+  const step=()=>{const i=list.findIndex(v=>v.id===S.sel[S.tab]);select(list[(i+1)%list.length].id,{noZoom:true})};
+  clearInterval(S.playing); S.playing=setInterval(step,playGap()); return step;
+}
 function togglePlay(){
   if(S.playing){clearInterval(S.playing);S.playing=null;S.fast=false;drawTL();return}
-  const list=S.tab==='mar'?VOYAGES:SLA;
   S.fast=S.tab==='sla';
-  const step=()=>{const i=list.findIndex(v=>v.id===S.sel[S.tab]);select(list[(i+1)%list.length].id,{noZoom:S.tab==='mar'})};
-  S.playing=setInterval(step,S.tab==='mar'?(reduce?2500:4200):(reduce?2000:2600)); step(); drawTL();
+  if(S.tab==='sla') atl.transition().duration(reduce?0:600).call(zA.transform,d3.zoomIdentity);
+  const step=startTimer(); step(); drawTL();
+}
+function setSpeed(d){
+  const i=Math.max(0,Math.min(SPEEDS.length-1,SPEEDS.indexOf(S.speed)+d)); S.speed=SPEEDS[i];
+  if(S.playing) startTimer();
+  drawTL();
 }
 
 /* ---------- Panel ---------- */
 const COMMONS=n=>`https://commons.wikimedia.org/wiki/Special:FilePath/${n}?width=900`;
 function fig(img,cap,credit,alt){
   if(!img) return '';
-  const remote=img[0]==='@', src=remote?COMMONS(img.slice(1)):`img/${img}.jpg`;
-  const fb=alt?`this.onerror=null;this.src='img/${alt}.jpg'`:`this.closest('figure').remove()`;
+  const remote=img[0]==='@', src=remote?COMMONS(img.slice(1)):`${img}.jpg`;
+  const fb=alt?`this.onerror=null;this.src='${alt}.jpg'`:`this.closest('figure').remove()`;
   return `<figure><img src="${src}" alt="${esc(cap)}" loading="lazy" ${img==='sermon'?'class="tall"':''} onerror="${fb}"><figcaption>${esc(cap)}${credit?` (${esc(credit)})`:''}</figcaption></figure>`;
 }
 const yrs=v=>`${v.y}${v.y2?'–'+String(v.y2).slice(2):''}`;
@@ -340,21 +450,54 @@ function panel(){
     ${listHTML(VOYAGES,sel,v=>`<span class="sh">${esc(v.ship)}</span> · ${esc(v.route)}`)}
     <p class="small" style="margin-top:14px">Source: Appendix D, “The Recorded Voyages of Bryan Blundell, 1687–1714”. Routes are drawn as likely sailing tracks, not logged positions.</p>`;
   } else {
-    const v=byId[sel], i=SLA.indexOf(v), n=SLA.length, B=BRYAN_TOTAL, T=FAMILY_TOTAL, x=d3.scaleLinear().domain([1720,1810]).range([0,100]);
+    const v=byId[sel], i=SLA.indexOf(v), n=SLA.length;
+    const sum=(arr,f)=>arr.reduce((t,x)=>t+f(x),0);
+    const T={v:TRADE.length,n:sum(TRADE,x=>x.n),l:sum(TRADE,x=>x.l)}; T.x=T.n-T.l;
+    const LV=TRADE.filter(x=>x.l>0), died=sum(LV,x=>x.n-x.l), dpct=Math.round(died/sum(LV,x=>x.n)*100);
+    const BR=TRADE.filter(x=>x.fam.includes('Bryan Blundell')), Bn=sum(BR,x=>x.n), Bl=sum(BR,x=>x.l);
+    const nW=TRADE.filter(x=>x.c==='wreck').length, nC=TRADE.filter(x=>x.c==='captured').length, nR=TRADE.filter(x=>x.resist).length;
+    const fams={}; TRADE.forEach(x=>x.fam.forEach(f=>{const r=fams[f]||(fams[f]={a:9999,b:0,v:0,n:0,l:0});r.a=Math.min(r.a,x.y);r.b=Math.max(r.b,x.y);r.v++;r.n+=x.n;r.l+=x.l}));
+    const famRows=Object.entries(fams).sort((p,q)=>p[1].a-q[1].a||q[1].v-p[1].v);
+    const xs=d3.scaleLinear().domain([1720,1810]).range([0,100]);
+    const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const when=d=>d&&d[0]?((d[1]?(d[2]?d[2]+' ':'')+MON[d[1]-1]+' ':'')+d[0]):null;
+    let card='';
+    if(v.src==='book'){
+      card=`<div class="card grave">${fig(v.img,v.cap)}<h3><i>${esc(v.title)}</i>, ${yrs(v)}</h3>
+      <dl class="meta"><dt>Owners</dt><dd>${esc(v.owners)}</dd>${v.master?`<dt>Master</dt><dd>${esc(v.master)}</dd>`:''}<dt>Route</dt><dd>${esc(v.route)}</dd>${v.l!=null?`<dt>Embarked</dt><dd>${v.n}</dd><dt>Died</dt><dd>${v.d}</dd><dt>Landed</dt><dd>${v.l}</dd>`:''}${v.approx?`<dt>Recorded</dt><dd>${esc(v.approx)}</dd>`:''}<dt>Source</dt><dd>The book (not in the Trans-Atlantic database)</dd></dl>
+      <p>${esc(v.text)}</p>${v.path?'':'<p class="small">Not drawn on the chart: the ports are not given in the book.</p>'}`;
+    } else {
+      const N=NOTES[v.id]||{}, fam=v.fam.join(', '), others=v.inv.filter(p=>!v.fam.includes(p));
+      const buy=v.buyL?(v.buyL+(TPLACES[v.buy][3]?' (port not recorded)':'')):null, land=v.landL?(v.landL+(TPLACES[v.land][3]?' (port not recorded)':'')):null;
+      let auto=`Sailed from Liverpool${when(v.b)?' in '+when(v.b).replace(/^\d+ /,''):''}. `;
+      if(v.n) auto+=`${fmt(v.n)} people were taken aboard${buy?' at '+buy:' in Africa'}. `; else auto+='No captives had been taken aboard. ';
+      if(v.l) auto+=`${fmt(v.l)} were landed${land?' at '+land:' in the Americas'}. `;
+      if(v.n&&v.l&&v.n>v.l&&(v.c==='ok'||v.c==='unknown')) auto+=`${fmt(v.n-v.l)} died on the crossing. `;
+      if(v.c!=='ok') auto+=outText(v.out)+'.';
+      const pc=v.n&&v.l?Math.round((v.n-v.l)/v.n*100):null;
+      card=`<div class="card grave">${fig(N.img,N.cap)}<h3><i>${esc(v.ship)}</i>, ${v.y}</h3>
+      <dl class="meta"><dt>Family</dt><dd>${esc(fam)}</dd>${v.capt.length?`<dt>Captain</dt><dd>${esc(v.capt.join(', '))}</dd>`:''}${others.length?`<dt>Other owners</dt><dd>${esc(others.join(', '))}</dd>`:''}
+      ${v.rig||v.tons?`<dt>Vessel</dt><dd>${esc([v.rig,v.tons?v.tons+' tons':null].filter(Boolean).join(', '))}</dd>`:''}${v.crew?`<dt>Crew</dt><dd>${v.crew}</dd>`:''}
+      ${when(v.b)?`<dt>Sailed</dt><dd>${esc(when(v.b))}</dd>`:''}${buy?`<dt>Captives taken</dt><dd>${esc(buy)}</dd>`:''}${land?`<dt>Landed at</dt><dd>${esc(land)}</dd>`:''}
+      <dt>Embarked</dt><dd>${fmt(v.n)}</dd><dt>Landed</dt><dd>${fmt(v.l)}</dd>${v.n>v.l?`<dt>Not landed</dt><dd>${fmt(v.n-v.l)}${pc!=null&&v.c==='ok'?` (${pc}% died)`:''}</dd>`:''}
+      ${v.days?`<dt>Crossing</dt><dd>${v.days} days</dd>`:''}${v.women?`<dt>Women landed</dt><dd>${v.women}%</dd>`:''}${v.child?`<dt>Children</dt><dd>${v.child}%</dd>`:''}
+      ${v.resist?`<dt>Resistance</dt><dd>${esc(v.resist==='Slave insurrection'?'Rising by the captives':v.resist)}</dd>`:''}<dt>Outcome</dt><dd>${esc(outText(v.out))}${v.captor&&v.captor!=='Natural hazard'&&v.captor!=='African'?' ('+esc(v.captor)+')':''}</dd></dl>
+      <p>${esc(N.text||auto)}</p><p class="small">Slave Voyages database, voyage ${v.vid}. Numbers are the database’s estimates.</p>`;
+    }
     h=`<h2>The slave trade</h2><p class="intro">In 1717, after a losing voyage, Blundell turned his ship and his capital to the trade Bassnett had warned him about. His children, grandchildren and great-grandchildren carried it on until weeks after Parliament abolished it in 1807.</p>
-    <span class="lbl">Bryan Blundell, ${B.years}</span>
-    <div class="figs"><div><b>${B.voyages}</b><span>recorded voyages</span></div><div><b>${fmt(B.n)}</b><span>people embarked</span></div><div class="x"><b>${fmt(B.d)}</b><span>died at sea (${B.pct}%)</span></div></div>
-    <span class="lbl">With his descendants, 1722–1808</span>
-    <div class="figs"><div><b>${T.voyages}</b><span>recorded voyages</span></div><div><b>${fmt(T.n)}</b><span>people embarked</span></div><div class="x"><b>${fmt(T.d)}</b><span>died at sea (17%)</span></div></div>
-    <div class="card grave">${fig(v.img,v.cap)}<h3><i>${esc(v.title)}</i>${v.id[0]==='s'?', '+yrs(v):''}</h3>
-    <dl class="meta"><dt>Owners</dt><dd>${esc(v.owners)}</dd>${v.master?`<dt>Master</dt><dd>${esc(v.master)}</dd>`:''}<dt>Route</dt><dd>${esc(v.route)}</dd>${v.l!=null?`<dt>Embarked</dt><dd>${v.n}</dd><dt>Died at sea</dt><dd>${v.d}</dd><dt>Landed</dt><dd>${v.l}</dd>`:(v.n?`<dt>People</dt><dd>${v.n}</dd>`:'')}${v.approx?`<dt>Recorded</dt><dd>${esc(v.approx)}</dd>`:''}</dl>
-    <p>${esc(v.text)}</p>${v.path?'':'<p class="small">Not drawn on the chart: the ports are not given in the book.</p>'}
-    <div class="nav2"><button data-go="${SLA[(i-1+n)%n].id}">Earlier</button><button data-go="${SLA[(i+1)%n].id}">Next</button></div></div>
-    ${listHTML(SLA,sel,v=>`<span class="sh">${esc(v.ship)}</span>${v.id[0]==='f'?' · family':''}`)}
-    <span class="lbl" style="margin-top:22px">The family’s recorded voyages</span>
-    <div class="fam">${FAMILY.map(f=>`<div class="frow"><div class="nm"><b>${esc(f[0])}</b><span>${esc([f[2],f[1]].filter(Boolean).join(', '))}${f[9]?'. '+esc(f[9]):''}</span></div><div class="track" title="${f[3]}–${f[4]}"><i style="left:${x(f[3])}%;width:${x(f[4]+1)-x(f[3])}%"></i></div><div class="n">${f[5]}<br><span class="small">${fmt(f[6])}</span></div></div>`).join('')}</div>
-    <p class="small">Bars: years active, 1720 to 1810. Right: voyages, and people embarked.</p>
-    <p class="small" style="margin-top:14px">Source: Appendix E. Some voyages had more than one family owner, so the family total counts each voyage once. Chapter 18 describes six of Bryan’s early voyages in detail (${fmt(EARLY_SIX.n)} people embarked, ${EARLY_SIX.d} died); only those with known ports are drawn. Place names on the chart follow the Bluecoat’s Echoes and Origins map of the family’s voyages (research by Michelle Girvan); the faint lines show the shape of the trade, not the number of ships.</p>`;
+    ${card}<div class="nav2"><button data-go="${SLA[(i-1+n)%n].id}">Earlier</button><button data-go="${SLA[(i+1)%n].id}">Next</button></div></div>
+    <span class="lbl" style="margin-top:22px">The family’s recorded voyages, 1722–1808</span>
+    <div class="figs"><div><b>${T.v}</b><span>voyages</span></div><div><b>${fmt(T.n)}</b><span>people embarked</span></div><div><b>${fmt(T.l)}</b><span>landed in the Americas</span></div><div class="x"><b>${fmt(T.x)}</b><span>never landed</span></div></div>
+    <p class="small">On the ${LV.length} voyages that landed captives, ${fmt(died)} people (${dpct}%) died on the crossing. ${nW} ships were wrecked or condemned and ${nC} were captured; on ${nR} voyages the captives rose against the crew.</p>
+    <span class="lbl">Bryan Blundell, to 1756</span>
+    <div class="figs"><div><b>${BR.length}</b><span>voyages in the database</span></div><div><b>${fmt(Bn)}</b><span>people embarked</span></div><div class="x"><b>${fmt(Bn-Bl)}</b><span>died on the crossing</span></div></div>
+    <p class="small">The book adds the Cleveland’s voyage to Madagascar, which is not in the database. The database names Blundell as “Benjamin” on the Good Intention’s voyages; they are counted here as his.</p>
+    <span class="lbl" style="margin-top:22px">Who invested</span>
+    <div class="fam">${famRows.map(([f,r])=>{const inf=FAMILY_INFO[f];return `<div class="frow"><div class="nm"><b>${esc(f)}</b><span>${esc(inf?[inf[1],inf[0]].filter(Boolean).join(', '):'')}</span></div><div class="track" title="${r.a}–${r.b}"><i style="left:${xs(r.a)}%;width:${xs(r.b+1)-xs(r.a)}%"></i></div><div class="n">${r.v}<br><span class="small">${fmt(r.n)}</span></div></div>`}).join('')}</div>
+    <p class="small">Bars: years active, 1720 to 1810. Right: voyages, and people embarked. Most voyages had several family investors, so these rows add up to more than ${T.v}. Voyages naming “Bryan Blundell” that sailed after his death in January 1756 are counted under his son Bryan Jnr.</p>
+    <span class="lbl" style="margin-top:18px">Every voyage</span>
+    ${listHTML(SLA,sel,x=>`<span class="sh">${esc(x.ship)}</span>${x.src==='book'?' · from the book':(x.buyL&&x.landL?` · ${esc(x.buyL)} to ${esc(x.landL)}`:'')}${x.c&&x.c!=='ok'?` · <span style="color:var(--blood)">${esc({wreck:'wrecked',captured:'captured',revolt:'seized by the captives',unknown:'no further record'}[x.c])}</span>`:''}`)}
+    <p class="small" style="margin-top:14px">Source: the Trans-Atlantic Slave Trade Database (slavevoyages.org), every voyage naming a Blundell, Crosbie or Shaw of the family as owner or captain, with three voyages from the book. Routes are drawn from the ports recorded; where the database gives only a region the line is dashed.</p>`;
   }
   el.innerHTML=h;
   el.querySelectorAll('[data-id],[data-go]').forEach(b=>b.onclick=()=>select(b.dataset.id||b.dataset.go));
@@ -381,20 +524,22 @@ $('#zout').onclick=()=>atl.transition().duration(300).call(zA.scaleBy,1/1.6);
 $('#zreset').onclick=()=>atl.transition().duration(400).call(zA.transform,d3.zoomIdentity);
 
 /* ---------- Story ---------- */
-function showStory(i){
-  S.story=i; const s=STORY[i]; $('#storybox').style.display='block'; $('#storyBtn').setAttribute('aria-pressed',true);
+function showStory(i,go){
+  S.story=i; const s=STORY[i]; $('#storybox').style.display='block'; document.body.classList.add('story-on'); $('#storyBtn').setAttribute('aria-pressed',true);
   if(S.tab!==s.t) setTab(s.t,true);
   if(s.sel) select(s.sel); else {renderAtl(); drawTL(); panel(); zoomTo(VIEW.liv)}
   $('#sst').textContent=`${i+1} of ${STORY.length}`; $('#sbar').style.width=((i+1)/STORY.length*100)+'%';
   $('#sh').textContent=s.h; $('#sp').textContent=s.p;
   $('#simg').innerHTML=s.img?fig(s.img,s.cap):'';
   $('#sliv').style.display=s.liv?'':'none';
+  if(go&&matchMedia('(max-width:900px)').matches){const m=$('#vnav'); if(m) window.scrollTo({top:m.getBoundingClientRect().top+scrollY-4,behavior:reduce?'auto':'smooth'})}
   $('#sprev').disabled=i===0; $('#snext').textContent=i===STORY.length-1?'Finish':'Next';
 }
-function closeStory(){S.story=-1;$('#storybox').style.display='none';$('#storyBtn').setAttribute('aria-pressed',false);renderAtl()}
-$('#storyBtn').onclick=()=>S.story>=0?closeStory():showStory(0);
-$('#snext').onclick=()=>S.story<STORY.length-1?showStory(S.story+1):closeStory();
-$('#sprev').onclick=()=>S.story>0&&showStory(S.story-1);
+function closeStory(){S.story=-1;$('#storybox').style.display='none';document.body.classList.remove('story-on');$('#storyBtn').setAttribute('aria-pressed',false);renderAtl()}
+$('#storyBtn').onclick=()=>S.story>=0?closeStory():showStory(0,1);
+$('#snext').onclick=()=>S.story<STORY.length-1?showStory(S.story+1,1):closeStory();
+$('#vprev').onclick=()=>stepNav(-1);$('#vnext').onclick=()=>stepNav(1);
+$('#sprev').onclick=()=>S.story>0&&showStory(S.story-1,1);
 $('#sx').onclick=closeStory;
 document.addEventListener('keydown',e=>{if(S.story<0)return;if(e.key==='ArrowRight')$('#snext').click();if(e.key==='ArrowLeft')$('#sprev').click();if(e.key==='Escape')closeStory()});
 
@@ -406,5 +551,6 @@ fetch('land.json').then(r=>r.json()).then(j=>{land=topojson.feature(j,j.objects.
 });
 }
 </script>
+<script>(function(){var s=document.querySelector(".stage"),b=document.getElementById("storybox");if(s&&b)s.appendChild(b)})();</script>
 </body>
 </html>
