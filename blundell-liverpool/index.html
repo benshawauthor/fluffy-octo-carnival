@@ -161,7 +161,7 @@ const COMMONS=n=>`https://commons.wikimedia.org/wiki/Special:FilePath/${n}?width
 const FILEPAGE=n=>`https://commons.wikimedia.org/wiki/File:${n}`;
 function fig(img,cap,credit,old,tall){
   if(!img) return '';
-  const remote=img[0]==='@', src=remote?COMMONS(img.slice(1)):`img/${img}.jpg`;
+  const remote=img[0]==='@', src=remote?COMMONS(img.slice(1)):`${img}.jpg`;
   const cr=credit?` <span>(${remote?`<a href="${FILEPAGE(img.slice(1))}" target="_blank" rel="noopener">${esc(credit)}</a>`:esc(credit)})</span>`:'';
   return `<figure class="${old?'old':''}"><img src="${src}" alt="${esc(cap)}" loading="lazy" ${tall?'class="tall"':''} onerror="this.closest('figure').remove()"><figcaption>${esc(cap)}${cr}</figcaption></figure>`;
 }
