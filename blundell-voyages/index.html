@@ -41,6 +41,7 @@ button{font:inherit;color:inherit}
 </style>
 <header class="top">
  <div>
+  <a href="../index.html" style="display:inline-block;font-size:13px;letter-spacing:.04em;color:var(--soft);text-decoration:none;margin-bottom:2px">← Ben Shaw · Author</a>
   <h1>Bryan Blundell’s Voyages</h1>
   <div class="sub">Mariner, merchant and slave trader of Liverpool, 1674–1756. From Ben Shaw’s <i>The Slave Trader</i>.</div>
  </div>
@@ -322,8 +323,8 @@ function togglePlay(){
 const COMMONS=n=>`https://commons.wikimedia.org/wiki/Special:FilePath/${n}?width=900`;
 function fig(img,cap,credit,alt){
   if(!img) return '';
-  const remote=img[0]==='@', src=remote?COMMONS(img.slice(1)):`img/${img}.jpg`;
-  const fb=alt?`this.onerror=null;this.src='img/${alt}.jpg'`:`this.closest('figure').remove()`;
+  const remote=img[0]==='@', src=remote?COMMONS(img.slice(1)):`${img}.jpg`;
+  const fb=alt?`this.onerror=null;this.src='${alt}.jpg'`:`this.closest('figure').remove()`;
   return `<figure><img src="${src}" alt="${esc(cap)}" loading="lazy" ${img==='sermon'?'class="tall"':''} onerror="${fb}"><figcaption>${esc(cap)}${credit?` (${esc(credit)})`:''}</figcaption></figure>`;
 }
 const yrs=v=>`${v.y}${v.y2?'–'+String(v.y2).slice(2):''}`;
