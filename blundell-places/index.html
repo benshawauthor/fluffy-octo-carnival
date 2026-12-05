@@ -136,7 +136,7 @@ figcaption a{color:inherit}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
-<script src="data.js?v=20261205"></script>
+<script src="data.js?v=20261205b"></script>
 <script>
 {
 /* Addresses of the related pages on your site. Change these if you move them. */
@@ -212,7 +212,7 @@ function render(){
     const r=on?10:7;
     if(p.kind==='sea'){const q=r*.85; gp.append('rect').attr('x',-q).attr('y',-q).attr('width',2*q).attr('height',2*q).attr('transform','rotate(45)').attr('fill',on?col:'var(--sea)').attr('stroke',col).attr('stroke-width',2).attr('stroke-dasharray',p.approx?'3 2':null)}
     else gp.append('circle').attr('r',r).attr('fill',p.kind==='slave'?col:(on?col:'var(--paper)')).attr('stroke',col).attr('stroke-width',1.6).attr('stroke-dasharray',p.approx?'3 2':null);
-    const left=['capes','easternshore','hobbshole','wye','philadelphia','montserrat','nevis','jamaica','barbados','gambia','sierraleone','dublin','derry','cork','stdavids','bermuda','fire1691','lisbon','convoy1704','capture1706'].includes(p.id);
+    const left=['capes','chesconessex','hungars','potomac','larne','easternshore','hobbshole','wye','philadelphia','montserrat','nevis','jamaica','barbados','gambia','sierraleone','dublin','derry','cork','stdavids','bermuda','fire1691','lisbon','convoy1704','capture1706'].includes(p.id);
     gp.append('text').attr('class','nm').style('font-size',(on?14.5:12.5)+'px').attr('dx',left?-14:14).attr('dy',4).attr('stroke-width',3).attr('text-anchor',left?'end':'start').attr('data-p',on?99:(p.kind==='sea'?1:2)).text(p.name);
     gp.append('title').text(`${p.name}: ${p.sub}`);
   });
