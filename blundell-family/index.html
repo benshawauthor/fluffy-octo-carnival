@@ -683,7 +683,7 @@ function drawNet(){
  nsvg=d3.select('#netSvg');nsvg.selectAll('*').remove();gN=nsvg.append('g');
  const fam=$('#tFam').checked,rel1=sel&&!PI[sel],here=sel&&(PI[sel]||(fam&&NETREL.includes(sel))),foc=here&&!nWhole,lit=here&&!foc?netLit():null;drawNet.whole=!foc;
  $('#nall').hidden=!here;$('#nall').setAttribute('aria-pressed',!foc);$('#nmsg').textContent=rel1&&!here?(NETREL.includes(sel)?`Tick Family to see ${GN[sel].n}.`:`${GN[sel].n} is only on the family tree.`):'';
- nzoom=d3.zoom().scaleExtent([.3,6]).filter(e=>e.type==='wheel'?e.timeStamp-lastScroll>500:!e.ctrlKey&&!e.button).on('zoom',e=>gN.attr('transform',e.transform));nsvg.call(nzoom);
+ nzoom=d3.zoom().scaleExtent([.3,6]).filter(e=>e.type==='wheel'?e.ctrlKey||(e.timeStamp-lastScroll>500&&$('.stage').getBoundingClientRect().top<=$('.top').getBoundingClientRect().bottom+3):!e.ctrlKey&&!e.button).on('zoom',e=>gN.attr('transform',e.transform));nsvg.call(nzoom);
  let nodes,bl,fl,fit;
  if(foc){const{nb,ed,biz}=netLit(),ids=[...nb],cnt=d3.rollup(ids,v=>v.length,netName),wide=innerWidth>760,fs=wide?14:12.5,top=wide?92:58,W=w-24-(wide?52:0),H=h-top-(wide?14:64);
   const N=ids.map(id=>{const t=netName(id),two=cnt.get(t)>1?(PI[id]?life(PI[id]):GN[id].l||''):'',rr=netR(id),me=id===sel,f=me?fs+2:fs,tw=Math.max(twid(t,f,!PI[id])*(me?1.08:1),two?twid(two,fs-2.5):0);return{id,p:PI[id]||{n:t,v:[],fam:''},rel:!PI[id],t,two,r:rr,f,bw:Math.max(tw,2*rr)+14,up:rr+4,dn:rr+f+5+(two?fs-1:0),bh:2*rr+f+9+(two?fs-1:0)}});
