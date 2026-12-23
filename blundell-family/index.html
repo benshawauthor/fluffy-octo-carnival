@@ -266,6 +266,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
 .notes p{margin:0 0 8px}
 #view{min-height:0}
 @media(max-width:760px){#mapView .hint,#netView .hint{display:none}.yrbar,.toggles{top:10px}.offmap{left:12px;right:auto;max-width:calc(100% - 80px)}}
+@media(min-width:901px) and (max-width:1250px){.tabs{gap:5px}.tabs button,.tabs a{font-size:13px!important;padding:7px 10px!important;min-height:40px}.top{flex-wrap:nowrap}.top>div:first-child{flex:1 1 auto!important}.top h1{font-size:25px}}
 /* the menu, title and tabs stay in place; so do Previous, Next and the name above each profile */
 .sitebar{position:sticky!important;top:0}.top{position:sticky;top:var(--tt,0px);z-index:90;background:var(--bg)}
 .small .sitebar{position:relative!important}
@@ -296,7 +297,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
   <button data-tab="all" aria-pressed="false">Family tree</button>
   <button data-tab="net" aria-pressed="false">Network</button>
   <button data-tab="az" aria-pressed="false">A to Z register</button>
-  <a href="../liverpool-slave-traders/">All the Liverpool traders</a>
+  <a href="../liverpool-slave-traders/">All traders</a>
   <a href="../blundell-voyages/">Voyages map</a>
  </nav>
 </header>
@@ -373,6 +374,8 @@ const ON={};P.forEach(p=>p.v.forEach(v=>(ON[v]=ON[v]||[]).push(p.id)));
 (function(){const t=APPE_TOTAL;
  $('#big').innerHTML=`<div><b>${t.voyages}</b>voyages, 1722 to 1808</div><div class="bl"><b>${fmt(t.e)}</b>people embarked</div><div><b>${fmt(t.d)}</b>landed</div><div class="bl"><b>${fmt(t.dead)}</b>died at sea</div>`;
  $('#introp').innerHTML='These are the six family trees from Appendix C of <i>The Slave Trader</i>: the Blundells, Shaws, Crosbies, Williamsons, Preesons and Bassnetts, with the closest relations they married into. Names in red were slave traders.';})();
+// scrolling the page past the network should not zoom it
+let lastScroll=-1e4;window.addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
 // measure the parts that stay in place at the top
 function bars(){const tp=$('.top'),sm=innerWidth<=900||innerHeight<520,r=document.documentElement;document.body.classList.toggle('small',sm);
  const sb=$('.sitebar').offsetHeight,off=Math.round($('.tabs').getBoundingClientRect().top-tp.getBoundingClientRect().top)-8,tt=sm?-Math.max(0,off):sb;
@@ -680,7 +683,7 @@ function drawNet(){
  nsvg=d3.select('#netSvg');nsvg.selectAll('*').remove();gN=nsvg.append('g');
  const fam=$('#tFam').checked,rel1=sel&&!PI[sel],here=sel&&(PI[sel]||(fam&&NETREL.includes(sel))),foc=here&&!nWhole,lit=here&&!foc?netLit():null;drawNet.whole=!foc;
  $('#nall').hidden=!here;$('#nall').setAttribute('aria-pressed',!foc);$('#nmsg').textContent=rel1&&!here?(NETREL.includes(sel)?`Tick Family to see ${GN[sel].n}.`:`${GN[sel].n} is only on the family tree.`):'';
- nzoom=d3.zoom().scaleExtent([.3,6]).on('zoom',e=>gN.attr('transform',e.transform));nsvg.call(nzoom);
+ nzoom=d3.zoom().scaleExtent([.3,6]).filter(e=>e.type==='wheel'?e.timeStamp-lastScroll>500:!e.ctrlKey&&!e.button).on('zoom',e=>gN.attr('transform',e.transform));nsvg.call(nzoom);
  let nodes,bl,fl,fit;
  if(foc){const{nb,ed,biz}=netLit(),ids=[...nb],cnt=d3.rollup(ids,v=>v.length,netName),wide=innerWidth>760,fs=wide?14:12.5,top=wide?92:58,W=w-24-(wide?52:0),H=h-top-(wide?14:64);
   const N=ids.map(id=>{const t=netName(id),two=cnt.get(t)>1?(PI[id]?life(PI[id]):GN[id].l||''):'',rr=netR(id),me=id===sel,f=me?fs+2:fs,tw=Math.max(twid(t,f,!PI[id])*(me?1.08:1),two?twid(two,fs-2.5):0);return{id,p:PI[id]||{n:t,v:[],fam:''},rel:!PI[id],t,two,r:rr,f,bw:Math.max(tw,2*rr)+14,up:rr+4,dn:rr+f+5+(two?fs-1:0),bh:2*rr+f+9+(two?fs-1:0)}});
