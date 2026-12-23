@@ -266,6 +266,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
 .notes p{margin:0 0 8px}
 #view{min-height:0}
 @media(max-width:760px){#mapView .hint,#netView .hint{display:none}.yrbar,.toggles{top:10px}.offmap{left:12px;right:auto;max-width:calc(100% - 80px)}}
+@media(min-width:901px){.stage{height:clamp(560px,100vh,1000px)}}
 </style>
 </head>
 <body>
@@ -368,7 +369,7 @@ const ON={};P.forEach(p=>p.v.forEach(v=>(ON[v]=ON[v]||[]).push(p.id)));
  $('#introp').innerHTML=`These are Liverpool merchants and ship captains who financed or commanded slaving voyages, most of them linked to Bryan Blundell’s family by marriage or business. Their ships carried an estimated ${fmt(Math.round(t.emb/1000)*1000)} African men, women and children across the Atlantic. Almost none of their names were recorded. The traders are named here so that the business can be traced: who they were, where they lived, and how few families it took.`;
 })();
 // tabs
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const s=$('.stage');if(innerWidth>900&&innerHeight-s.getBoundingClientRect().top<330)s.scrollIntoView({block:'start'});show(b.dataset.tab)});
 const VIEWS={map:'#mapView',all:'#allView',net:'#netView',voy:'#voyView',az:'#azView'};
 let cur='map';
 function show(t){cur=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
@@ -606,7 +607,7 @@ function place(){const Y=v=>MS.top+(v-MS.y0)*MS.k,on=i=>!mOnly||+i===+mFam,vis=k
 function setView(only,i,k){if(!mDone)buildAll();const sc=$('#ascroll'),was=mOnly;mOnly=only;mFam=+(i??mFam);
  if(only){const b=MB[mFam];MS.k=Math.max(3.4,Math.min(10.5,d3.max(b.all.filter(c=>CARDOF[c].up),c=>(MX[CARDOF[c].up].h+36)/Math.max(1,GN[c].b-GN[CARDOF[c].up].b))||3.4));
   place();BW=b.w+20;BH=b.bot-b.top+90;const W=sc.clientWidth-66,H=sc.clientHeight-56;MZ=Math.max(.62,Math.min(1.15,W/BW,H/BH));
-  const ex=Math.max(0,(W/MZ-BW)/2);OX=b.x-10-ex-52/MZ;OY=b.top-54-46/MZ;BW+=ex*2+60/MZ;BH+=50/MZ;msize();const f=sel&&HOME[sel]===mFam?MX[cardFor(sel)]:null;sc.scrollTop=0;sc.scrollLeft=((f?f.x+79:b.rx)-OX)*MZ-sc.clientWidth/2}
+  const ex=Math.max(0,(W/MZ-BW)/2);OX=b.x-10-ex-52/MZ;OY=b.top-54-46/MZ;BW+=ex*2+60/MZ;BH+=50/MZ;msize();const f=sel&&HOME[sel]===mFam?MX[cardFor(sel)]:null;{const y=f?(f.y-OY)*MZ:0;sc.scrollTop=f&&y+f.h*MZ>seen(sc)?y-Math.min(110,sc.clientHeight*.2):0}sc.scrollLeft=((f?f.x+79:b.rx)-OX)*MZ-sc.clientWidth/2}
  else{MS.k=10.5;place();OX=OY=0;BW=MW;BH=MH;if(was||!mSeen)MZ=.9;msize();if(k)centreOn(k,1);else{sc.scrollLeft=MB[mFam].rx*MZ-sc.clientWidth/2-20;sc.scrollTop=(MB[mFam].top-60)*MZ}}
  mSeen=true;famBar();litAll();axis()}
 function famBar(){const s=$('#msolo'),n=MORE.gene.b[mFam][0]==='Single'?'those not linked':famName(mFam).replace(/^The/,'the');s.setAttribute('aria-pressed',mOnly);s.textContent=mOnly?'Show every family':'Show only '+n;
@@ -620,13 +621,16 @@ function goBar(k){const p=PI[k],b=(a,t,l)=>`<button class="go" ${a} title="${l}"
 function goVoys(){vFilter.ship='';vFilter.all=false;show('voy')}
 function goNet(){if(!PI[sel])$('#tFam').checked=true;nWhole=false;show('net');$('#netView').scrollIntoView({block:innerWidth>900?'start':'nearest'})}
 const goAll=()=>{if(cur!=='all'){mSkip=true;show('all');mSkip=false}};let mSkip=false;
-function solo(k){goAll();setView(true,HOME[cardFor(k)||k])}
-function full(k){goAll();setView(false,HOME[cardFor(k)||k],k)}
+const toTree=()=>$('#allView').scrollIntoView({block:'start'});
+function solo(k){goAll();toTree();setView(true,HOME[cardFor(k)||k])}
+function full(k){goAll();toTree();setView(false,HOME[cardFor(k)||k],k)}
 function axis(){const t=$('#ascroll').scrollTop;document.querySelectorAll('#myears span').forEach(s=>s.style.top=((s.dataset.y-OY)*MZ-t)+'px')}
 function msize(){$('#msize').style.cssText=`width:${BW*MZ}px;height:${BH*MZ}px`;$('#mcanvas').style.transform=`scale(${MZ}) translate(${-OX}px,${-OY}px)`;$('#mcanvas').classList.toggle('far',MZ<.5);axis()}
 function mzoom(f,_x,_y,e){const sc=$('#ascroll'),r=sc.getBoundingClientRect(),px=e?e.clientX-r.left:sc.clientWidth/2,py=e?e.clientY-r.top:sc.clientHeight/2,z=Math.max(.25,Math.min(1.6,MZ*f)),cx=(sc.scrollLeft+px)/MZ,cy=(sc.scrollTop+py)/MZ;MZ=z;msize();sc.scrollLeft=cx*z-px;sc.scrollTop=cy*z-py;axis()}
+// how much of the tree is really on screen, as the window may cut it off
+const seen=sc=>Math.max(120,Math.min(sc.clientHeight,innerHeight-sc.getBoundingClientRect().top));
 function centreOn(k,force){const c=cardFor(k);if(!c)return;if(HOME[c]!==mFam){if(mOnly)return setView(true,HOME[c]);mFam=HOME[c];famBar()}const m=MX[c],sc=$('#ascroll'),x=(m.x-OX)*MZ,y=(m.y-OY)*MZ,l=x-sc.scrollLeft,t=y-sc.scrollTop;
- if(force||l<50||l+MS.w*MZ>sc.clientWidth-10||t<0||t+m.h*MZ>sc.clientHeight){sc.scrollLeft=x+MS.w/2*MZ-sc.clientWidth/2-20;sc.scrollTop=y+m.h/2*MZ-sc.clientHeight/(sel?2:4)}axis()}
+ if(force||l<50||l+MS.w*MZ>sc.clientWidth-10||t<0||t+m.h*MZ>seen(sc)){sc.scrollLeft=x+MS.w/2*MZ-sc.clientWidth/2-20;sc.scrollTop=y-Math.min(110,sc.clientHeight*.2)}axis()}
 let mSeen=false;
 function drawAll(){if(!mDone)buildAll();if(mSkip)return;const k=sel&&GN[sel]?sel:null;
  if(!mSeen)setView(innerWidth<900,HOME[cardFor(k||'382559137012')],k||'382559137012');else{highlight();if(k)centreOn(k)}}

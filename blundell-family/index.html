@@ -22,6 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+/* VOICE: a register, plain and exact. The traders are named; the people they carried are counted, because their names were not kept.
+   PICTURE: the Liverpool town plan, a network of kinship and partnership, and a ledger of voyages. Oxblood for the trade, gold for family. */
+
 /* VOICE: archival and plain; a register of names, not a celebration of them.
    IDEA: six family trees from the appendix, laid down a single timeline and stitched together where marriages joined them.
    PICTURE: an engraved genealogical chart, generations falling down the page by year of birth, gold threads marking the marriages.
@@ -34,7 +37,7 @@
  --fP:light-dark(#4f6b3a,#9cbf84);--fC:light-dark(#355a7a,#8fb5d6);--fB:light-dark(#5a3d22,#d2b48c);
  --fS:light-dark(#2f6b68,#7fc4bf);--fW:light-dark(#8a6418,#d8b25e);--fN:light-dark(#6a3d6b,#c99bd0)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Caslon Text",Georgia,serif;overflow-x:clip}
+body{margin:0;display:flex;flex-direction:column;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Caslon Text",Georgia,serif;overflow-x:clip}
 h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
 button,input{font:inherit;color:inherit}
 a{color:inherit}
@@ -77,62 +80,6 @@ a{color:inherit}
 .key i.mar{width:22px;height:0;border:0;border-top:2px dashed var(--gold);border-radius:0}
 .hint{position:absolute;left:12px;top:10px;max-width:calc(100% - 84px);font-size:12.5px;color:var(--soft);font-style:italic;z-index:5;background:color-mix(in srgb,var(--sea) 80%,transparent);padding:2px 6px;border-radius:6px}
 
-/* tree */
-.yr line{stroke:var(--line);stroke-dasharray:2 5}
-.yr text{fill:var(--soft);font-size:12px;font-family:"IM Fell English",serif}
-.bandbg{opacity:.07}
-.bandlab{font-family:"IM Fell English",serif;font-size:26px;text-anchor:middle}
-.bandsub{font-size:12px;fill:var(--soft);text-anchor:middle;font-style:italic}
-.kid{fill:none;stroke:var(--soft);stroke-width:1.2;opacity:.75}
-.mar{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-dasharray:5 4}
-.mar.near{stroke-dasharray:none;stroke-width:1.4}
-.nd{cursor:pointer}
-.nd circle.c{fill:var(--paper);stroke-width:2.6}
-.nd.tr circle.c{fill:var(--blood)}
-.nd circle.my{fill:none;stroke:var(--gold);stroke-width:1.3}
-.nd text{fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--sea);stroke-width:3.5px;stroke-linejoin:round}
-.nd .nm{font-size:13.5px}
-.nd .dt{font-size:11.5px;fill:var(--soft)}
-.nd.grp rect{fill:var(--paper);stroke-width:1.4;stroke-dasharray:3 3}
-.nd.grp text{font-size:12px;font-style:italic}
-.nd:hover .nm{text-decoration:underline}
-.nd.sel circle.c{stroke-width:4}
-.nd.sel .nm{font-weight:700}
-.dim .nd,.dim .kid,.dim .mar{opacity:.18;transition:opacity .2s}
-.dim .on{opacity:1!important}
-.ring{fill:none;stroke:var(--gold);stroke-width:2.5;pointer-events:none}
-
-/* network */
-.lk{stroke:var(--soft);stroke-opacity:.35}
-.lk.ff{stroke:var(--blood);stroke-opacity:.5}
-.nn{cursor:pointer}
-.nn circle{stroke:var(--sea);stroke-width:1.5}
-.nn text{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3px;pointer-events:none}
-.nn.ot circle{fill:var(--soft);opacity:.75}
-.nn.ot text{fill:var(--soft);font-size:11px}
-.netdim .nn,.netdim .lk{opacity:.12}
-.netdim .on{opacity:1!important}
-
-/* register (directory) */
-#dir{overflow:auto;background:var(--paper);padding:26px max(3vw,20px) 60px;cursor:auto}
-#dir .wrap{max-width:900px;margin:0 auto}
-#dir h2{font-size:34px;margin:30px 0 6px}
-#dir h2:first-child{margin-top:0}
-#dir .lede{color:var(--soft);max-width:65ch}
-.fam{margin-top:22px}
-.fam h3{font-size:25px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.fam h3 i{width:14px;height:14px;border-radius:50%;display:inline-block}
-.ent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;border-bottom:1px dotted var(--line)}
-.ent button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:16.5px;min-height:28px}
-.ent button:hover{text-decoration:underline}
-.ent .ds{color:var(--soft);font-size:13.5px}
-.ent .rl{font-size:13.5px;color:var(--soft);grid-column:1/-1}
-.ent .vc{font-size:13px;color:var(--blood);white-space:nowrap;align-self:start;padding-top:4px}
-.cols{columns:3 220px;column-gap:28px;margin-top:10px}
-.cols button{display:block;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;font-size:15px;break-inside:avoid;width:100%}
-.cols button:hover{text-decoration:underline}
-.cols small{color:var(--soft)}
-
 /* panel */
 #panel{overflow-y:auto;background:var(--paper);padding:20px 22px 48px;min-height:0}
 #panel .eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -167,6 +114,8 @@ a{color:inherit}
 .voy .pt .lnk.fm{color:var(--blood)}
 .voy .oc{font-size:12.5px;color:var(--soft);font-style:italic}
 .voy .id{font-size:12px;color:var(--soft);margin-left:auto}
+#panel .office{margin:-4px 0 12px;padding-left:9px;border-left:3px solid var(--gold);font-size:14.5px;line-height:1.45}
+.gobar{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}.gobar .go{margin:0;padding:5px 9px;min-height:36px;font-size:13.5px}
 .go{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-height:40px;background:var(--bg);cursor:pointer;text-decoration:none;font-size:14px}
 .welcome p{margin:0 0 12px}
 .welcome .try{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -181,9 +130,147 @@ a{color:inherit}
  #panel{max-height:none}
 }
 [hidden]{display:none!important}
+
+:root{--land:light-dark(#e2d1a8,#26343d);--landedge:light-dark(#7a6440,#7d8f99)}
+.intro{padding:12px max(2vw,14px);border-bottom:1px solid var(--line);background:var(--paper);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start;flex:none}
+.intro p{margin:0;max-width:760px;font-size:14.5px}
+.fig{margin-top:4px;font-size:13.5px;color:var(--soft)}.fig summary{cursor:pointer;padding:4px 0}.intro .fig p{font-size:13.5px}.intro .big{display:flex;gap:22px;flex-wrap:wrap}
+.intro .big div{font-size:12px;color:var(--soft);line-height:1.2}
+.intro .big b{display:block;font-family:"IM Fell English",serif;font-weight:400;font-size:27px;color:var(--ink)}
+.intro .big .bl b{color:var(--blood)}
+.fdot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:baseline;margin-right:5px}
+/* map */
+.plabel{fill:var(--soft);paint-order:stroke;stroke:var(--land);stroke-width:3px;font-style:italic}
+.plabel.late{fill:color-mix(in srgb,var(--soft) 80%,var(--gold))}
+.ocean{fill:var(--soft);font-family:"IM Fell English",serif;letter-spacing:.18em;font-style:italic}
+.cont{fill:var(--ink);font-family:"IM Fell English",serif;letter-spacing:.25em;opacity:.55}
+.pin{cursor:pointer}
+.pin circle{stroke:var(--paper);stroke-width:1.6}
+.pin.approx circle{stroke-dasharray:2 2;stroke:var(--ink)}
+.pin text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px;pointer-events:none}
+.pin.sel circle{stroke:var(--ink);stroke-width:3}
+.stage{flex:none;height:1000px}.top>div:first-child{flex:1 1 420px}
+#mapView{overflow:auto;display:flex;flex-direction:column;background:color-mix(in srgb,var(--land) 55%,var(--sea))}
+.plan{position:relative;flex:1 0 740px;display:flex;justify-content:space-between}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.stc{padding:4px 9px 5px}.col{position:relative;z-index:2;width:226px;display:flex;flex-direction:column;justify-content:space-around;gap:8px;padding:12px 0 12px 12px;pointer-events:none}
+.col.r{padding:12px 12px 12px 0}
+.stc{pointer-events:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 9px 7px}
+.stc.hot,.stc:hover{border-color:var(--ink)}
+.stc h3{font-size:17px;white-space:nowrap;display:flex;gap:7px;align-items:center;line-height:1.2}
+.stc h3 i{flex:none;font:700 12px/20px "Libre Caslon Text",Georgia,serif;width:20px;height:20px;border-radius:50%;background:var(--blood);color:var(--paper);text-align:center}
+.stc h3 small{font:italic 11.5px "Libre Caslon Text",Georgia,serif;color:var(--soft)}
+.stc button{display:flex;width:100%;justify-content:space-between;gap:8px;background:none;border:0;padding:2px 0 1px;text-align:left;cursor:pointer;font-size:14px;line-height:1.3}
+.stc button:hover span,.stc button.sel span{text-decoration:underline}
+.stc button.sel{font-weight:700;color:var(--blood)}
+.stc button small{color:var(--soft);font-size:12.5px;font-weight:400}
+.mk{cursor:pointer}
+.mk circle{fill:var(--blood);stroke:var(--paper);stroke-width:2}
+.mk text{fill:var(--paper);font-size:12.5px;font-weight:700;text-anchor:middle}
+.mk.hot circle{fill:var(--ink)}
+.lead{stroke:var(--blood);stroke-width:1;opacity:.45;fill:none}
+.lead.hot{stroke:var(--ink);opacity:1;stroke-width:1.8}
+.offmap{flex:none;padding:12px 16px 16px;border-top:1px solid var(--line);background:var(--paper);font-size:14px}
+.offmap h3{font-size:18px;margin-bottom:3px}
+.offmap ul{margin:0;padding:0;list-style:none;columns:2 300px;column-gap:26px}
+.offmap li{break-inside:avoid;padding:2px 0}
+.offmap p{margin:8px 0 0;color:var(--soft);font-size:13px}
+/* family trees */
+
+.fchips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 6px}
+.fchips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.fchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tkey{display:flex;flex-wrap:wrap;gap:3px 18px;padding:2px 16px 8px;font-size:13px;color:var(--soft)}
+.tkey i{display:inline-block;width:14px;height:11px;border:1px solid var(--soft);border-radius:3px;margin-right:6px;background:var(--paper)}.tkey i.t{background:var(--blood);border-color:var(--blood)}
+.tscroll{flex:1;overflow:auto;min-height:0}
+.tm{font-size:11.5px;font-style:italic;color:var(--soft);background:var(--bg);padding:1px 4px;border-block:1px solid var(--line)}
+.see{display:block;width:100%;border:0;border-top:1px dotted var(--line);background:none;font-size:12px;padding:4px;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.stage{height:auto}
+ #mapView{height:auto}
+ .plan{display:flex;flex-direction:column;flex:none}.plan svg{position:static;height:420px;display:block;order:-1}
+ .offmap{position:static;max-width:none;max-height:none}.offmap ul{columns:1}#panel{overflow:visible}.col,.col.r{width:auto;padding:8px 14px;display:block}.stc{margin-bottom:8px}.stc button{min-height:36px;align-items:center;font-size:15px}
+ .tscroll{overflow:auto}}
+
+/* additions: commentary, wider map, master tree */
+.bio{margin:4px 0 6px;font-size:15.5px;line-height:1.6}.bio p{margin:0 0 10px}.bio .src{font-size:12.5px;line-height:1.5}
+.mjump{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;background:var(--paper);border-bottom:1px solid var(--line);flex:none}
+.mjump button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 13px;min-height:36px;cursor:pointer;font-size:14px}.mjump button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{flex:0 0 auto;min-height:790px}#mapView .col{gap:5px;padding-top:8px;padding-bottom:8px}#mapView .plan .stc{padding:3px 9px 4px}#mapView .plan .stc h3{font-size:16px}#mapView .plan .stc button{font-size:13.5px;line-height:1.25;padding:1px 0}
+#allSvg.dim .aname:not(.on){stroke:none}
+.mk.noad circle{fill:var(--paper);stroke:var(--blood);stroke-width:2.4}.mk.noad text{fill:var(--blood)}.mk.noad.hot circle{fill:var(--ink)}.mk.noad.hot text{fill:var(--paper)}
+.stc .cn{margin:1px 0 3px;font-size:12.5px;line-height:1.35;color:var(--soft);font-style:italic}.stc .al{font-style:italic}
+.region{flex:none;border-top:1px solid var(--line);background:var(--paper);padding:14px 16px 16px}.region .rh,.offmap h3{font-size:22px}.rp{margin:3px 0 10px!important;max-width:700px;font-size:14px;color:var(--soft)}
+.rwrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}#regSvg{width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:light-dark(#cfdcdc,#1a2c38);display:block}
+.rcards{columns:2;column-gap:8px}.rcards .stc{break-inside:avoid;margin-bottom:8px}.rcards .stc h3{white-space:normal;font-size:16px;align-items:flex-start}.rcards .stc button small{white-space:normal;text-align:right}
+.rtown{font-family:"IM Fell English",serif;font-size:15px;fill:var(--ink);paint-order:stroke;stroke:light-dark(#cfdcdc,#1a2c38);stroke-width:3px}
+.nb{white-space:nowrap}.offmap li span{color:var(--soft)}
+#allView{display:flex;flex-direction:column}.kgold{display:inline-block;width:2px;height:14px;background:var(--gold);margin-right:7px;vertical-align:-2px}.kink{display:inline-block;width:14px;height:0;border-top:1.6px solid var(--soft);margin-right:7px;vertical-align:4px}
+.mwrap{position:relative;flex:1;min-height:0;border-top:1px solid var(--line)}#ascroll{position:absolute;inset:0;overflow:auto;cursor:grab;overscroll-behavior:contain}#ascroll.drag{cursor:grabbing;user-select:none}
+#msize{position:relative;overflow:hidden}#mcanvas{position:absolute;left:0;top:0;transform-origin:0 0;--kin:light-dark(#2f5f6b,#8fc3cd)}#mlines{position:absolute;left:0;top:0}.tkey i.k{background:light-dark(#2f5f6b,#8fc3cd);border-color:light-dark(#2f5f6b,#8fc3cd)}
+#maxis{position:absolute;left:0;top:0;bottom:0;width:46px;overflow:hidden;background:color-mix(in srgb,var(--paper) 92%,transparent);border-right:1px solid var(--line);pointer-events:none;z-index:4}#myears{position:absolute;inset:0 0 auto 0}#myears span{position:absolute;right:7px;translate:0 -50%;font-size:12.5px;color:var(--soft)}#myears span.c{font-weight:700;color:var(--ink);font-size:14px}
+.mband{fill:color-mix(in srgb,var(--paper) 70%,transparent)}.mgrid{stroke:var(--line);stroke-opacity:.45}.mgrid.c{stroke-opacity:1}
+.mpar{fill:none;stroke:var(--soft);stroke-width:1.6}.mwed{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-opacity:.6}
+#panel .step{position:sticky;top:-20px;z-index:3;display:flex;justify-content:space-between;align-items:center;margin:-20px -22px 12px;padding:5px 14px;background:var(--paper);border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}#panel .step button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:6px 8px;min-height:36px}#panel .step button:hover{color:var(--blood)}#panel .step button:focus-visible{outline:2px solid var(--gold);border-radius:6px}
+#panel .per{display:inline;font:inherit;color:inherit;text-align:inherit}@media(max-width:900px){#panel .step{top:0}}#panel .plc{color:var(--blood);font:inherit;text-decoration:underline;text-underline-offset:3px;border:0}#msolo{position:absolute;left:58px;top:12px;z-index:5;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px;cursor:pointer}#msolo[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#mcanvas .off{display:none}
+.mfam{position:absolute;font-family:"IM Fell English",serif;font-size:26px;line-height:1.1;white-space:nowrap;translate:-50% 0;color:var(--ink)}
+.mc{position:absolute;width:158px;border:1px solid var(--soft);border-radius:7px;background:var(--bg);overflow:hidden;box-shadow:0 1px 3px rgb(0 0 0/.12)}.mc.est{border-style:dashed}
+.mc button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 9px 6px;font-size:13.5px;line-height:1.22;cursor:pointer;color:var(--ink)}.mc button b{display:block;font-weight:700}.mc button small{display:block;font-size:11.5px;line-height:1.3;opacity:.92}.mc button small.ro{font-style:italic;opacity:1}
+.mc button+button{border-top:1px solid var(--line);padding-top:4px;font-size:12.5px}.mc button+button b{font-weight:400}.mc button.t{background:var(--blood);color:light-dark(#fff8ea,#1a0c0a)}.mc button.k{background:light-dark(#2f5f6b,#8fc3cd);color:light-dark(#f6fbfb,#0d1f24)}
+.mc button.me{outline:3px solid var(--gold);outline-offset:-3px}.mc button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#mcanvas.dim .mc:not(.on){opacity:.3}#mcanvas.dim .mpar:not(.on),#mcanvas.dim .mwed:not(.on){opacity:.18}#mcanvas.dim .mpar.on{stroke:var(--ink);stroke-width:2.6}#mcanvas.dim .mwed.on{stroke-width:3.4;stroke-opacity:1}
+#mcanvas.far .mfam{font-size:46px;translate:-50% -50%}#achips{flex-wrap:nowrap;overflow-x:auto;flex:none;scrollbar-width:thin}#achips button{white-space:nowrap;flex:none}#mcanvas.far .mc small{visibility:hidden}
+main.wide{grid-template-columns:1fr!important}main.wide #panel{display:none}
+.gn.rl circle{stroke:var(--gold);stroke-width:1.8}.gn text.mn{font-size:10.5px;fill:var(--soft)}.gn.rl text{font-style:italic}.gn.me circle{stroke:var(--ink);stroke-width:2.5}
+@media(max-width:900px){.rwrap{grid-template-columns:1fr}.rcards{columns:1}#regSvg{height:430px}.plan{min-height:0}#allView{height:80vh}#achips{flex-wrap:nowrap;overflow-x:auto;flex:none}#achips button{white-space:nowrap}.mjump{position:static}}
+@media(max-width:1250px) and (min-width:901px){.rwrap{grid-template-columns:1fr}}
+/* network */
+.fl{stroke:var(--gold);stroke-width:1.8;fill:none}
+.fl.m{stroke-dasharray:5 4}
+.bl{stroke:var(--blood);stroke-opacity:.36;fill:none}
+.gn{cursor:pointer}
+.gn circle{stroke:var(--paper);stroke-width:1.5}
+.gn text{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3.5px;pointer-events:none}
+@media(max-width:760px){#netView .zoom{top:auto;bottom:10px;flex-direction:row}#netView .toggles{left:8px;gap:4px}#netView .toggles label,#netView .toggles button{padding:4px 9px}}
+.foc .fl{stroke-width:2.6}.foc .bl{stroke-opacity:.5}.gn.rl .ny,.gn .ny{fill:var(--soft)}.foc .gn.rl text{display:block}.foc .gn.me text:not(.ny){font-weight:700}.gn text.hid{display:none}.dim .gn:not(.on){opacity:.42}.dim .bl:not(.on){opacity:.22}.dim .fl:not(.on){opacity:.25}.dim .bl.on{stroke-opacity:.6}.dim .gn.on text{font-weight:600}.dim .gn.hov{opacity:1}
+.gn.hov circle{stroke:var(--ink)}
+#ntip{position:absolute;z-index:7;pointer-events:none;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px;white-space:nowrap}#ntip[hidden]{display:none}
+.toggles button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;min-height:36px;font-size:13px;cursor:pointer}.toggles button[aria-pressed=true]{background:var(--ink);color:var(--paper)}#nmsg:not(:empty){align-self:center;font-size:13px;font-style:italic;background:var(--sea);padding:2px 6px}
+@media(min-width:901px){#netView{position:sticky;top:0;align-self:start;height:min(100%,100vh)}}
+.toggles{position:absolute;left:12px;top:44px;display:flex;flex-wrap:wrap;gap:6px;z-index:6}
+.toggles label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px;min-height:36px;font-size:13px;cursor:pointer}
+/* voyages */
+#voyView{overflow:auto;padding:14px max(2vw,14px) 40px}
+.vctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.vctl select,.vctl input{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:4px 10px}
+.hist{display:flex;align-items:flex-end;gap:3px;height:130px;margin:8px 0 4px;border-bottom:1px solid var(--line)}
+.hist div{flex:1;background:var(--blood);opacity:.78;position:relative;min-height:1px}
+.hist div span{position:absolute;bottom:100%;left:50%;translate:-50% 0;font-size:11px;color:var(--soft);white-space:nowrap}
+.hlab{display:flex;gap:3px;font-size:11px;color:var(--soft)}
+.hlab span{flex:1;text-align:center}
+table.vt{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+.vt th{text-align:left;font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line);padding:6px 8px;position:sticky;top:-14px;background:var(--sea);cursor:pointer}
+.vt td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.vt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.vt .yr{font-family:"IM Fell English",serif;font-size:17px;color:var(--blood)}
+.vt .who{font-size:13px}
+/* A to Z */
+#azView{overflow:auto;padding:16px max(2vw,14px) 40px}
+.fam{margin:0 0 18px;break-inside:avoid}
+.fam h3{font-size:24px;display:flex;align-items:center;gap:8px}
+.fam ul{list-style:none;margin:4px 0 0;padding:0}
+.fam li{padding:3px 0;font-size:15px}
+.fam li small{color:var(--soft)}
+.azcols{columns:3 300px;column-gap:34px}
+.note{font-size:13px;color:var(--soft);font-style:italic;margin:10px 0}
+.notes{font-size:13px;color:var(--soft);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+.notes p{margin:0 0 8px}
+#view{min-height:0}
+@media(max-width:760px){#mapView .hint,#netView .hint{display:none}.yrbar,.toggles{top:10px}.offmap{left:12px;right:auto;max-width:calc(100% - 80px)}}
+@media(min-width:901px){.stage{height:clamp(560px,100vh,1000px)}}
 </style>
 </head>
 <body>
+
 <style>.sitebar{flex:none;position:relative;z-index:100;background:#142538;border-bottom:3px solid #b08d3e;font-family:"EB Garamond","Libre Caslon Text",Georgia,serif}.sitebar .in{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px 10px;padding:4px max(2vw,14px)}.sitebar .home{font-family:"IM Fell English",Georgia,serif;font-size:17px;color:#f6f1e5;text-decoration:none;white-space:nowrap}.sitebar .mainnav{background:none;border:0;padding:0}.sitebar .mainnav>a,.sitebar .mainnav .dd-btn{font-size:14.5px;padding:3px 8px}.sitebar .mainnav .explore .dd-btn{padding:2px 12px}.sitebar .mainnav .dd-menu a{font-size:15px}
 .mainnav{position:relative;z-index:100;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1rem .2rem}.mainnav>a,.mainnav .dd-btn{color:#f6f1e5;text-decoration:none;padding:.4rem .9rem;display:inline-block;font-variant:small-caps;letter-spacing:.06em;font-size:1.05rem;font-family:inherit;background:none;border:0;cursor:pointer;line-height:1.5}.mainnav .dd-btn::after{content:"";display:inline-block;margin-left:.4em;border:.28em solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:.18em}.mainnav>a:hover,.mainnav>a.current,.mainnav .dd-btn:hover,.mainnav .dd-btn.current,.mainnav .dd.open .dd-btn{color:#d4b878}.mainnav .dd{position:relative}.mainnav .dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:15rem;background:#142538;border:1px solid #b08d3e;border-top:3px solid #b08d3e;padding:.4rem 0;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.3)}.mainnav .dd:hover .dd-menu,.mainnav .dd.open .dd-menu{display:block}.mainnav .dd-menu a{display:block;color:#f6f1e5;text-decoration:none;padding:.45rem 1.1rem;font-size:1.02rem;letter-spacing:.02em;font-variant:normal;white-space:nowrap}.mainnav .dd-menu a.buy{color:#d4b878;font-weight:600;border-bottom:1px solid rgba(176,141,62,.4);margin-bottom:.2rem}.mainnav .dd-menu a small{display:block;font-size:.82rem;color:#c9bfa8;letter-spacing:0}.mainnav .dd-menu a:hover,.mainnav .dd-menu a.current{background:rgba(176,141,62,.18);color:#d4b878}.mainnav .explore .dd-btn{background:#b08d3e;color:#142538;border-radius:999px;margin:0 .3rem;padding:.3rem 1rem;font-weight:600}.mainnav .explore .dd-btn:hover,.mainnav .explore.open .dd-btn,.mainnav .explore .dd-btn.current{background:#d4b878;color:#142538}@media (max-width:700px){.mainnav .dd{position:static}.mainnav .dd-menu{left:.5rem;right:.5rem;transform:none;min-width:0}.mainnav .dd-menu a{white-space:normal}.mainnav>a,.mainnav .dd-btn{padding:.35rem .6rem;font-size:1rem}}@media (hover:none){.mainnav .dd:hover .dd-menu{display:none}.mainnav .dd.open .dd-menu{display:block}}</style>
 <div class="sitebar"><div class="in"><a class="home" href="/">Ben Shaw · Author</a><nav class="mainnav" aria-label="Main"><a href="/">Home</a>
@@ -193,461 +280,505 @@ a{color:inherit}
   <a href="../events.html">Events</a>
   <a href="../study-guides.html">For Schools</a>
   <a href="../contact.html">Contact</a></nav></div></div><script>(function(){var d=document.querySelectorAll(".dd");function shut(x){d.forEach(function(e){if(e!==x){e.classList.remove("open");e.querySelector(".dd-btn").setAttribute("aria-expanded","false")}})}d.forEach(function(e){var b=e.querySelector(".dd-btn");b.addEventListener("click",function(ev){ev.stopPropagation();var o=!e.classList.contains("open");shut(e);e.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(){shut()});document.addEventListener("keydown",function(ev){if(ev.key==="Escape")shut()})})();</script>
+
 <header class="top">
  <div>
   <h1>The Blundell Family and Their Circle</h1>
-  <div class="sub">Six family trees from Appendix C, joined where marriages joined them, with every slaving voyage the family invested in. From Ben Shaw’s <i>The Slave Trader</i>.</div>
+  <div class="sub">The six families of <i>The Slave Trader</i>, joined where marriages joined them.</div>
  </div>
  <nav class="tabs" aria-label="Views">
-  <button data-tab="tree" aria-pressed="true">Family tree</button>
-  <button data-tab="net" aria-pressed="false">Trading network</button>
-  <button data-tab="dir" aria-pressed="false">A to Z register</button>
+  <button data-tab="all" aria-pressed="false">Family tree</button>
+  <button data-tab="net" aria-pressed="false">Network</button>
+  <button data-tab="az" aria-pressed="false">A to Z register</button>
   <a href="../liverpool-slave-traders/">All the Liverpool traders</a>
   <a href="../blundell-voyages/">Voyages map</a>
-  <a href="../blundell-places/">Places he knew</a>
-  <a href="../blundell-liverpool/">Liverpool, then and now</a>
  </nav>
 </header>
-
+<div class="intro">
+ <div class="big" id="big"></div>
+ <div><p id="introp"></p><details class="fig"><summary>About the figures</summary><p>The totals above are from Appendix E of the book. Each person’s own voyages come from the newer <a href="../liverpool-slave-traders/">Liverpool’s Slave Traders</a> page, where more voyages have been matched since, so they can differ from the appendix. The numbers are estimates.</p></details></div>
+</div>
 <div class="searchrow">
- <div class="sbox" role="combobox" aria-expanded="false" aria-owns="results" aria-haspopup="listbox">
+ <div class="sbox">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-  <input id="q" type="search" placeholder="Search a name or a ship, e.g. Crosbie, Duke of Cumberland" autocomplete="off" aria-label="Search people and ships" aria-controls="results">
+  <input id="q" type="search" placeholder="Search a name or a ship, e.g. Crosbie, Shaw, Duke of Cumberland" autocomplete="off" aria-label="Search traders and ships" aria-controls="results">
   <div id="results" role="listbox"></div>
  </div>
- <div class="totals" id="totals"></div>
 </div>
-
 <main class="stage">
- <section class="view" id="treeView" aria-label="Family tree">
-  <div class="hint">Drag to move, scroll or pinch to zoom. Generations fall down the page by year of birth.</div>
-  <svg id="treeSvg" role="img" aria-label="Combined family tree of the Blundell, Preeson, Williamson, Shaw, Bassnett and Crosbie families"></svg>
-  <div class="zoom"><button data-z="1.4" aria-label="Zoom in">+</button><button data-z="0.7" aria-label="Zoom out">−</button><button data-z="0" aria-label="Show whole tree" style="font-size:15px">⤢</button></div>
-  <div class="key">
-   <span><i></i>Family member</span><span><i class="tr" style="border-color:var(--soft)"></i>Slave trader</span><span><i class="my"></i>Mayor of Liverpool</span><span><i class="mar"></i>Marriage joining two trees</span>
+ <section class="view" id="mapView" hidden aria-label="Map of where they lived">
+  <nav class="mjump" aria-label="Parts of the map"><button data-j="plan" aria-pressed="true">In the town</button><button data-j="region" aria-pressed="false">Beyond the town</button><button data-j="noaddr" aria-pressed="false">No known address</button></nav>
+  <div class="plan" id="plan">
+   <div class="col" id="colL"></div>
+   <svg id="mapSvg" role="img" aria-label="Plan of Liverpool showing the streets where slave traders lived"></svg>
+   <div class="col r" id="colR"></div>
   </div>
+  <div class="region" id="region"><h3 class="rh">Beyond the town</h3><p class="rp">Country houses and estates. Many of the traders moved out of Liverpool as they grew rich. Names in italics have their main address on the town plan.</p>
+   <div class="rwrap"><svg id="regSvg" role="img" aria-label="Map of Liverpool, Wirral and Cheshire showing the traders’ country houses"></svg><div class="rcards" id="rcards"></div></div></div>
+  <div class="offmap" id="offmap"></div>
  </section>
- <section class="view" id="netView" aria-label="Trading network" hidden>
-  <div class="hint">Each line joins two people named on the same voyage. Thicker lines mean more voyages together.</div>
-  <svg id="netSvg" role="img" aria-label="Network of family members and their trading partners"></svg>
+ <section class="view" id="allView" aria-label="Family tree" hidden>
+  <div class="fchips" id="achips" role="group" aria-label="Jump to a family"></div>
+  <div class="tkey"><span><i class="t"></i>Slave trader</span><span><i class="k"></i>Relative with a story to read</span><span><i></i>Other relative</span><span><b class="kgold"></b>Marriage joining two families</span><span>Each card sits at the year of birth. Drag to move around. Click any name for the profile.</span></div>
+  <div class="mwrap"><button type="button" id="msolo" aria-pressed="false"></button><div id="ascroll" tabindex="0" aria-label="Family tree, scrolls in both directions"><div id="msize"><div id="mcanvas"><svg id="mlines" aria-hidden="true"></svg><div id="mcards"></div></div></div></div>
+  <div id="maxis" aria-hidden="true"><div id="myears"></div></div>
+  <div class="zoom"><button data-mz="1.25" aria-label="Zoom in">+</button><button data-mz="0.8" aria-label="Zoom out">−</button><button id="mwide" aria-pressed="false" aria-label="Hide or show the profile panel" title="Hide or show the profile panel" style="font-size:15px">⤢</button></div></div>
+ </section>
+ <section class="view" id="netView" aria-label="Family and business network" hidden>
+  <div class="hint">Red: voyages together (thicker means more). Solid gold: parent and child. Dashed gold: married. Small open circles: relatives.</div>
+  <div class="toggles"><label><input type="checkbox" id="tFam" checked> Family</label><label><input type="checkbox" id="tBiz" checked> Voyages together</label><button id="nall" aria-pressed="false" hidden>Show everyone</button><span id="nmsg" role="status"></span></div>
+  <svg id="netSvg" role="img" aria-label="Network of family and business links between Liverpool slave traders"></svg>
+  <div id="ntip" hidden></div>
   <div class="zoom"><button data-nz="1.4" aria-label="Zoom in">+</button><button data-nz="0.7" aria-label="Zoom out">−</button><button data-nz="0" aria-label="Fit" style="font-size:15px">⤢</button></div>
-  <div class="key" id="netKey"></div>
  </section>
- <section class="view" id="dir" aria-label="A to Z register" hidden></section>
+ <section class="view" id="voyView" aria-label="Voyages" hidden></section>
+ <section class="view" id="azView" aria-label="A to Z" hidden></section>
  <aside id="panel" aria-live="polite"></aside>
 </main>
-
+<style>.pglink{font-size:13.5px;margin:0 0 14px}.azh{font-size:24px;margin:26px 0 0}.azl{columns:4 200px;column-gap:26px;font-size:15px}.azl small{color:var(--soft)}.top .tabs a{border:1px dashed var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:15px}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="data.js?v=20261204"></script>
+<script src="../liverpool-slave-traders/data.js?v=110edd6b"></script>
+<script src="../liverpool-slave-traders/more.js?v=110edd6b"></script>
+<script src="../liverpool-slave-traders/kin.js?v=110edd6b"></script>
+<script src="data.js?v=20261223"></script>
+<script src="book.js?v=20261223"></script>
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s);
+const fmt=d3.format(',');
+const P=DATA.people, PI=Object.fromEntries(P.map(p=>[p.id,p])), VO=DATA.voyages;
+// extra addresses, commentary and relationships
+Object.entries(MORE.streets).forEach(([k,v])=>DATA.streets[k]=v);
+Object.entries(MORE.home).forEach(([i,h])=>{PI[i].home=h;delete PI[i].out});
+Object.entries(MORE.out).forEach(([i,o])=>PI[i].out=o);
+Object.entries(MORE.also).forEach(([i,a])=>PI[i].also=PI[i].also.concat(a));
+MORE.fam2.forEach(([a,b,ab,ba,via])=>DATA.family.push({a,b,ab,ba,via:[via],close:false}));
+const GN=MORE.gene.n;
+const FAMS=['Blundell','Earle','Tarleton','Heywood','Crosbie','Gildart','Cunliffe','Brooks','Pole','Shaw','Cropper','Wright'];
+const FCOL=['#8a1c17','#355a7a','#4f6b3a','#8a6418','#6a3d6b','#2f6b68','#5a3d22','#a0522d','#3b4f8a','#7a2f4f','#56713a','#2d5f7a'];
+const fcol=f=>{const i=FAMS.indexOf(f);return i<0?'#7d7365':FCOL[i]};
+const life=p=>p.b||p.d?(p.b||'?')+'–'+(p.d||'?'):'dates not found';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=n=>n.toLocaleString('en-GB');
-const BANDS=[['P','The Preesons','Tree 2'],['C','The Crosbies','Tree 6'],['B','The Blundells','Tree 1'],['S','The Shaws','Tree 4'],['W','The Williamsons','Tree 3'],['N','The Bassnetts','Tree 5']];
-const BANDNAME=Object.fromEntries(BANDS.map(b=>[b[0],b[1]]));
-const col=b=>`var(--f${b})`;
-const VOY_URL='../blundell-voyages/';
-
-/* ---------- index the data ---------- */
-const P=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
-const GR=Object.fromEntries(GROUPS.map(g=>[g.id,g]));
-PEOPLE.forEach(p=>{p.par=[];p.sp=[];p.kids=[];p.voy=[]});
-UNIONS.forEach((u,i)=>{
-  u.i=i;
-  [u.a,u.b].forEach(x=>{if(x){const o=x===u.a?u.b:u.a;if(o&&!P[x].sp.includes(o))P[x].sp.push(o);u.k.forEach(k=>{if(!P[x].kids.includes(k))P[x].kids.push(k)})}});
-  u.k.forEach(k=>P[k].par.push(...[u.a,u.b].filter(Boolean)));
-  const band=u.k.length?P[u.k[0]].band:null;
-  u.host=u.b&&band&&P[u.b].band===band&&P[u.a].band!==band?u.b:u.a;
-});
-GROUPS.forEach(g=>{g.n=`${g.m.length} other children`;g.isG=true;g.par=[UNIONS[g.u].a,UNIONS[g.u].b].filter(Boolean)});
-VOYAGES.forEach(v=>{const seen=new Set();v.en.forEach(e=>{if(e[2]&&!seen.has(e[2])){seen.add(e[2]);P[e[2]].voy.push(v)}})});
-const isTrader=p=>p.roles.includes('Slave trader')||p.voy.length>0;
-const yrs=p=>p.b||p.d?`${p.b||'?'} – ${p.d||''}`.replace(/ – $/,' – '):'dates not recorded';
-const life=p=>p.b||p.d?`(${p.b||'?'}–${p.d||''})`:'';
-
-/* traders outside the family */
-const TR={};
-VOYAGES.forEach(v=>{const seen=new Set();v.en.forEach(e=>{if(e[2])return;const k=e[1];if(!TR[k])TR[k]={id:'t:'+k,n:k,voy:[],cap:0,inv:0};if(e[0]==='C')TR[k].cap++;else TR[k].inv++;if(!seen.has(k)){seen.add(k);TR[k].voy.push(v)}})});
-const TRL=Object.values(TR).sort((a,b)=>b.voy.length-a.voy.length||a.n.localeCompare(b.n));
-const TRADER_NOTES={
- 'Charles Pole':"Described in the book as Blundell’s brother-in-law. In 1754 he captained the Nancy, whose investors included Jonathan Blundell and Samuel Shaw.",
- 'Robert Armitage':"A prominent merchant and future Mayor of Liverpool. With Bryan Blundell and Owen Pritchard he owned the Martha, Blundell’s first slaving voyage, in 1722, and he was part owner of the Tarleton Gally.",
- 'John Williamson':"Named on the Ellin in 1750. Possibly one of the Williamsons in Tree 3, but the tree does not settle which.",
-};
-/* ships */
-const SH={};
-VOYAGES.forEach(v=>{(SH[v.s]=SH[v.s]||{id:'s:'+v.s,n:v.s,voy:[]}).voy.push(v)});
-
-/* ---------- totals ---------- */
-$('#totals').innerHTML=`<span>Appendix E, 1722–1808:</span><span><b>${APPE_TOTAL.voyages}</b> voyages</span><span><b>${fmt(APPE_TOTAL.e)}</b> people embarked</span><span><b>${fmt(APPE_TOTAL.d)}</b> landed</span><span><b>${fmt(APPE_TOTAL.dead)}</b> died at sea</span>`;
-
-/* ---------- state ---------- */
-const S={tab:'tree',sel:null};
-
-/* ================= TREE ================= */
-const SLOT=150, PX=13, Y0=1582, TOP=120;
-const yOf=by=>TOP+(by-Y0)*PX;
-const TN={}; // tree nodes by id: {x,y,node}
-function treeLayout(){
-  const kidsOf=id=>{ // children via unions hosted by id, plus groups
-    let out=[];
-    UNIONS.forEach(u=>{if(u.host===id&&u.k.length){out.push(...u.k.map(k=>P[k]));GROUPS.filter(g=>g.u===u.i).forEach(g=>out.push(g))}});
-    return out.sort((a,b)=>a.by-b.by);
-  };
-  const insOf=id=>{const r=P[id].sp.filter(s=>P[s].ins&&P[s].band===P[id].band&&!P[s]._placed).map(s=>P[s]);
-    r.forEach(s=>s._placed=true);
-    if(id==='wbass')r.push(P.jpemb); return r};
-  const W={};
-  const measure=n=>{if(n.isG)return W[n.id]=1;const ins=insOf(n.id);n._ins=ins;const ks=kidsOf(n.id);n._kids=ks;
-    const kw=ks.reduce((s,k)=>s+measure(k),0);return W[n.id]=Math.max(1+ins.length,kw)};
-  const place=(n,x0)=>{const w=W[n.id];
-    if(n.isG){TN[n.id]={x:x0+SLOT/2,y:yOf(n.by),node:n};return}
-    const ks=n._kids,kw=ks.reduce((s,k)=>s+W[k.id],0);let x=x0+(w-kw)*SLOT/2;
-    ks.forEach(k=>{place(k,x);x+=W[k.id]*SLOT});
-    const c=x0+w*SLOT/2, blk=(1+n._ins.length)*SLOT;
-    let px=c-blk/2+SLOT/2;
-    TN[n.id]={x:px,y:yOf(n.by),node:n};
-    n._ins.forEach((s,i)=>{TN[s.id]={x:px+(i+1)*SLOT,y:yOf(n.by),node:s}});
-  };
-  let x0=0; const bands=[];
-  BANDS.forEach(([b,name,tree])=>{
-    const roots=PEOPLE.filter(p=>p.band===b&&!p.ins&&!p.par.some(q=>P[q].band===b)).sort((a,c)=>a.by-c.by);
-    const start=x0;
-    roots.forEach(r=>{measure(r)});
-    roots.forEach(r=>{place(r,x0);x0+=W[r.id]*SLOT});
-    bands.push({b,name,tree,x0:start,x1:x0});
-    x0+=SLOT*.7;
-  });
-  PEOPLE.forEach(p=>{if(!TN[p.id])console.warn('unplaced',p.id)});
-  return {bands,width:x0,height:yOf(1760)+40};
-}
-let tz, tsvg, tg, TL;
-function drawTree(){
-  TL=treeLayout();
-  tsvg=d3.select('#treeSvg'); tg=tsvg.append('g');
-  // year grid
-  const yg=tg.append('g').attr('class','yr');
-  for(let y=1600;y<=1750;y+=25){yg.append('line').attr('x1',-60).attr('x2',TL.width).attr('y1',yOf(y)).attr('y2',yOf(y));
-    yg.append('text').attr('x',-56).attr('y',yOf(y)-5).text('born '+y)}
-  // bands
-  TL.bands.forEach(b=>{
-    tg.append('rect').attr('class','bandbg').attr('x',b.x0).attr('y',30).attr('width',b.x1-b.x0).attr('height',TL.height-30).attr('fill',col(b.b)).attr('rx',18);
-    tg.append('text').attr('class','bandlab').attr('x',(b.x0+b.x1)/2).attr('y',70).attr('fill',col(b.b)).text(b.name);
-    tg.append('text').attr('class','bandsub').attr('x',(b.x0+b.x1)/2).attr('y',90).text(b.tree+', Appendix C');
-  });
-  // child links
-  const lk=tg.append('g');
-  UNIONS.forEach(u=>{
-    const kids=[...u.k,...GROUPS.filter(g=>g.u===u.i).map(g=>g.id)]; if(!kids.length)return;
-    const h=TN[u.host]; let sx=h.x;
-    const o=u.host===u.a?u.b:u.a;
-    if(o&&TN[o]&&Math.abs(TN[o].x-h.x)<=SLOT+1&&P[o].band===P[u.host].band)sx=(h.x+TN[o].x)/2;
-    const sy=h.y+34, minK=Math.min(...kids.map(k=>TN[k].y)), bus=sy+Math.max(14,(minK-sy-12)*.5);
-    kids.forEach(k=>{const t=TN[k];
-      lk.append('path').attr('class','kid').attr('data-a',u.a).attr('data-b',u.b||'').attr('data-k',k)
-        .attr('d',`M${sx},${sy}V${bus}H${t.x}V${t.y-12}`)});
-  });
-  // marriages
-  const mg=tg.append('g');
-  UNIONS.forEach(u=>{ if(!u.b)return; const a=TN[u.a],b=TN[u.b];
-    const near=Math.abs(a.x-b.x)<=SLOT+1&&P[u.a].band===P[u.b].band;
-    let d;
-    if(near){d=`M${a.x+10},${a.y}L${b.x-10},${b.y}`}
-    else{const dx=b.x-a.x, lift=Math.min(140,Math.abs(dx)*.12);d=`M${a.x},${a.y-12}C${a.x+dx*.25},${Math.min(a.y,b.y)-lift} ${b.x-dx*.25},${Math.min(a.y,b.y)-lift} ${b.x},${b.y-12}`}
-    mg.append('path').attr('class','mar'+(near?' near':'')).attr('data-a',u.a).attr('data-b',u.b).attr('d',d)
-      .append('title').text(`${P[u.a].n} married ${P[u.b].n}`);
-  });
-  // nodes
-  const ng=tg.append('g');
-  Object.values(TN).forEach(({x,y,node:n})=>{
-    const g=ng.append('g').attr('class','nd'+(n.isG?' grp':'')+(!n.isG&&isTrader(n)?' tr':'')).attr('data-id',n.id)
-      .attr('transform',`translate(${x},${y})`).attr('tabindex',0).attr('role','button').attr('aria-label',n.isG?n.n:`${n.n} ${life(n)}`);
-    if(n.isG){
-      g.append('rect').attr('x',-58).attr('y',-13).attr('width',116).attr('height',26).attr('rx',13).attr('stroke',col(n.band));
-      g.append('text').attr('y',4).text('+ '+n.n);
-    } else {
-      if(n.mayor||n.roles.includes('Mayor'))g.append('circle').attr('class','my').attr('r',13);
-      g.append('circle').attr('class','c').attr('r',9).attr('stroke',col(n.band));
-      const nm=n.n.replace(' (Crosbie)','');
-      g.append('text').attr('class','nm').attr('y',29).text(nm);
-      g.append('text').attr('class','dt').attr('y',45).text(n.b||n.d?`${n.b||'?'}–${n.d||''}`:'');
-    }
-    g.on('click',()=>select(n.id,{from:'tree'}));
-    g.on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.id,{from:'tree'})}});
-  });
-  tg.append('circle').attr('class','ring').attr('r',20).attr('opacity',0);
-  tz=d3.zoom().scaleExtent([.12,2.4]).on('zoom',e=>tg.attr('transform',e.transform));
-  tsvg.call(tz).on('dblclick.zoom',null);
-  tsvg.on('click',e=>{if(e.target===tsvg.node())clearSel()});
-  const t=TN.bryan, r=$('#treeSvg').getBoundingClientRect(), k=.8;
-  tsvg.call(tz.transform,d3.zoomIdentity.translate(r.width*.45-t.x*k,r.height*.38-t.y*k).scale(k));
-}
-function fitTree(anim=true){
-  const r=$('#treeSvg').getBoundingClientRect(); if(!r.width)return;
-  const k=Math.min(r.width/(TL.width+120),r.height/(TL.height+20));
-  const t=d3.zoomIdentity.translate((r.width-TL.width*k)/2+30*k,10).scale(k);
-  (anim?tsvg.transition().duration(600):tsvg).call(tz.transform,t);
-}
-function treeFocus(id){
-  const t=TN[id]; if(!t)return; const r=$('#treeSvg').getBoundingClientRect(); if(!r.width)return;
-  const cur=d3.zoomTransform(tsvg.node()); const k=Math.max(cur.k,.8);
-  tsvg.transition().duration(700).call(tz.transform,d3.zoomIdentity.translate(r.width/2-t.x*k,r.height*.42-t.y*k).scale(k));
-}
-function treeHighlight(id){
-  const root=tg; if(!root)return;
-  const svg=d3.select('#treeSvg');
-  svg.selectAll('.nd').classed('sel',false).classed('on',false);
-  svg.selectAll('.kid,.mar').classed('on',false);
-  if(!id||!TN[id]){svg.classed('dim',false);tg.select('.ring').attr('opacity',0);return}
-  const n=TN[id].node, set=new Set([id]);
-  if(n.isG){n.par.forEach(x=>set.add(x))}
-  else{n.par.forEach(x=>set.add(x));n.sp.forEach(x=>set.add(x));n.kids.forEach(x=>set.add(x));
-    GROUPS.forEach(g=>{if(g.par.includes(id))set.add(g.id)});
-    sibs(n).forEach(x=>set.add(x.id))}
-  svg.classed('dim',true);
-  svg.selectAll('.nd').classed('on',function(){return set.has(this.dataset.id)}).classed('sel',function(){return this.dataset.id===id});
-  svg.selectAll('.mar').classed('on',function(){return this.dataset.a===id||this.dataset.b===id});
-  svg.selectAll('.kid').classed('on',function(){return (this.dataset.k===id)||((this.dataset.a===id||this.dataset.b===id))});
-  const t=TN[id]; tg.select('.ring').attr('cx',t.x).attr('cy',t.y).attr('opacity',1).raise();
-}
-function sibs(n){ if(n.isG)return[]; const us=UNIONS.filter(u=>u.k.includes(n.id));
-  const s=new Set(); us.forEach(u=>u.k.forEach(k=>k!==n.id&&s.add(k)));
-  return [...s].map(k=>P[k]).sort((a,b)=>a.by-b.by)}
-
-/* ================= NETWORK ================= */
-let nz,nsvg,ng,netDrawn=false,NN={};
+const svURL=id=>'https://www.slavevoyages.org/voyage/'+id+'/variables';
+// deaths before landing, only where a landing figure survives
+const lost=vs=>vs.reduce((s,v)=>s+(VO[v][4]&&VO[v][5]?VO[v][4]-VO[v][5]:0),0);
+// who is on each voyage
+const ON={};P.forEach(p=>p.v.forEach(v=>(ON[v]=ON[v]||[]).push(p.id)));
+// intro
+(function(){const t=APPE_TOTAL;
+ $('#big').innerHTML=`<div><b>${t.voyages}</b>voyages, 1722 to 1808</div><div class="bl"><b>${fmt(t.e)}</b>people embarked</div><div><b>${fmt(t.d)}</b>landed</div><div class="bl"><b>${fmt(t.dead)}</b>died at sea</div>`;
+ $('#introp').innerHTML='These are the six family trees from Appendix C of <i>The Slave Trader</i>: the Blundells, Shaws, Crosbies, Williamsons, Preesons and Bassnetts, with the closest relations they married into. Names in red were slave traders.';})();
+// tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const s=$('.stage');if(innerWidth>900&&innerHeight-s.getBoundingClientRect().top<330)s.scrollIntoView({block:'start'});show(b.dataset.tab)});
+const VIEWS={all:'#allView',net:'#netView',az:'#azView'};
+let cur='all';
+function show(t){cur=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+ Object.entries(VIEWS).forEach(([k,s])=>$(s).hidden=k!==t);
+ if(t==='map')drawMap(); if(t==='all')drawAll(); if(t==='net')drawNet(); if(t==='voy'){if(!vFilter.ship&&!vFilter.all)vFilter.p=sel&&PI[sel]?sel:'';drawVoy()} if(t==='az')drawAZ();
+ history.replaceState(null,'',location.pathname+'#'+t+(sel?'/'+sel:''));}
+// ---------- panel ----------
+let sel=null;
+const ORD=['father','mother','husband','wife','son','daughter','brother','sister'];
+function rels(id){
+ const out=[];DATA.family.forEach(f=>{if(f.a===id)out.push([f.b,f.ab,f.via]);else if(f.b===id)out.push([f.a,f.ba,f.via])});
+ const o=r=>{const i=ORD.indexOf(r);return i<0?99:i};
+ return out.sort((a,b)=>o(a[1])-o(b[1])||a[1].localeCompare(b[1])||(PI[a[0]].b||0)-(PI[b[0]].b||0));}
+function partners(id){return DATA.business.filter(x=>x.a===id||x.b===id).map(x=>[x.a===id?x.b:x.a,x.n]).sort((a,b)=>b[1]-a[1]);}
+function welcome(){sel=null;highlight();
+ $('#panel').innerHTML=`<div class="welcome"><div class="eyebrow">The families of the book</div><h2>Choose a name</h2>
+ <p>Click a name in the family tree, on the network or in the A to Z register. Each entry opens with a short account of the person, then lists their voyages, family, business partners and known addresses.</p>
+ <p>Start with:</p><div class="try">${['382559137012','382561372947','382561372958','382558995556','382419384605','382583826439'].map(i=>PI[i]?`<button class="go" data-p="${i}">${esc(PI[i].label)}</button>`:'').join('')}</div>
+ </div>`;
+ bindGo($('#panel'));}
+// turn a street or house we have on the map into a link to it
+// names of people we have a profile for become links too. Where a name is shared, dates in the text decide, then the closest relative
+const bare=n=>n.replace(/^(Sir|Rev\.|Captain) /,'').replace(/ \(.*?\)/g,''),NAMED={};
+Object.keys(GN).forEach(k=>{const n=bare(PI[k]?PI[k].n:GN[k].n);if(n.includes(' ')&&!/^Parents/.test(n))(NAMED[n]=NAMED[n]||[]).push(k)});
+let NRE;
+function near(id){const d={[id]:0},q=[id];for(const x of q)for(const y of FADJ[x]||[])if(!(y in d)){d[y]=d[x]+1;q.push(y)}return d}
+const NOLINK={'382624026099':[],'Mary Bulkeley|born 1712':['William Bulkeley']},PICK={'382624026099':{'Charles Pole':'382592822133'},'RC':{'John Cleveland':'382779707447'},'William Bassnett|1672–1731':{'John Cleveland':'382779707447','John Pemberton':'382595072269'}};
+function whoIs(name,dates,before,id,title){if((NOLINK[id]||[]).includes(name))return null;if(PICK[id]&&PICK[id][name])return PICK[id][name];
+ let c=NAMED[name].filter(k=>k!==id);if(dates){const m=c.filter(k=>(PI[k]?life(PI[k]):GN[k].l||'')===dates);if(m.length)return m[0]}
+ if(name==='Bryan Blundell')return c.find(k=>GN[k].b===(/younger $/.test(before)?1720:1674))||null;
+ const t=title.replace(/^the /,'');if(t){const m=c.filter(k=>(PI[k]||GN[k]).n.startsWith(t));if(m.length)c=m}
+ if(/slave traders? $/.test(before)||/Mayor $/.test(before)){const m=c.filter(k=>PI[k]);if(m.length)c=m}
+ if(c.length<2)return c[0]||null;
+ const wed=(WED[id]||[]).map(x=>x[0]),sen=before.split('. ').pop(),biz=k=>PI[id]&&PI[k]?(DATA.business.find(b=>(b.a===id&&b.b===k)||(b.b===id&&b.a===k))||{n:0}).n:0,d=near(id),top=c.slice().sort((a,b)=>biz(b)-biz(a));
+ if(/partner|shared/i.test(sen)&&biz(top[0])>biz(top[1]))return top[0];
+ const w=c.find(k=>wed.includes(k));if(w&&/married|husband|widow|wife/i.test(sen))return w;
+ c=c.filter(k=>k in d).sort((a,b)=>d[a]-d[b]);if(!c.length)return null;if(d[c[0]]>2&&biz(top[0])>biz(top[1]))return top[0];
+ if(c.length<2||d[c[0]]<d[c[1]])return c[0];if(w)return w;const p=c.filter(k=>PI[k]&&d[k]===d[c[0]]);return p.length===1?p[0]:null}
+function people(s,id,K,seen){NRE=NRE||new RegExp('((?:Sir |Rev\\. |the Rev\\. |Captain )?)\\b('+Object.keys(NAMED).sort((a,b)=>b.length-a.length).map(n=>esc(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?: \\((\\d{4}–[\\d?]+)\\))?(?! (?:Street|Square|Junior))(?!\\w)','g');
+ return s.replace(NRE,(m,t,n,dt,at)=>{const k=whoIs(n,dt,s.slice(0,at),id,t);if(!k||seen.has(k))return m;seen.add(k);K.push(`<button class="lnk per" ${PI[k]?'data-p':'data-r'}="${esc(k)}">${m.replace(/^the /,'')}</button>`);return(/^the /.test(m)?'the ':'')+'\u0001'+(K.length-1)+'\u0002'})}
+function places(t,id,seen){let s=esc(t);const L=byStreet.map(x=>[x.n,'data-street="'+x.k+'"']).concat(REG.map((g,i)=>[g[0].split(',')[0],'data-reg="'+i+'"'])).sort((a,b)=>b[0].length-a[0].length),K=[];
+ if(id)s=people(s,id,K,seen);
+ L.forEach(([n,a])=>{const e=esc(n);s=s.replace(new RegExp('(^|[^\\w])('+e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w’])'),(m,b,w)=>{K.push(`<button class="lnk plc" ${a} title="See it on the map">${w}</button>`);return b+'\u0001'+(K.length-1)+'\u0002'})});
+ return s.replace(/\u0001(\d+)\u0002/g,(m,i)=>K[i])}
+const NEW='../liverpool-slave-traders/';
+function goStreet(k){if(BOOK.T66.has(sel)){location.href=NEW+'#map/'+sel;return}location.href=NEW;return;show('map');hot(k);$('#mapView').scrollIntoView({block:'nearest'});const c=document.querySelector('.stc[data-k="'+k+'"]');$('.mjump [data-j=plan]').click();c.scrollIntoView({block:'center'});hot(k)}
+function goReg(i){location.href=NEW+(BOOK.T66.has(sel)?'#map/'+sel:'');return;show('map');$('#mapView').scrollIntoView({block:'nearest'});$('.mjump [data-j=region]').click();hotG(i)}
+function bindGo(el){el.querySelectorAll('[data-street]').forEach(b=>b.onclick=()=>goStreet(b.dataset.street));el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>goReg(+b.dataset.reg));el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pick(b.dataset.p);if(cur==='all')centreOn(b.dataset.p)});el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{pickRel(b.dataset.r);if(cur==='all')centreOn(b.dataset.r)});}
+function bio(id){const b=MORE.bio[id];if(!b)return'';
+ return `<div class="bio">${(seen=>b.t.map(x=>`<p>${places(x,id,seen)}</p>`))(new Set([id])).join('')}<p class="src">Sources: ${offSrc(id)}${b.s.map(([n,u])=>u?`<a href="${esc(u)}"${/^http/.test(u)?' target="_blank" rel="noopener"':''}>${esc(n)}</a>`:esc(n)).join('; ')}. Voyage details from SlaveVoyages.</p></div>`;}
+// step through everyone who has something to read: family by family in A to Z order, as on the family tree buttons
+const STEPS=MORE.gene.b.slice().sort((a,b)=>(a[0]==='Single')-(b[0]==='Single')||a[1].localeCompare(b[1])).flatMap(b=>b[2].map(x=>x[0])),READ=STEPS.filter(k=>PI[k]||KIN[k]);
+function stepTo(d){let i=STEPS.indexOf(sel);if(i<0)return;do i=(i+d+STEPS.length)%STEPS.length;while(!READ.includes(STEPS[i]));const f=document.activeElement&&document.activeElement.dataset.st;
+ pick(STEPS[i]);if(cur==='all')centreOn(sel);const b=f&&$('#panel [data-st="'+f+'"]');if(b)b.focus({preventScroll:true});if(innerWidth<=900)$('#panel').scrollIntoView({block:'start'})}
+function stepper(){const n=READ.indexOf(sel)+1;$('#panel').insertAdjacentHTML('afterbegin',`<nav class="step" aria-label="Go through the profiles"><button data-st="-1">‹ Previous</button><span>${n?n+' of '+READ.length:''}</span><button data-st="1">Next ›</button></nav>`);
+ $('#panel').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>stepTo(+b.dataset.st))}
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!/^Arrow(Left|Right)$/.test(e.key))return;const a=document.activeElement;if(a&&a!==document.body&&!a.closest('#panel'))return;e.preventDefault();stepTo(e.key==='ArrowRight'?1:-1)});
+// a relative who is not a trader
+function pickRel(k){sel=k;const n=GN[k],btn=o=>PI[o]?`<button class="lnk" data-p="${o}">${esc(PI[o].label)}</button> <span class="src">slave trader</span>`:`<button class="lnk" data-r="${o}">${esc(GN[o].n)}</button> <span class="src">${esc(GN[o].l)}</span>`;
+ const row=(t,a)=>a.length?`<dt>${t}</dt>`+a.map(o=>`<dd>${btn(o)}</dd>`).join(''):'';
+ $('#panel').innerHTML=`<button class="go closep" onclick="welcome()">Close</button><div class="eyebrow"><i style="background:light-dark(#2f5f6b,#8fc3cd)"></i>${esc(KIN[k]?KIN[k].r:'Relative')}</div><h2>${esc(n.n)}</h2><div class="dates">${esc(n.l||'')}</div>${office(k)}${goBar(k)}${KIN[k]?`<div class="bio">${(seen=>KIN[k].t.map(x=>`<p>${places(x,k,seen)}</p>`))(new Set([k])).join('')}<p class="src">Sources: ${offSrc(k)}${KIN[k].s.map(([a,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)).join('; ')}.</p></div>`:''}<p class="src">Not a slave trader in these records, but part of the family.</p><dl class="rel">${row('Parents',PAR[k]||[])}${row('Married',(WED[k]||[]).map(x=>x[0]))}${row('Children',KID[k]||[])}</dl>`;$('#panel').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>full(sel));$('#panel').querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>solo(sel));
+ stepper();$('#panel').scrollTop=0;bindGo($('#panel'));$('#panel').querySelectorAll('[data-net]').forEach(b=>b.onclick=goNet);$('#panel').querySelectorAll('[data-voys]').forEach(b=>b.onclick=goVoys);highlight();}
+function pick(id){if(GN[id]&&!PI[id])return pickRel(id);sel=id;const p=PI[id];if(!p)return;
+ const r=rels(id), pt=partners(id), dead=lost(p.v);
+ const vs=p.v.map(v=>[v,VO[v]]).sort((a,b)=>a[1][1]-b[1][1]);
+ const ships=new Set(vs.map(x=>x[1][0])),who=/^Elizabeth /.test(p.n)?'she':'he';
+ if(!p.v.length)p.none=1;let h=`<button class="go closep" onclick="welcome()">Close</button><div class="eyebrow"><i style="background:${fcol(p.fam)}"></i>${esc(p.fam)} family</div><h2>${esc(p.n)}</h2><div class="dates">${life(p)}</div>${office(id)}${goBar(id)}${bio(id)}`;
+ if(!p.none)h+=`<div class="stat"><div><b>${p.v.length}</b>voyages</div><div><b>${p.y0??''}${p.y1&&p.y1!==p.y0?'–'+String(p.y1).slice(2):''}</b>years</div><div class="bl"><b>${fmt(p.emb)}</b>people embarked</div><div class="bl"><b>${fmt(dead)}</b>died at sea</div></div>`;
+ if(!p.none)h+=`<div class="src">${p.src==='Register'?'Voyages as listed for this person in the Register of British Slave-Traders.':p.src==='Book'?'As recorded in the book. Voyages that could belong to an older man of the same name are listed under him.':'Voyages matched by name and date in SlaveVoyages; not confirmed by the Register.'}${p.add?` ${p.add} more ${p.add===1?'is':'are'} credited because ${p.src==='Register'?who+' is named as an owner in SlaveVoyages':who+' is named as an owner there under the same or a similar name'}.`:''} Figures are estimates and include voyages shared with partners.</div>`;
+ if(BOOK.appe[id])h+=`<div class="src">Appendix E of the book gives ${BOOK.appe[id][0]} voyage${BOOK.appe[id][0]===1?'':'s'}, ${BOOK.appe[id][4]}.</div>`;
+ h+='<dl class="rel">';
+ if(p.home)h+=`<dt>Lived</dt><dd><b><button class="lnk plc" data-street="${p.home.k}" title="See it on the map">${esc(p.home.st)}</button></b>${p.home.y?', '+p.home.y:''}${p.home.occ?', '+esc(p.home.occ):''} <span class="src">(${esc(p.home.src)})</span></dd>`;
+ else if(p.out)h+=`<dt>Lived</dt><dd>${places(p.out)}</dd>`;
+ if(p.also.length)h+='<dt>Also recorded at</dt>'+p.also.map(x=>`<dd>${places(x)}</dd>`).join('');
+ if(r.length){h+='<dt>Family who were slave traders</dt>'+r.map(([o,rel,via])=>`<dd>${esc(rel[0].toUpperCase()+rel.slice(1))}: <button class="lnk" data-p="${o}">${esc(PI[o].label)}</button>${via.length&&!/^(father|mother|son|daughter|husband|wife|brother|sister)$/.test(rel)?` <span class="src">through ${via.map(esc).join(' and ')}</span>`:''}</dd>`).join('');}
+ {const nt=a=>(a||[]).filter(k=>!PI[k]&&!/^Parents/.test(GN[k].n)),li=(t,a)=>a.map(k=>`<dd>${t}: <button class="lnk" data-r="${esc(k)}">${esc(GN[k].n)}</button> <span class="src">${esc(GN[k].l||'')}</span></dd>`).join('');
+  const o=li('Parent',nt(PAR[id]))+li('Married',nt((WED[id]||[]).map(x=>x[0])))+li('Child',nt(KID[id]));if(o)h+='<dt>Other close family</dt>'+o;}
+ if(pt.length){h+='<dt>Partners among the traders here</dt><dd>'+pt.slice(0,14).map(([o,n])=>`<button class="lnk" data-p="${o}">${esc(PI[o].label)}</button> (${n})`).join(', ')+(pt.length>14?`, and ${pt.length-14} more`:'')+'</dd>';}
+ else if(!p.none){const me=p.n.replace(/^Sir /,'').split(' (')[0].split(' ').pop(),co=[...new Set(p.v.flatMap(v=>String(VO[v][2]||'').split(';').map(s=>s.trim())).filter(s=>s&&!s.startsWith(me)))];h+=`<dt>Voyages together</dt><dd>No recorded voyage shared with any of the other traders here.${co.length?` Others named as owners on the same voyages: ${co.map(s=>esc(s.split(', ').reverse().join(' '))).join(', ')}.`:''}</dd>`;}
+ h+='</dl>';
+ if(!p.none)h+=`<div class="vh"><h3>Voyages</h3><span>${p.v.length} voyage${p.v.length===1?'':'s'} in ${ships.size} ship${ships.size===1?'':'s'}. Each links to its record on SlaveVoyages.</span></div>`;
+ h+=vs.slice(0,60).map(([v,x])=>`<div class="voy"><div class="l1"><span class="yr">${x[1]}</span><b>${esc(x[0])}</b><span class="rt">${esc(x[6]||'Africa')} → ${esc(x[7]||'unknown')}</span><a class="id" href="${svURL(v)}" target="_blank" rel="noopener">#${v}</a></div><div class="nums">${x[4]?fmt(x[4])+' embarked':''}${x[5]?', '+fmt(x[5])+' landed':''}</div><div class="pt">${(ON[v]||[]).filter(o=>o!==id).map(o=>`<button class="lnk" data-p="${o}">${esc(PI[o].label)}</button>`).join(', ')}</div>${x[8]&&!/completed as intended/i.test(x[8])?`<div class="oc">${esc(x[8])}</div>`:''}</div>`).join('');
+ if(vs.length>60)h+=`<a class="go more" href="../liverpool-slave-traders/#voy/${id}">See all ${vs.length} voyages</a>`;
+ if(p.reg)h+=`<p class="src" style="margin-top:14px">See also: <a href="https://britishslavetraders.org/individuals/?s=${encodeURIComponent((p.rn||p.n).replace(/^Sir /,''))}" target="_blank" rel="noopener">${esc(p.rn||p.n)} in the Register of British Slave-Traders</a>.</p>`;
+ $('#panel').innerHTML=h;stepper();$('#panel').scrollTop=0;bindGo($('#panel'));$('#panel').querySelectorAll('[data-net]').forEach(b=>b.onclick=goNet);$('#panel').querySelectorAll('[data-voys]').forEach(b=>b.onclick=goVoys);
+ $('#panel').querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>solo(id));
+ $('#panel').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>full(sel));$('#panel').querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>solo(sel));
+ const av=$('#allv');if(av)av.onclick=()=>{vFilter.ship='';vFilter.all=false;show('voy')};
+ highlight();history.replaceState(null,'',location.pathname+'#'+cur+'/'+id);}
+// ---------- search ----------
+(function(){const q=$('#q'),res=$('#results');
+ const ships=Object.keys(BOOK.SH);
+ q.oninput=()=>{const s=q.value.trim().toLowerCase();if(s.length<2){res.classList.remove('on');return}
+  const ps=P.filter(p=>p.label.toLowerCase().includes(s)).slice(0,10).map(p=>`<button data-p="${p.id}">${esc(p.label)}<span class="k">${p.v.length} voyages</span></button>`);
+  Object.keys(GN).filter(k=>!PI[k]&&GN[k].n.toLowerCase().includes(s)).slice(0,6).forEach(k=>ps.push(`<button data-r="${esc(k)}">${esc(GN[k].n)}<span class="k">${esc(KIN[k]?KIN[k].r:'relative')}</span></button>`));
+  const ss=ships.filter(n=>n&&n.toLowerCase().includes(s)).slice(0,6).map(n=>`<button data-s="s:${esc(n)}">The ${esc(n)}<span class="k">ship</span></button>`).concat(Object.keys(BOOK.TR).filter(n=>n.toLowerCase().includes(s)&&!P.some(p=>p.n===n)).slice(0,6).map(n=>`<button data-s="t:${esc(n)}">${esc(n)}<span class="k">partner</span></button>`));
+  res.innerHTML=ps.concat(ss).join('')||'<div class="none">No match</div>';res.classList.add('on');
+  res.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pick(b.dataset.p);if(cur==='all')centreOn(b.dataset.p);res.classList.remove('on');q.value=''});
+  res.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{pickRel(b.dataset.r);if(cur==='all')centreOn(b.dataset.r);res.classList.remove('on');q.value=''});
+  res.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{res.classList.remove('on');q.value='';openOther(b.dataset.s)});};
+ document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))res.classList.remove('on')});})();
+// ---------- map ----------
+const ADDED=[['Paradise St',[[-2.9862,53.4055],[-2.9864,53.4040],[-2.9866,53.4026]]],['Hanover St',[[-2.9808,53.4046],[-2.98345,53.4031],[-2.9859,53.4019]]],['Duke St',[[-2.9861,53.4024],[-2.9810,53.4016],[-2.9767,53.4001]]],['Park Lane',[[-2.9862,53.4014],[-2.9849,53.4002],[-2.9838,53.3990]]],['Pool Lane',[[-2.9912,53.4050],[-2.9896,53.4043],[-2.9890,53.4031]]],['Redcross St',[[-2.9898,53.4043],[-2.9932,53.4036]]],['St Anne St',[[-2.9800,53.4093],[-2.9793,53.4107]]],['Brunswick St',[[-2.9914,53.4060],[-2.9952,53.4050]]],['Fenwick St',[[-2.9925,53.4071],[-2.9927,53.4058]]],['Lancelots Hey',[[-2.9949,53.4079],[-2.9952,53.4093]]]];
+const SQ={queen:1,clayton:1};
+let byStreet;
+(function(){const o={};P.filter(p=>p.home).forEach(p=>(o[p.home.k]=o[p.home.k]||[]).push(p));
+ byStreet=Object.entries(o).map(([k,ps])=>({k,n:DATA.streets[k][0],at:DATA.streets[k][1],ps:ps.sort((a,b)=>String(a.home.y).replace(/\D/g,'')-String(b.home.y).replace(/\D/g,'')||a.n.localeCompare(b.n))}));
+ const hgt=s=>46+s.ps.length*22+(s.k==='school'?52:0),L=byStreet.slice().sort((a,b)=>a.at[0]-b.at[0]),tot=d3.sum(L,hgt);let run=0;
+ L.forEach(s=>{s.side=run+hgt(s)/2<tot/2?'L':'R';run+=hgt(s)});
+ byStreet=['L','R'].flatMap(c=>L.filter(s=>s.side===c).sort((a,b)=>b.at[1]-a.at[1]));
+ byStreet.forEach((s,i)=>s.num=i+1);
+ const card=s=>`<div class="stc" data-k="${s.k}"><h3><i>${s.num}</i>${esc(s.n)}${s.k==='anne'?' <small>(further north)</small>':''}</h3>${s.k==='school'?'<p class="cn">No known address. Placed at the Blue Coat School, which he helped to found.</p>':''}${s.ps.map(p=>`<button data-p="${p.id}"><span>${esc(p.n)}${p.label!==p.n?` <small>(${life(p)})</small>`:''}</span><small>${p.home.y}</small></button>`).join('')}</div>`;
+ $('#colL').innerHTML=byStreet.filter(s=>s.side==='L').map(card).join('');$('#colR').innerHTML=byStreet.filter(s=>s.side==='R').map(card).join('');bindGo($('#plan'));
+ const none=P.filter(p=>!p.home&&!p.out).sort((a,b)=>a.fam.localeCompare(b.fam)||(a.b||0)-(b.b||0));
+ $('#offmap').innerHTML='<h3>No known address</h3><p class="rp">No street or house has been found yet for these '+none.length+' traders. Where there is a clue, it is given.</p><ul>'+none.map(p=>`<li><button class="lnk" data-p="${p.id}">${esc(p.label)}</button>${MORE.clue[p.id]?`: <span>${esc(MORE.clue[p.id])}</span>`:''}</li>`).join('')+'</ul><p>Each trader is shown once, at the main address found, with the year it was recorded. Other addresses are in the profile. Streets on the town plan follow the plan of 1725 with later streets added, so positions are approximate. Positions on the wider map are approximate too. Coastline: contains National Statistics and Ordnance Survey data © Crown copyright and database right.</p>';
+ bindGo($('#offmap'));})();
+function hot(k){document.querySelectorAll('.stc,.mk,.lead').forEach(e=>e.classList.toggle('hot',!!k&&e.dataset.k===k))}
+function drawMap(){
+ const plan=$('#plan'),svg=d3.select('#mapSvg');svg.selectAll('*').remove();
+ const r=svg.node().getBoundingClientRect(),w=r.width,h=r.height;if(!w)return;
+ const wide=getComputedStyle($('#colL')).position==='relative'&&getComputedStyle(plan).flexDirection==='row',m=wide?262:18;
+ const pr=d3.geoMercator().fitExtent([[m,34],[w-m,h-24]],{type:'MultiPoint',coordinates:[[-2.9966,53.3990],[-2.9767,53.4106]]});
+ const X=d=>pr(d)[0],Y=d=>pr(d)[1],lp=d3.line().curve(d3.curveCatmullRom.alpha(.5)).x(X).y(Y),ls=d3.line().x(X).y(Y),g=svg.append('g');
+ g.append('path').attr('d',ls([[-3.06,53.43],...TOWN.river1725,[-2.984,53.394],[-3.06,53.39]])+'Z').attr('fill','light-dark(#cfdcdc,#1a2c38)').attr('stroke','var(--landedge)').attr('stroke-width',1.4);
+ g.append('path').attr('d',ls(TOWN.dock)+'Z').attr('fill','light-dark(#cfdcdc,#1a2c38)').attr('stroke','var(--ink)').attr('stroke-width',1.2);
+ const roads=TOWN.streets.filter(x=>x[0]!=='Hanover St').concat(ADDED);
+ roads.forEach(([n,p])=>g.append('path').attr('d',lp(p)).attr('fill','none').attr('stroke','var(--landedge)').attr('stroke-width',10).attr('stroke-linecap','round').attr('opacity',.55));
+ roads.forEach(([n,p])=>g.append('path').attr('d',lp(p)).attr('fill','none').attr('stroke','var(--paper)').attr('stroke-width',8).attr('stroke-linecap','round'));
+ byStreet.filter(s=>SQ[s.k]).forEach(s=>g.append('rect').attr('x',X(s.at)-15).attr('y',Y(s.at)-13).attr('width',30).attr('height',26).attr('fill','var(--paper)').attr('stroke','var(--landedge)'));
+ const used=new Set(byStreet.map(s=>s.n.replace(/ Street$/,' St')));
+ if(wide)roads.filter(([n])=>!used.has(n)).forEach(([n,p])=>{const a=pr(p[0]),b=pr(p[p.length-1]);let an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(an>90)an-=180;if(an<-90)an+=180;
+  const c=pr(p[Math.floor(p.length/2)]),q=p.length>2?c:[(a[0]+b[0])/2,(a[1]+b[1])/2];g.append('text').attr('transform',`translate(${q}) rotate(${an})`).attr('y',-8).attr('text-anchor','middle').attr('font-size',12.5).attr('class','plabel').text(n)});
+ g.append('text').attr('transform',`translate(${X([-2.9942,53.4014])},${Y([-2.9942,53.4014])}) rotate(38)`).attr('text-anchor','middle').attr('font-size',wide?18:14).attr('class','ocean').text('THE MERSEY');
+ g.append('text').attr('x',X([-2.98905,53.40165])).attr('y',Y([-2.98905,53.40165])+4).attr('text-anchor','middle').attr('font-size',12).attr('class','ocean').style('letter-spacing','.02em').text('Old Dock');
+ if(wide){const b=svg.node().getBoundingClientRect();byStreet.forEach(s=>{const c=document.querySelector(`.stc[data-k="${s.k}"]`).getBoundingClientRect(),x=s.side==='L'?c.right-b.left:c.left-b.left,y=c.top-b.top+17;
+  g.append('path').attr('class','lead').attr('data-k',s.k).attr('d',`M${x},${y}H${x+(s.side==='L'?12:-12)}L${X(s.at)},${Y(s.at)}`)})}
+ const mk=g.append('g').selectAll('g').data(byStreet).join('g').attr('class','mk').attr('data-k',s=>s.k).attr('transform',s=>`translate(${pr(s.at)})`)
+  .on('mouseenter',(e,s)=>hot(s.k)).on('mouseleave',()=>highlight()).on('click',(e,s)=>{if(s.ps.length===1)pick(s.ps[0].id);hot(s.k);if(!wide)document.querySelector(`.stc[data-k="${s.k}"]`).scrollIntoView({block:'center',behavior:'smooth'})});
+ mk.classed('noad',s=>s.k==='school');mk.append('circle').attr('r',11.5);mk.append('text').attr('y',4.5).text(s=>s.num);mk.append('title').text(s=>s.n+': '+s.ps.map(p=>p.n).join(', '));
+ document.querySelectorAll('.stc').forEach(c=>{c.onmouseenter=()=>hot(c.dataset.k);c.onmouseleave=()=>highlight()});
+ drawRegion();highlight();}
+// ---------- beyond the town ----------
+const REG=MORE.region.slice().sort((a,b)=>b[1][1]-a[1][1]),LET='ABCDEFGHIJKLMN';
+$('#rcards').innerHTML=REG.map((g,i)=>`<div class="stc" data-g="${i}"><h3><i>${LET[i]}</i>${esc(g[0])}</h3>${g[2]?`<p class="cn">${esc(g[2])}</p>`:''}${g[3].map(([p,t,al])=>`<button data-p="${p}"><span${al?' class="al"':''}>${esc(PI[p].label).replace(/(\(\d[^)]*\))/,'<span class="nb">$1</span>')}</span><small>${esc(t)}</small></button>`).join('')}</div>`).join('');bindGo($('#rcards'));
+function hotG(i){document.querySelectorAll('#rcards .stc,.rk').forEach(e=>e.classList.toggle('hot',i!=null&&+e.dataset.g===i))}
+function drawRegion(){const sv=d3.select('#regSvg');sv.selectAll('*').remove();const b=sv.node().getBoundingClientRect(),w=b.width,h=b.height;if(!w)return;
+ const pr=d3.geoMercator().fitExtent([[22,26],[w-26,h-26]],{type:'MultiPoint',coordinates:[[-3.12,53.095],[-2.47,53.495]]}),ln=d3.line().x(d=>pr(d)[0]).y(d=>pr(d)[1]);
+ sv.append('g').selectAll('path').data(MORE.land).join('path').attr('d',d=>ln(d)+'Z').attr('fill','var(--land)').attr('stroke','var(--landedge)').attr('stroke-width',1.1).attr('stroke-linejoin','round');
+ const T=(t,at,c,f,an)=>sv.append('text').attr('x',pr(at)[0]).attr('y',pr(at)[1]).attr('text-anchor',an||'middle').attr('class',c).attr('font-size',f).text(t);
+ T('Wirral',[-3.055,53.335],'plabel',14);T('Cheshire',[-2.66,53.25],'plabel',14);T('Lancashire',[-2.60,53.478],'plabel',14);T('Chester',[-2.891,53.183],'plabel',12.5);T('Warrington',[-2.595,53.378],'plabel',12.5);T('Prescot',[-2.80,53.437],'plabel',12.5);
+ const c=[[-2.9966,53.4125],[-2.9966,53.3985],[-2.972,53.3985],[-2.972,53.4125]].map(pr);sv.append('path').attr('d','M'+c.join('L')+'Z').attr('fill','var(--paper)').attr('stroke','var(--ink)').attr('stroke-width',1.3);
+ const lp=pr([-2.998,53.405]);sv.append('path').attr('d',`M${lp}l-34,-34`).attr('stroke','var(--ink)').attr('stroke-width',1).attr('fill','none');['Liverpool','(town plan)'].forEach((t,i)=>sv.append('text').attr('x',lp[0]-37).attr('y',lp[1]-46+i*16).attr('text-anchor','end').attr('class','rtown').text(t));
+ const pts=REG.map((g,i)=>{const q=pr(g[1]);return{i,g,x:q[0],y:q[1],ox:q[0],oy:q[1]}}),fs=d3.forceSimulation(pts).force('x',d3.forceX(d=>d.ox).strength(.4)).force('y',d3.forceY(d=>d.oy).strength(.4)).force('c',d3.forceCollide(13)).stop();for(let i=0;i<120;i++)fs.tick();
+ const k=sv.append('g').selectAll('g').data(pts).join('g').attr('class','mk rk').attr('data-g',d=>d.i).attr('transform',d=>`translate(${d.x},${d.y})`).on('mouseenter',(e,d)=>hotG(d.i)).on('mouseleave',()=>highlight()).on('click',(e,d)=>pick(d.g[3][0][0]));
+ k.append('circle').attr('r',11.5);k.append('text').attr('y',4.5).text(d=>LET[d.i]);k.append('title').text(d=>d.g[0]+': '+d.g[3].map(x=>PI[x[0]].label).join(', '));
+ document.querySelectorAll('#rcards .stc').forEach(c=>{c.onmouseenter=()=>hotG(+c.dataset.g);c.onmouseleave=()=>highlight()});}
+document.querySelectorAll('.mjump button').forEach(b=>b.onclick=()=>{const t={plan:'#plan',region:'#region',noaddr:'#offmap'}[b.dataset.j];$(t).scrollIntoView({block:'nearest',behavior:'auto'});const v=$('#mapView');if(v.scrollHeight>v.clientHeight+4)v.scrollTop=$(t).offsetTop-$('.mjump').offsetHeight;else $(t).scrollIntoView({block:'start'})});
+$('#mapView').addEventListener('scroll',()=>{const v=$('#mapView'),y=v.scrollTop+v.clientHeight*.45,c=y>$('#offmap').offsetTop||v.scrollTop+v.clientHeight>v.scrollHeight-6?'noaddr':y>$('#region').offsetTop?'region':'plan';document.querySelectorAll('.mjump button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===c))});
+// ---------- family trees ----------
+// ---------- the joined-up family ----------
+const PAR=Object.fromEntries(MORE.gene.p),KID={},WED={},ekey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+MORE.gene.p.forEach(([c,ps])=>ps.forEach(p=>(KID[p]=KID[p]||[]).push(c)));
+MORE.gene.m.forEach(([a,b,y])=>{(WED[a]=WED[a]||[]).push([b,y]);(WED[b]=WED[b]||[]).push([a,y])});
+// network: keep the relatives who have a story or are needed to join traders
+const NETE=[],NETREL=[],NADJ={};
+(function(){const keep=new Set(Object.keys(GN));let go=true;const nb=k=>[...new Set([...(PAR[k]||[]),...(KID[k]||[]),...(WED[k]||[]).map(x=>x[0])])].filter(x=>keep.has(x));
+ while(go){go=false;for(const k of [...keep]){if(PI[k]||KIN[k])continue;const n=nb(k),kids=(KID[k]||[]).filter(x=>keep.has(x));
+  if(n.length<2||(!(PAR[k]||[]).some(x=>keep.has(x))&&(WED[k]||[]).filter(x=>keep.has(x[0])).length===1&&kids.every(c=>PAR[c].some(p=>p!==k&&keep.has(p))))){keep.delete(k);go=true}}}
+ keep.forEach(k=>{if(!PI[k])NETREL.push(k);NADJ[k]=[]});
+ MORE.gene.p.forEach(([c,ps])=>ps.forEach(p=>{if(keep.has(c)&&keep.has(p))NETE.push([p,c,'c'])}));MORE.gene.m.forEach(([a,b])=>{if(keep.has(a)&&keep.has(b))NETE.push([a,b,'m'])});
+ NETE.forEach(([a,b])=>{NADJ[a].push(b);NADJ[b].push(a)});})();
+// the chain of relatives from one person to every member of their family in the register
+function famPaths(id,adj=NADJ){const nb=new Set(id?[id]:[]),ed=new Set();if(!id||!adj[id])return{nb,ed};const pr={[id]:null},q=[id];for(const x of q)for(const y of adj[x])if(!(y in pr)){pr[y]=x;q.push(y)}
+ const go=PI[id]?rels(id).map(r=>r[0]).concat(adj[id]):adj[id];
+ go.forEach(t=>{let x=t;if(!(t in pr))return;while(x!==id){nb.add(x);ed.add(ekey(x,pr[x]));x=pr[x]}});
+ // widen the circle: two steps for a trader; for a relative three steps, and further if that finds fewer than three traders
+ const d={[id]:0};q.forEach(x=>{if(pr[x]!==null)d[x]=d[pr[x]]+1});let m=PI[id]?2:3;while(!PI[id]&&m<6&&q.filter(x=>d[x]<=m&&PI[x]).length<3)m++;
+ q.forEach(x=>{if(d[x]<=m)nb.add(x)});nb.forEach(x=>adj[x].forEach(y=>{if(nb.has(y))ed.add(ekey(x,y))}));return{nb,ed};}
+// ---------- master tree ----------
+const FADJ={};Object.keys(GN).forEach(k=>FADJ[k]=[]);MORE.gene.p.forEach(([c,ps])=>ps.forEach(p=>{FADJ[c].push(p);FADJ[p].push(c)}));MORE.gene.m.forEach(([a,b])=>{FADJ[a].push(b);FADJ[b].push(a)});
+const MS={y0:1576,k:10.5,w:158,g:18,top:70},HOME={},CARDOF={},KIDS={},MX={};let MZ=.9,mDone=false,MW=0,MH=0,mFam=null,mOnly=false,OX=0,OY=0,BW=0,BH=0;
+const mel={},mht={},MB={};const famName=i=>{const b=MORE.gene.b[i];return(['NWright','Single'].includes(b[0])?'':'The ')+b[1]};
+$('#achips').innerHTML=MORE.gene.b.map((b,i)=>[b[1].replace('No family link found yet','Not linked'),i,b[0]==='Single']).sort((a,b)=>a[2]-b[2]||a[0].localeCompare(b[0])).map(([t,i])=>`<button data-b="${i}">${esc(t)}</button>`).join('');
+// one card for each person born into a family (or who heads it); husbands and wives share the card
+(function(){MORE.gene.b.forEach((b,i)=>b[2].forEach(([k],j)=>{HOME[k]=i;if(PAR[k]||j===0||b[0]==='Single')CARDOF[k]={k,b:i,rows:[]}}));
+ Object.values(CARDOF).forEach(c=>{const add=(o,y)=>{if(o!==c.k&&!c.rows.some(r=>r[0]===o))c.rows.push([o,y])};
+  (WED[c.k]||[]).slice().sort((a,b)=>(a[1]||GN[a[0]].b+22)-(b[1]||GN[b[0]].b+22)).forEach(([o,y])=>{add(o,y);if(!CARDOF[o])(WED[o]||[]).forEach(([q,z])=>{if(!CARDOF[q])add(q,z)})})});
+ MORE.gene.p.forEach(([c,ps])=>{const own=ps.filter(p=>CARDOF[p]),h=own.find(p=>HOME[p]===HOME[c])||own[0]||Object.values(CARDOF).find(x=>x.rows.some(r=>ps.includes(r[0]))).k;CARDOF[c].up=h;(KIDS[h]=KIDS[h]||[]).push(c)});
+ Object.values(KIDS).forEach(a=>a.sort((x,y)=>GN[x].b-GN[y].b))})();
+const cardFor=k=>CARDOF[k]?k:(Object.values(CARDOF).find(c=>c.rows.some(r=>r[0]===k))||{}).k;
+// order the families so that those joined by marriage stand close together
+const JOIN=MORE.gene.m.filter(([a,b])=>CARDOF[a]&&CARDOF[b]);
+const kc=k=>PI[k]?'t':KIN[k]?'k':'';
+function buildAll(){mDone=true;const box=$('#mcards'),el=mel,ht=mht;
+ const btn=(k,lead,z)=>`<button class="${kc(k)}" data-k="${esc(k)}"><b>${lead}${esc((PI[k]||GN[k]).n)}</b><small>${esc(PI[k]?life(PI[k]):GN[k].l||'')}${PI[k]?' · '+PI[k].v.length+(PI[k].v.length===1?' voyage':' voyages'):''}</small>${KIN[k]?`<small class="ro">${esc(KIN[k].r)}</small>`:''}${z?`<small class="ro">${esc(z)}</small>`:''}</button>`,
+ mum=k=>{const u=CARDOF[k].up;if(!u)return'';const w=(PAR[k]||[]).find(q=>q!==u);return w&&CARDOF[u].rows.length>1&&(WED[u]||[]).length>1?'by '+GN[w].n:''};
+ box.innerHTML=Object.values(CARDOF).map(c=>`<div class="mc${GN[c.k].e?' est':''}" data-c="${esc(c.k)}">${btn(c.k,'',mum(c.k))}${c.rows.map(([o,y])=>btn(o,`m. ${y||''} `)).join('')}</div>`).join('');
+ box.querySelectorAll('.mc').forEach(e=>{el[e.dataset.c]=e});Object.keys(el).forEach(k=>ht[k]=el[k].offsetHeight);
+ const step=MS.w+MS.g,wid={},w=k=>wid[k]=Math.max(1,(KIDS[k]||[]).reduce((s,c)=>s+w(c),0));
+ const roots=MORE.gene.b.map((b,i)=>b[2].map(x=>x[0]).filter(k=>CARDOF[k]&&!CARDOF[k].up)),rel={};
+ const put=(k,x)=>{const ks=KIDS[k]||[];let u=x;ks.forEach(c=>{put(c,u);u+=wid[c]});rel[k]=ks.length?(rel[ks[0]]+rel[ks[ks.length-1]])/2:x};
+ const bw=roots.map(r=>{let u=0;r.forEach(k=>{w(k);put(k,u);u+=wid[k]});return u});
+ const n=roots.length-1,last=n,cost=o=>{const at={};let u=0;o.forEach(i=>{at[i]=u;u+=bw[i]+.35});return JOIN.reduce((s,[a,b])=>s+Math.abs(at[HOME[a]]+rel[a]-at[HOME[b]]-rel[b]),0)};
+ let o=d3.range(n),best=cost(o),go=true;while(go){go=false;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){const t=o.slice();t.splice(j,0,t.splice(i,1)[0]);const c=cost(t);if(c<best-1e-6){best=c;o=t;go=true}}}
+ o.push(last);let x=66;
+ o.forEach(i=>{const x0=x,W=bw[i]*step-MS.g,all=MORE.gene.b[i][2].map(a=>a[0]).filter(k=>CARDOF[k]);all.forEach(k=>MX[k]={x:x0+rel[k]*step,h:ht[k]});
+  const rx=roots[i].length>1?x0+W/2:MX[roots[i][0]].x+MS.w/2,nw=famName(i).length*6.5;MB[i]={x:x0-14,w:W+28,all,rx,hx:nw*2>W?x0+W/2:Math.max(x0+nw,Math.min(rx,x0+W-nw))};x=x0+W+46});
+ MW=x+20;box.insertAdjacentHTML('beforeend',Object.keys(MB).map(i=>`<div class="mfam" data-h="${i}" style="left:${MB[i].hx}px">${esc(famName(i))}</div>`).join(''));
+ Object.keys(el).forEach(k=>el[k].style.left=MX[k].x+'px');
+ // moving around
+ const sc=$('#ascroll');let g=null,moved=false;sc.addEventListener('scroll',axis);
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){g=[e.clientX,e.clientY,sc.scrollLeft,sc.scrollTop];moved=false}});
+ window.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g[0],dy=e.clientY-g[1];if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;sc.classList.add('drag');sc.scrollLeft=g[2]-dx;sc.scrollTop=g[3]-dy});
+ window.addEventListener('pointerup',()=>{g=null;sc.classList.remove('drag')});
+ sc.addEventListener('click',e=>{if(moved){moved=false;return}const b=e.target.closest('[data-k]');if(b){pick(b.dataset.k);const f=HOME[b.closest('.mc').dataset.c];if(!mOnly&&f!==mFam){mFam=f;famBar()}}});
+ sc.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();mzoom(Math.exp(-e.deltaY/300),e.offsetX,e.offsetY,e)}},{passive:false});
+ document.querySelectorAll('[data-mz]').forEach(b=>b.onclick=()=>mzoom(+b.dataset.mz));
+ $('#mwide').onclick=()=>{const on=document.querySelector('main').classList.toggle('wide');$('#mwide').setAttribute('aria-pressed',on)};
+ $('#achips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;if(mOnly)return setView(true,i);mFam=i;famBar();sc.scrollTo({left:MB[i].rx*MZ-sc.clientWidth/2-20,top:(MB[i].top-60)*MZ,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ $('#msolo').onclick=()=>setView(!mOnly,mFam)}
+// heights and lines for a given year scale; one family alone when only is set
+function place(){const Y=v=>MS.top+(v-MS.y0)*MS.k,on=i=>!mOnly||+i===+mFam,vis=k=>on(HOME[k]),el=mel;
+ Object.keys(MX).forEach(k=>{MX[k].y=Y(GN[k].b);el[k].style.top=MX[k].y+'px';el[k].classList.toggle('off',!vis(k))});
+ Object.keys(MB).forEach(i=>{MB[i].top=d3.min(MB[i].all,k=>MX[k].y);MB[i].bot=d3.max(MB[i].all,k=>MX[k].y+MX[k].h)});
+ document.querySelectorAll('.mfam').forEach(e=>{e.style.top=MB[e.dataset.h].top-40+'px';e.classList.toggle('off',!on(e.dataset.h))});
+ MH=d3.max(Object.values(MB),b=>b.bot)+40;const sv=d3.select('#mlines');sv.selectAll('*').remove();sv.attr('width',MW).attr('height',MH);
+ if(!mOnly)sv.append('g').selectAll('rect').data(Object.values(MB)).join('rect').attr('class','mband').attr('x',d=>d.x).attr('width',d=>d.w).attr('y',4).attr('height',MH-8).attr('rx',10);
+ sv.append('g').selectAll('line').data(d3.range(1580,1801,10)).join('line').attr('class',v=>'mgrid'+(v%50?'':' c')).attr('x1',0).attr('x2',MW).attr('y1',Y).attr('y2',Y);
+ // marriages between families: from the card of one to the card of the other
+ sv.append('g').selectAll('path').data(JOIN.filter(([a,b])=>vis(a)&&vis(b)).map(([a,b,y])=>({k:[ekey(a,b)],a,b,y}))).join('path').attr('class','mwed').attr('d',d=>{let A=MX[d.a],B=MX[d.b];if(A.x>B.x)[A,B]=[B,A];
+   const ro=(P,o)=>{const e=[...el[P].querySelectorAll('button')].find(e=>e.dataset.k===o);return MX[P].y+e.offsetTop+e.offsetHeight/2},l=MX[d.a].x<=MX[d.b].x?[d.a,d.b]:[d.b,d.a],y1=ro(l[0],l[1]),y2=ro(l[1],l[0]),x1=A.x+MS.w,x2=B.x,m=Math.min(60,(x2-x1)/2);
+   return `M${x1},${y1}C${x1+m},${y1} ${x1+m},${(y1+y2)/2} ${(x1+x2)/2},${(y1+y2)/2}S${x2-m},${y2} ${x2},${y2}`}).append('title').text(d=>`${GN[d.a].n} and ${GN[d.b].n}${d.y?', married '+d.y:''}`);
+ // parent and child
+ const gp=sv.append('g');Object.entries(KIDS).filter(([p])=>vis(p)).forEach(([p,ks])=>{const P=MX[p],px=P.x+MS.w/2,pb=P.y+P.h,first=d3.min(ks,c=>MX[c].y),by=Math.max(pb+8,first-22);
+  ks.forEach(c=>{const C=MX[c],cx=C.x+MS.w/2;gp.append('path').datum({k:(PAR[c]||[]).map(q=>ekey(q,c))}).attr('class','mpar').attr('d',`M${px},${pb}V${by}H${cx}V${C.y}`)})});
+ $('#myears').innerHTML=d3.range(1580,1801,10).map(v=>`<span data-y="${Y(v)}"${v%50?'':' class="c"'}>${v}</span>`).join('')}
+function setView(only,i,k){if(!mDone)buildAll();const sc=$('#ascroll'),was=mOnly;mOnly=only;mFam=+(i??mFam);
+ if(only){const b=MB[mFam];MS.k=Math.max(3.4,Math.min(10.5,d3.max(b.all.filter(c=>CARDOF[c].up),c=>(MX[CARDOF[c].up].h+36)/Math.max(1,GN[c].b-GN[CARDOF[c].up].b))||3.4));
+  place();BW=b.w+20;BH=b.bot-b.top+90;const W=sc.clientWidth-66,H=sc.clientHeight-56;MZ=Math.max(.62,Math.min(1.15,W/BW,H/BH));
+  const ex=Math.max(0,(W/MZ-BW)/2);OX=b.x-10-ex-52/MZ;OY=b.top-54-46/MZ;BW+=ex*2+60/MZ;BH+=50/MZ;msize();const f=sel&&HOME[sel]===mFam?MX[cardFor(sel)]:null;{const y=f?(f.y-OY)*MZ:0;sc.scrollTop=f&&y+f.h*MZ>seen(sc)?y-Math.min(110,sc.clientHeight*.2):0}sc.scrollLeft=((f?f.x+79:b.rx)-OX)*MZ-sc.clientWidth/2}
+ else{MS.k=10.5;place();OX=OY=0;BW=MW;BH=MH;if(was||!mSeen)MZ=.9;msize();if(k)centreOn(k,1);else{sc.scrollLeft=MB[mFam].rx*MZ-sc.clientWidth/2-20;sc.scrollTop=(MB[mFam].top-60)*MZ}}
+ mSeen=true;famBar();litAll();axis()}
+function famBar(){const s=$('#msolo'),n=MORE.gene.b[mFam][0]==='Single'?'those not linked':famName(mFam).replace(/^The/,'the');s.setAttribute('aria-pressed',mOnly);s.textContent=mOnly?'Show every family':'Show only '+n;
+ $('#achips').querySelectorAll('button').forEach(b=>{const on=+b.dataset.b===mFam;b.setAttribute('aria-pressed',on);if(on){const c=$('#achips');if(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollLeft=b.offsetLeft-60}})}
+const office=k=>MORE.office[k]?`<div class="office">${MORE.office[k].map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:'',
+ offSrc=k=>(MORE.office[k]||[]).some(t=>/^Mayor of Liverpool/.test(t))?'<a href="https://liverpoolcityhalls.co.uk/civic-honours/" target="_blank" rel="noopener">Liverpool City Halls, list of Mayors</a>; ':'';
+const PAGE={"NB0": "nathaniel-bassnett-1626", "William Bassnett|1672–1731": "william-bassnett", "382571547920": "nathaniel-bassnett-1702", "Elizabeth Bassnett|1747–1822": "elizabeth-bassnett", "Ann Percival|1768–1811": "ann-percival", "CB": "rev-christopher-bassnett", "FB2": "frances-bassnett", "Ann Bassnett|1723–1779": "ann-bassnett", "382559137012": "bryan-blundell-1674", "Elizabeth Livesley|1693–1725": "elizabeth-livesley", "Hannah Blundell|1697–1731": "hannah-blundell", "382561372946": "william-blundell", "382561372958": "elizabeth-crosbie", "382561372948": "bryan-blundell-1720", "382561372960": "richard-blundell", "382561372947": "jonathan-blundell", "382595963757": "john-brooks-1682", "382595964284": "joseph-brooks-1706", "Elizabeth Brooks|1709–1778": "elizabeth-brooks", "382610141931": "john-ashton", "Anna (Hannah) Ashton|1747–1785": "anna-hannah-ashton", "382595963722": "jonathan-brooks", "382563950105": "joseph-brooks-1746", "382595964280": "john-brooks-1716", "382592004525": "william-clayton", "Elizabeth Leigh|1670–1745": "elizabeth-leigh", "Eleanor Clayton|born 1694": "eleanor-clayton", "Margaret Houghton|1717–1786": "margaret-houghton", "Anne Clayton|1697–1767": "anne-clayton", "Jane Parker|1723–1797": "jane-parker", "Margaret Clayton|1698–1769": "margaret-clayton", "382628245135": "thomas-case", "Jemima Clayton|1705–1733": "jemima-clayton", "TC": "rev-thomas-cleveland", "JCP": "john-cleveland-1613", "JOC": "joseph-cleveland", "RC": "richard-cleveland", "382779707447": "john-cleveland-1661", "382779708134": "william-cleveland", "382563949399": "edward-cropper", "ACN": "arabella-cropper", "RN": "robert-nicholson", "382563949610": "thomas-cropper", "ANC": "anna-cropper", "Frances Arabella Cropper|born 1741": "frances-arabella-cropper", "382583826440": "william-crosbie", "382583490545": "james-crosbie", "382583826439": "john-crosbie", "Rev. Ellis Cunliffe|1650–1714": "rev-ellis-cunliffe", "382592820654": "sir-foster-cunliffe", "Margaret Carter|1687–1759": "margaret-carter", "382835150180": "sir-ellis-cunliffe", "382592821189": "sir-robert-cunliffe", "Mary Wright|1721–1791": "mary-wright", "Anne Cunliffe|1684–1741": "anne-cunliffe", "Mary Cunliffe|1690–1730": "mary-cunliffe", "SD": "susanna-danvers", "DD": "daniel-danvers", "MS": "margaret-sorocold", "382834975548": "john-earle", "Mary Finch|1684–1751": "mary-finch", "382834976148": "ralph-earle", "Dorothy Aldersey|1714–1784": "dorothy-aldersey", "382834976178": "thomas-earle-1719", "Mary Morts|1734–1785": "mary-morts", "Mary Earle|1761–1831": "mary-earle", "382834976189": "william-earle-1721", "Ann Hosken|1725–1785": "ann-hosken", "382834979288": "thomas-earle-1754", "382834979289": "william-earle-1760", "382835120497": "richard-gildart", "382835121149": "johnson-gildart", "382835121150": "james-gildart-1711", "382835121481": "james-gildart-1750", "382835121154": "george-gildart", "Anne Gildart|1721–1800": "anne-gildart", "382835121485": "thomas-gildart", "Benjamin Heywood|1687–1725": "benjamin-heywood-1687", "Anne Graham|1685–1747": "anne-graham", "382835148520": "arthur-heywood", "382595958672": "benjamin-heywood-1723", "382595958680": "benjamin-arthur-heywood", "382571548382": "nathaniel-heywood", "TJ": "sir-thomas-johnson", "Ann Johnson|1690–1742": "ann-johnson", "382750526771": "samuel-ogden", "382835120456": "edmund-ogden", "Sarah Ogden|died 1750": "sarah-ogden", "Phoebe Ogden|1726–1810": "phoebe-ogden", "PP": "john-pemberton-1632", "SP": "sarah-pemberton", "JSR": "rev-john-shaw", "382595072269": "john-pemberton-1666", "Samuel Pole|1651–1731": "samuel-pole", "Anne Mundy|1660–1732": "anne-mundy", "382592822133": "charles-pole-1695", "382624026099": "william-pole-1699", "382712807111": "charles-pole-1735", "382712807114": "william-pole-1737", "Anna Maria Pole|1738–1821": "anna-maria-pole", "CRo": "charles-roe", "382559002673": "william-roe", "RS": "rev-samuel-shaw", "Samuel Shaw|1692–1718": "samuel-shaw-1692", "382558995556": "samuel-shaw-1718", "382560163393": "christopher-shaw", "382419384605": "john-shaw", "Hannah Shaw|1753–1817": "hannah-shaw", "TS": "thomas-steers", "382835126355": "spencer-steers", "382574226005": "thomas-tarleton-1690", "Bridget Houghton|1689–1773": "bridget-houghton", "382595404003": "john-tarleton-1719", "382595404086": "thomas-tarleton-1753", "382595404085": "john-tarleton-1755", "Isabella Collingwood|1768–1838": "isabella-collingwood", "382595404084": "clayton-tarleton", "BT": "banastre-tarleton", "382562430079": "henry-townsend", "Eleanor Tyrer|1681–1702": "eleanor-tyrer", "382597902828": "george-tyrer", "382594577408": "william-naylor-wright", "EW": "edward-williamson", "Samuela Williamson|1672–1704": "samuela-williamson", "RW": "ralph-williamson", "JW": "rev-john-williamson", "Frances Williamson|1750–1787": "frances-williamson", "Captain John Wright|1684–1717": "captain-john-wright", "Phillipa Elworthy|1686–1757": "phillipa-elworthy", "382788625038": "owen-pritchard", "382605067617": "fortunatus-wright", "Martha Paynter|1712–1737": "martha-paynter", "Mary Bulkeley|born 1712": "mary-bulkeley", "Philadelphia Wright|1732–1809": "philadelphia-wright", "Susannah Prideaux Evelyn|1757–1814": "susannah-prideaux-evelyn", "382612484933": "david-wright", "382693584252": "john-elworthy-fortunatus-wright", "382835157147": "william-bulkeley"};
+// the same row of buttons at the top of every profile
+function goBar(k){const p=PI[k],b=(a,t,l)=>`<button class="go" ${a} title="${l}" aria-label="${l}">${t}</button>`;
+ return `<div class="gobar">${BOOK.inb.has(k)?b('data-tree="1"','Family tree','See the family tree')+b('data-all="1"','Full tree','Find on the full tree'):''}${p||NETREL.includes(k)?b('data-net="1"','Network','See on the network'):''}${p&&p.home?b('data-street="'+p.home.k+'"','Map','See where they lived on the map'):''}${p&&p.v.length&&BOOK.T66.has(k)?b('data-voys="1"','Voyages','See their voyages in the table'):''}</div>${PAGE[k]?`<p class="pglink"><a href="../liverpool-slave-traders/people/${PAGE[k]}.html">Page to share or print</a></p>`:''}`}
+function goVoys(){location.href=NEW+'#voy/'+sel;return;vFilter.ship='';vFilter.all=false;show('voy')}
+function goNet(){if(!PI[sel])$('#tFam').checked=true;nWhole=false;show('net');$('#netView').scrollIntoView({block:innerWidth>900?'start':'nearest'})}
+const goAll=()=>{if(cur!=='all'){mSkip=true;show('all');mSkip=false}};let mSkip=false;
+const toTree=()=>$('#allView').scrollIntoView({block:'start'});
+function solo(k){goAll();toTree();setView(true,HOME[cardFor(k)||k])}
+function full(k){goAll();toTree();setView(false,HOME[cardFor(k)||k],k)}
+function axis(){const t=$('#ascroll').scrollTop;document.querySelectorAll('#myears span').forEach(s=>s.style.top=((s.dataset.y-OY)*MZ-t)+'px')}
+function msize(){$('#msize').style.cssText=`width:${BW*MZ}px;height:${BH*MZ}px`;$('#mcanvas').style.transform=`scale(${MZ}) translate(${-OX}px,${-OY}px)`;$('#mcanvas').classList.toggle('far',MZ<.5);axis()}
+function mzoom(f,_x,_y,e){const sc=$('#ascroll'),r=sc.getBoundingClientRect(),px=e?e.clientX-r.left:sc.clientWidth/2,py=e?e.clientY-r.top:sc.clientHeight/2,z=Math.max(.25,Math.min(1.6,MZ*f)),cx=(sc.scrollLeft+px)/MZ,cy=(sc.scrollTop+py)/MZ;MZ=z;msize();sc.scrollLeft=cx*z-px;sc.scrollTop=cy*z-py;axis()}
+// how much of the tree is really on screen, as the window may cut it off
+const seen=sc=>Math.max(120,Math.min(sc.clientHeight,innerHeight-sc.getBoundingClientRect().top));
+function centreOn(k,force){const c=cardFor(k);if(!c)return;if(HOME[c]!==mFam){if(mOnly)return setView(true,HOME[c]);mFam=HOME[c];famBar()}const m=MX[c],sc=$('#ascroll'),x=(m.x-OX)*MZ,y=(m.y-OY)*MZ,l=x-sc.scrollLeft,t=y-sc.scrollTop;
+ if(force||l<50||l+MS.w*MZ>sc.clientWidth-10||t<0||t+m.h*MZ>seen(sc)){sc.scrollLeft=x+MS.w/2*MZ-sc.clientWidth/2-20;sc.scrollTop=y-Math.min(110,sc.clientHeight*.2)}axis()}
+let mSeen=false;
+function drawAll(){if(!mDone)buildAll();if(mSkip)return;const k=sel&&GN[sel]?sel:null;
+ if(!mSeen)setView(innerWidth<900,HOME[cardFor(k||'382559137012')],k||'382559137012');else{highlight();if(k)centreOn(k)}}
+function litAll(){if(!mDone)return;const{nb,ed}=famPaths(sel,FADJ),cv=$('#mcanvas');cv.classList.toggle('dim',!!sel);
+ cv.querySelectorAll('.mc').forEach(e=>{e.classList.toggle('on',nb.has(e.dataset.c)||[...e.querySelectorAll('button')].some(b=>nb.has(b.dataset.k)&&!CARDOF[b.dataset.k]));e.querySelectorAll('button').forEach(b=>b.classList.toggle('me',b.dataset.k===sel))});
+ d3.selectAll('#mlines .mpar,#mlines .mwed').classed('on',d=>d.k.some(e=>ed.has(e)))}
+// ---------- network ----------
+// one person chosen: only the people they connect to, spaced so that no names touch. "Show everyone" draws the whole network.
+let netSim,nsvg,gN,nzoom,nWhole=false,netSel=null;
+const netName=k=>PI[k]?PI[k].n.replace(/^Sir /,'').split(' (')[0]:GN[k].n,netR=k=>PI[k]?4+Math.sqrt(PI[k].v.length)*1.1:4.5;
+function netLit(){const f=$('#tFam').checked,b=$('#tBiz').checked,{nb,ed}=f?famPaths(sel):{nb:new Set(sel?[sel]:[]),ed:new Set()};
+ if(sel&&PI[sel]&&b)partners(sel).forEach(x=>nb.add(x[0]));
+ const biz=b?DATA.business.filter(x=>x.a===sel||x.b===sel||(!PI[sel]&&nb.has(x.a)&&nb.has(x.b))):[];
+ return{nb,ed,biz}}
+let mctx;const twid=(t,s,it)=>{mctx=mctx||document.createElement('canvas').getContext('2d');mctx.font=(it?'italic ':'')+s+'px '+getComputedStyle(document.body).fontFamily;return mctx.measureText(t).width};
+// names sit under their circles; try several starting positions and keep the clearest
+function spread(N,L,w,h){const area=d3.sum(N,d=>d.bw*d.bh),V=Math.max(1,Math.sqrt(area*3.6/(w*h)),d3.max(N,d=>d.bw)*2.2/w),W=w*V,H=h*V;let best=null;
+ for(let s=0;s<14;s++){const n=N.map((d,i)=>({...d,x:W/2+Math.cos(i*2.4+s)*(30+i*9),y:H/2+Math.sin(i*2.4+s*1.7)*(30+i*7)})),l=L.map(e=>({...e}));
+  const hold=()=>n.forEach(d=>{d.x=Math.max(d.bw/2,Math.min(W-d.bw/2,d.x));d.y=Math.max(d.up,Math.min(H-d.dn,d.y))});
+  const part=f=>{let hit=0;for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){const a=n[i],b=n[j],dx=b.x-a.x,ox=(a.bw+b.bw)/2-Math.abs(dx),dy=(b.y+(b.dn-b.up)/2)-(a.y+(a.dn-a.up)/2),oy=(a.bh+b.bh)/2-Math.abs(dy);
+    if(ox>0&&oy>0){hit++;if(ox/W<oy/H*.8){const m=ox/2*f*(dx<0?-1:1);a.x-=m;b.x+=m}else{const m=oy/2*f*(dy<0?-1:1);a.y-=m;b.y+=m}}}return hit};
+  const sim=d3.forceSimulation(n).force('link',d3.forceLink(l).id(d=>d.id).distance(d=>d.t==='f'?95:170).strength(d=>d.t==='f'?.55:.08)).force('charge',d3.forceManyBody().strength(-900)).force('x',d3.forceX(W/2).strength(.05)).force('y',d3.forceY(H/2).strength(.05*W/H)).stop();
+  for(let i=0;i<220;i++){sim.tick();if(i>60)part(.35);hold()}
+  let hits=1;for(let i=0;i<300&&hits;i++){hits=part(1.02);hold()}
+  // clearest = fewest crossings and fewest lines running through a name or a person
+  let c=hits*50;const X=(a,b,p,q)=>{const o=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);return o(a,b,p)*o(a,b,q)<0&&o(p,q,a)*o(p,q,b)<0};
+  l.forEach((e,i)=>{for(let j=i+1;j<l.length;j++){const f=l[j];if(X(e.source,e.target,f.source,f.target))c+=1}
+   n.forEach(d=>{if(d===e.source||d===e.target)return;const x0=d.x-d.bw/2+4,x1=d.x+d.bw/2-4,y0=d.y-d.up,y1=d.y+d.dn-3;if(X(e.source,e.target,{x:x0,y:y0},{x:x1,y:y1})||X(e.source,e.target,{x:x0,y:y1},{x:x1,y:y0}))c+=2.5})});
+  if(!best||c<best.c)best={c,n,l}}
+ return{...best,W,H}}
 function drawNet(){
-  netDrawn=true;
-  const fam=PEOPLE.filter(p=>p.voy.length);
-  const others=TRL.filter(t=>t.voy.length>=8);
-  const nodes=[...fam.map(p=>({id:p.id,n:p.n.replace(' (Crosbie)','')+(p.b?` (${p.b.replace('c.','')})`:''),f:true,band:p.band,c:p.voy.length})),...others.map(t=>({id:t.id,n:t.n,f:false,c:t.voy.length}))];
-  let ids=new Set(nodes.map(n=>n.id));
-  const pair={};
-  VOYAGES.forEach(v=>{const who=[...new Set(v.en.map(e=>e[2]||'t:'+e[1]))].filter(x=>ids.has(x));
-    for(let i=0;i<who.length;i++)for(let j=i+1;j<who.length;j++){const k=[who[i],who[j]].sort().join('|');pair[k]=(pair[k]||0)+1}});
-  const links=Object.entries(pair).map(([k,w])=>{const [s,t]=k.split('|');return{source:s,target:t,w,ff:!s.startsWith('t:')&&!t.startsWith('t:')}}).filter(l=>l.ff||l.w>=2);
-  const linked=new Set(links.flatMap(l=>[l.source,l.target]));
-  for(let i=nodes.length-1;i>=0;i--)if(!linked.has(nodes[i].id))nodes.splice(i,1);
-  nsvg=d3.select('#netSvg'); ng=nsvg.append('g');
-  const r=$('#netSvg').getBoundingClientRect(), W=r.width||900, H=r.height||700;
-  const rad=d=>4+Math.sqrt(d.c)*(d.f?2.6:1.6);
-  const L=ng.append('g').selectAll('line').data(links).join('line').attr('class',d=>'lk'+(d.ff?' ff':'')).attr('stroke-width',d=>Math.min(7,.6+Math.sqrt(d.w)*.9));
-  const N=ng.append('g').selectAll('g').data(nodes).join('g').attr('class',d=>'nn'+(d.f?'':' ot')).attr('tabindex',0).attr('role','button').attr('aria-label',d=>d.n)
-    .on('click',(e,d)=>select(d.id,{from:'net'})).on('keydown',(e,d)=>{if(e.key==='Enter'){select(d.id,{from:'net'})}});
-  N.append('circle').attr('r',rad).attr('fill',d=>d.f?col(d.band):null);
-  N.filter(d=>d.f).select('circle').attr('stroke',d=>'var(--blood)').attr('stroke-width',2.5);
-  N.append('text').attr('dx',d=>rad(d)+4).attr('dy',4).text(d=>d.f||d.c>=12?d.n:'');
-  N.append('title').text(d=>`${d.n}: ${d.c} voyage${d.c>1?'s':''}`);
-  const sim=d3.forceSimulation(nodes)
-    .force('link',d3.forceLink(links).id(d=>d.id).distance(d=>d.ff?130:170).strength(d=>Math.min(.6,.03+d.w*.02)))
-    .force('charge',d3.forceManyBody().strength(d=>d.f?-900:-380))
-    .force('collide',d3.forceCollide().radius(d=>rad(d)+(d.f?30:8)))
-    .force('x',d3.forceX(W/2).strength(.05)).force('y',d3.forceY(H/2).strength(.06))
-    .force('center',d3.forceCenter(W/2,H/2)).stop();
-  for(let i=0;i<400;i++)sim.tick();
-  L.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
-  N.attr('transform',d=>`translate(${d.x},${d.y})`);
-  nodes.forEach(n=>NN[n.id]=n);
-  NN._links=links;
-  nz=d3.zoom().scaleExtent([.2,4]).on('zoom',e=>ng.attr('transform',e.transform));
-  nsvg.call(nz).on('dblclick.zoom',null);
-  nsvg.on('click',e=>{if(e.target===nsvg.node())clearSel()});
-  fitNet(false);
-  $('#netKey').innerHTML=BANDS.filter(b=>fam.some(p=>p.band===b[0])).map(b=>`<span><i style="background:${col(b[0])};border-color:var(--blood)"></i>${b[1]}</span>`).join('')+
-   `<span><i style="background:var(--soft);border-color:transparent;opacity:.75"></i>Partner outside the family (8+ voyages with them)</span>`;
-  if(S.sel)netHighlight(S.sel);
-}
-function fitNet(anim=true){
-  const ns=Object.values(NN).filter(n=>n&&n.x!=null); if(!ns.length)return;
-  const r=$('#netSvg').getBoundingClientRect();
-  const x0=d3.min(ns,n=>n.x)-40,x1=d3.max(ns,n=>n.x)+160,y0=d3.min(ns,n=>n.y)-30,y1=d3.max(ns,n=>n.y)+30;
-  const k=Math.min(r.width/(x1-x0),r.height/(y1-y0),1.4);
-  const t=d3.zoomIdentity.translate((r.width-(x1-x0)*k)/2-x0*k,(r.height-(y1-y0)*k)/2-y0*k).scale(k);
-  (anim?nsvg.transition().duration(500):nsvg).call(nz.transform,t);
-}
-function netHighlight(id){
-  if(!netDrawn)return; const svg=d3.select('#netSvg');
-  if(!id||!NN[id]){svg.classed('netdim',false);svg.selectAll('.on').classed('on',false);return}
-  const set=new Set([id]);
-  svg.selectAll('.lk').classed('on',d=>{const h=d.source.id===id||d.target.id===id;if(h){set.add(d.source.id);set.add(d.target.id)}return h});
-  svg.selectAll('.nn').classed('on',d=>set.has(d.id));
-  svg.classed('netdim',true);
-}
-
-/* ================= REGISTER ================= */
-function drawDir(){
-  const fams=BANDS.map(([b,name,tree])=>{
-    const ps=PEOPLE.filter(p=>p.band===b).sort((a,c)=>a.n.split(' ').pop().localeCompare(c.n.split(' ').pop())||a.by-c.by);
-    const gs=GROUPS.filter(g=>g.band===b);
-    return `<div class="fam"><h3><i style="background:${col(b)}"></i>${name} <small style="font-family:'Libre Caslon Text';font-size:14px;color:var(--soft)">${tree}</small></h3>`+
-     ps.map(p=>`<div class="ent"><div><button data-open="${p.id}">${esc(p.n)}</button> <span class="ds">${esc(life(p))}</span></div>`+
-       `<div class="vc">${p.voy.length?`${p.voy.length} voyage${p.voy.length>1?'s':''}`:''}</div>`+
-       `<div class="rl">${esc(p.roles.join(' · '))}${p.roles.length?'. ':''}${esc(firstSentence(p.note))}</div></div>`).join('')+
-     gs.map(g=>`<div class="ent"><div><button data-open="${g.id}">Other children</button></div><div></div><div class="rl">${esc(g.m.join('; '))}</div></div>`).join('')+'</div>';
-  }).join('');
-  const parts=TRL.filter(t=>t.voy.length>=2).sort((a,b)=>surname(a.n).localeCompare(surname(b.n)));
-  const ships=Object.values(SH).sort((a,b)=>a.n.localeCompare(b.n));
-  $('#dir').innerHTML=`<div class="wrap">
-   <h2>A to Z register</h2>
-   <p class="lede">Everyone in the six family trees of Appendix C, followed by the traders and captains who appear alongside the family in the slaving voyages, and the ships themselves. Select any name to open their entry.</p>
-   ${fams}
-   <h2>Partners in the trade</h2>
-   <p class="lede">Investors and captains outside the trees who are named on at least two of the family’s voyages, with the number of voyages shared.</p>
-   <div class="cols">${parts.map(t=>`<button data-open="${esc(t.id)}">${esc(t.n)} <small>${t.voy.length}</small></button>`).join('')}</div>
-   <h2>The ships</h2>
-   <p class="lede">Every vessel in the family’s voyages, with the number of slaving voyages recorded under that name.</p>
-   <div class="cols">${ships.map(s=>`<button data-open="${esc(s.id)}">${esc(s.n)} <small>${s.voy.length}</small></button>`).join('')}</div>
-   <p class="src" style="margin-top:28px">Family relationships from Appendix C of <i>The Slave Trader</i>. Totals from Appendix E. Voyage details from the SlaveVoyages database (Voyages: The Trans-Atlantic Slave Trade Database, slavevoyages.org).</p>
-  </div>`;
-}
-const surname=n=>{const w=n.replace(/ \(Jr\)$/,'').split(' ');return w[w.length-1]+' '+n};
-const firstSentence=s=>{const m=String(s).match(/^.*?[.!?](\s|$)/);return m?m[0].trim():s};
-
-/* ================= PANEL ================= */
-function relLinks(ids){return ids.map(id=>{const n=P[id]||GR[id];return `<button class="lnk" data-open="${id}">${esc(n.isG?'Other children: '+n.m.length:n.n)}</button> <span class="src" style="font-style:normal">${esc(n.isG?'':life(n))}</span>`}).join('<br>')}
-function partyLinks(v,self){
-  const m=new Map();
-  v.en.forEach(e=>{const id=e[2]||'t:'+e[1];if(id===self)return;if(!m.has(id))m.set(id,{e,r:new Set()});m.get(id).r.add(e[0])});
-  return [...m].map(([id,{e,r}])=>{const nm=e[2]?P[e[2]].n.replace(' (Crosbie)',''):e[1];
-    return `<button class="lnk${e[2]?' fm':''}" data-open="${esc(id)}">${esc(nm)}</button>${r.has('C')?(r.size>1?' (captain and investor)':' (captain)'):''}`}).join(', ');
-}
-function voyList(list,self,title){
-  if(!list.length)return'';
-  const sorted=[...list].sort((a,b)=>(a.y||0)-(b.y||0));
-  const e=d3.sum(sorted,v=>v.e), d=d3.sum(sorted,v=>v.d);
-  return `<div class="vh"><h3>${title}</h3><span>${sorted.length} voyage${sorted.length>1?'s':''} · ${fmt(e)} embarked · ${fmt(d)} landed</span></div>`+
-   sorted.map(v=>{const me=self?v.en.filter(x=>(x[2]||'t:'+x[1])===self).map(x=>x[0]==='C'?'Captain':'Investor'):[];
-     return `<div class="voy"><div class="l1"><span class="yr">${v.y||'?'}</span><button class="lnk" data-open="${esc('s:'+v.s)}"><b>${esc(v.s)}</b></button>${me.length?`<span class="rt">${[...new Set(me)].join(' and ')}</span>`:''}<span class="id">Voyage ID ${v.id}</span></div>
-     <div class="rt">${esc(v.f||'Africa')} → ${esc(v.t||'not recorded')}</div>
-     <div class="nums">${fmt(v.e)} embarked, ${fmt(v.d)} landed${v.e&&v.e>=v.d?`, <span style="color:var(--blood)">${fmt(v.e-v.d)} died</span>`:''}</div>
-     ${v.o&&v.o!=='Voyage completed as intended'?`<div class="oc">${esc(v.o)}</div>`:''}${v.r?`<div class="oc">Resistance recorded: ${esc(v.r.toLowerCase())}</div>`:''}
-     <div class="pt">${partyLinks(v,self)}</div></div>`}).join('');
-}
-function panel(){
-  const el=$('#panel'), id=S.sel; let h='';
-  if(!id){
-    h=`<div class="welcome"><div class="eyebrow">How to use this page</div><h2>Find a name</h2>
-     <p>This chart joins the six family trees from Appendix C of <i>The Slave Trader</i> into one. Each family keeps its own colour and column; the dashed gold threads show the marriages that bound them together, and each generation sits at the height of its year of birth.</p>
-     <p>Search for anyone you met in the book, or select a name on the chart. Each entry gives what the book records about them, their family, and, where they were slave traders, every voyage that names them, with the people embarked, landed and lost, and the partners who invested alongside them.</p>
-     <p class="src">Start with:</p><div class="try">${['bryan','hannah','jonathan','elizabeth','shaw2','johnshaw','cbass','foster'].map(i=>`<button class="go" data-open="${i}">${esc(P[i].n.replace(' (Crosbie)',''))}</button>`).join('')}</div>
-     <p class="src" style="margin-top:18px">Numbers in the summary come from Appendix E. Voyage lists come from the SlaveVoyages database export and can differ slightly from the appendix figures.</p></div>`;
-  } else if(P[id]){
-    const p=P[id], ap=APPE[id];
-    const tags=p.roles.map(r=>`<span class="chip${r==='Slave trader'||r==='Slave captain'?' st':''}${r==='Mayor'?' my':''}">${esc(r==='Mayor'&&p.mayor?'Mayor of Liverpool, '+p.mayor:r)}</span>`).join('');
-    const pars=[...new Set(p.par)], sp=p.sp, kids=[...p.kids,...GROUPS.filter(g=>g.par.includes(id)).map(g=>g.id)], sb=sibs(p).map(s=>s.id);
-    h=`<div class="eyebrow"><i style="background:${col(p.band)}"></i>${esc(BANDNAME[p.band])} · ${esc(p.tree)}${p.ins?' · married in':''}</div>
-     <h2>${esc(p.n)}</h2><div class="dates">${esc(yrs(p))}</div>
-     <div class="chips">${tags}</div>
-     <p>${esc(p.note)}</p>
-     ${ap?`<div class="stat"><div><b>${ap[0]}</b>voyages</div><div><b>${fmt(ap[1])}</b>embarked</div><div><b>${fmt(ap[2])}</b>landed</div><div class="bl"><b>${fmt(ap[3])}</b>died</div></div>
-       <div class="src">Appendix E, active ${ap[4]}. Mortality ${Math.round(ap[3]/ap[1]*100)}%.</div>`:''}
-     <dl class="rel">
-      ${pars.length?`<dt>Parents</dt><dd>${relLinks(pars)}</dd>`:''}
-      ${sp.length?`<dt>${sp.length>1?'Spouses':'Married'}</dt><dd>${relLinks(sp)}</dd>`:''}
-      ${kids.length?`<dt>Children</dt><dd>${relLinks(kids)}</dd>`:''}
-      ${sb.length?`<dt>Brothers and sisters</dt><dd>${relLinks(sb)}</dd>`:''}
-      ${id==='jpemb'?`<dt>Sister</dt><dd>${relLinks(['epemb'])}</dd>`:''}
-      ${id==='epemb'?`<dt>Brother</dt><dd>${relLinks(['jpemb'])}</dd>`:''}
-     </dl>
-     <div>${S.tab!=='tree'?`<button class="go" data-show="${id}">Show in the family tree</button>`:''}${id==='bryan'?`<a class="go" href="${VOY_URL}">Follow his voyages on the map →</a>`:''}</div>
-     ${voyList(p.voy,id,'Voyages naming '+(p.n.split(' ')[0]==='Rev.'?p.n:p.n.split(' ')[0]))}
-     ${p.voy.length&&ap&&ap[0]!==p.voy.length?`<p class="src">${p.voy.length} voyages name ${esc(p.n.split(' ')[0])} in the SlaveVoyages export; Appendix E gives ${ap[0]}. Names in the database are matched to people here by name and date.</p>`:''}
-     ${!p.voy.length&&ap?`<p class="src">This voyage is recorded in Appendix E but is not in the SlaveVoyages export used for this page.</p>`:''}
-     ${!p.voy.length&&!ap&&p.roles.includes('Slave trader')?`<p class="src">Described as a slave trader in the family tree. No voyage in the SlaveVoyages export names ${esc(p.n.split(' ')[0])} directly.</p>`:''}`;
-  } else if(GR[id]){
-    const g=GR[id];
-    h=`<div class="eyebrow"><i style="background:${col(g.band)}"></i>${esc(BANDNAME[g.band])} · ${esc(g.tree)}</div><h2>Other children</h2>
-     <div class="dates">Children of ${relLinks(g.par).replace(/<br>/g,' and ')}</div>
-     <p>The tree lists these children together. Many died young.</p><ul>${g.m.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`;
-  } else if(id.startsWith('t:')){
-    const t=TR[id.slice(2)];
-    const fam={}; t.voy.forEach(v=>new Set(v.en.filter(e=>e[2]).map(e=>e[2])).forEach(f=>fam[f]=(fam[f]||0)+1));
-    const fl=Object.entries(fam).sort((a,b)=>b[1]-a[1]);
-    const ys=t.voy.map(v=>v.y).filter(Boolean);
-    h=`<div class="eyebrow">Partner in the trade</div><h2>${esc(t.n)}</h2>
-     <div class="dates">Named on ${t.voy.length} of the family’s voyages, ${d3.min(ys)}${d3.max(ys)!==d3.min(ys)?'–'+d3.max(ys):''}</div>
-     <div class="chips">${t.cap?`<span class="chip st">Captain ×${t.cap}</span>`:''}${t.inv?`<span class="chip">Investor ×${t.inv}</span>`:''}</div>
-     ${TRADER_NOTES[t.n]?`<p>${esc(TRADER_NOTES[t.n])}</p>`:'<p class="src">Not in the family trees. The entry lists the voyages where this name appears alongside the family.</p>'}
-     <dl class="rel"><dt>Sailed or invested with</dt><dd>${fl.map(([f,c])=>`<button class="lnk fm" data-open="${f}">${esc(P[f].n.replace(' (Crosbie)',''))}</button> <span class="src" style="font-style:normal">${c}</span>`).join('<br>')}</dd></dl>
-     ${S.tab==='net'||t.voy.length<8?'':`<button class="go" data-shownet="${esc(id)}">Show in the trading network</button>`}
-     ${voyList(t.voy,id,'Shared voyages')}`;
-  } else if(id.startsWith('s:')){
-    const s=SH[id.slice(2)];
-    h=`<div class="eyebrow">Ship</div><h2>${esc(s.n)}</h2><div class="dates">${s.voy.length} slaving voyage${s.voy.length>1?'s':''} linked to the family</div>
-     ${s.n==='Duke of Cumberland'?'<p>A family ship. When the book finds her in Liverpool in 1754, her owners included Bryan Blundell, his sons William and Richard, his son-in-law James Crosbie and his grandson Samuel Shaw, and her captain was John Crosbie.</p>':''}
-     ${voyList(s.voy,null,'Voyages')}`;
-  }
-  h+=`<p class="src" style="margin-top:22px">Voyage IDs refer to the SlaveVoyages database at <a href="https://www.slavevoyages.org/" target="_blank" rel="noopener">slavevoyages.org</a>, where each voyage can be looked up by its ID.</p>`;
-  el.innerHTML=h; el.scrollTop=0;
-}
-
-/* ================= selection, tabs, search ================= */
-function select(id,o={}){
-  S.sel=id; panel();
-  if(S.tab==='tree'){treeHighlight(P[id]||GR[id]?id:null); if((P[id]||GR[id])&&o.from!=='tree')treeFocus(id)}
-  if(S.tab==='net')netHighlight(id);
-  history.replaceState(null,'','#'+encodeURIComponent(id));
-  if(innerWidth<=900&&o.from!=='panel')$('#panel').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function clearSel(){S.sel=null;panel();treeHighlight(null);netHighlight(null);history.replaceState(null,'',location.pathname)}
-function setTab(t){
-  S.tab=t; $$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
-  $('#treeView').hidden=t!=='tree'; $('#netView').hidden=t!=='net'; $('#dir').hidden=t!=='dir';
-  if(t==='net'&&!netDrawn)requestAnimationFrame(drawNet);
-  if(t==='tree')treeHighlight(S.sel&&(P[S.sel]||GR[S.sel])?S.sel:null);
-  if(t==='net')netHighlight(S.sel);
-  panel();
-}
-$$('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-document.addEventListener('click',e=>{
-  const o=e.target.closest('[data-open]'); if(o){e.preventDefault();select(o.dataset.open,{from:o.closest('#panel')?'panel':'x'});
-    if(o.closest('#panel')&&S.tab==='tree'&&(P[o.dataset.open]||GR[o.dataset.open]))treeFocus(o.dataset.open);return}
-  const s=e.target.closest('[data-show]'); if(s){setTab('tree');select(s.dataset.show);treeFocus(s.dataset.show);return}
-  const n=e.target.closest('[data-shownet]'); if(n){setTab('net');select(n.dataset.shownet);return}
-  const z=e.target.closest('[data-z]'); if(z){const k=+z.dataset.z;k?tsvg.transition().duration(300).call(tz.scaleBy,k):fitTree();return}
-  const nzb=e.target.closest('[data-nz]'); if(nzb){const k=+nzb.dataset.nz;k?nsvg.transition().duration(300).call(nz.scaleBy,k):fitNet();return}
-  if(!e.target.closest('.sbox'))closeRes();
-});
-
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
-const IDX=[
-  ...PEOPLE.map(p=>({id:p.id,t:p.n,s:`${life(p)} · ${BANDNAME[p.band].replace('The ','')}`,k:'Family',w:3})),
-  ...GROUPS.flatMap(g=>g.m.map(m=>({id:g.id,t:m,s:BANDNAME[g.band].replace('The ',''),k:'Family',w:2}))),
-  ...TRL.map(t=>({id:t.id,t:t.n,s:`${t.voy.length} voyage${t.voy.length>1?'s':''} with the family`,k:'Partner',w:1})),
-  ...Object.values(SH).map(s=>({id:s.id,t:s.n,s:`${s.voy.length} voyage${s.voy.length>1?'s':''}`,k:'Ship',w:1})),
-];
-IDX.forEach(x=>x.nz=norm(x.t));
-let hits=[],hi=-1;
-function search(q){
-  const w=norm(q).split(' ').filter(Boolean); if(!w.length){closeRes();return}
-  hits=IDX.filter(x=>w.every(t=>x.nz.split(' ').some(p=>p.startsWith(t))||x.nz.includes(t)))
-    .sort((a,b)=>b.w-a.w||a.t.localeCompare(b.t)).slice(0,14);
-  hi=hits.length?0:-1;
-  const r=$('#results'); r.classList.add('on'); $('.sbox').setAttribute('aria-expanded','true');
-  r.innerHTML=hits.length?hits.map((x,i)=>`<button role="option" data-i="${i}" class="${i===hi?'hi':''}"><span>${esc(x.t)} <span class="src" style="font-style:normal">${esc(x.s)}</span></span><span class="k">${x.k}</span></button>`).join('')
-    :`<div class="none">No match. Try a surname, such as Shaw or Crosbie, or a ship.</div>`;
-}
-function closeRes(){$('#results').classList.remove('on');$('.sbox').setAttribute('aria-expanded','false')}
-function pick(i){const x=hits[i];if(!x)return;closeRes();$('#q').value=x.t;
-  if(S.tab==='dir'&&(P[x.id]||GR[x.id]))setTab('tree');
-  if(S.tab==='net'&&(P[x.id]&&!NN[x.id]))setTab('tree');
-  select(x.id)}
-$('#q').addEventListener('input',e=>search(e.target.value));
-$('#q').addEventListener('focus',e=>{if(e.target.value)search(e.target.value)});
-$('#q').addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!hits.length)return;hi=(hi+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;
-    $$('#results button').forEach((b,i)=>b.classList.toggle('hi',i===hi));$$('#results button')[hi]?.scrollIntoView({block:'nearest'})}
-  else if(e.key==='Enter'){e.preventDefault();pick(hi<0?0:hi)}
-  else if(e.key==='Escape'){closeRes()}
-});
-$('#results').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){e.stopPropagation();pick(+b.dataset.i)}});
-
-/* ---------- start ---------- */
-drawTree(); drawDir(); panel();
-function fromHash(){const h0=decodeURIComponent(location.hash.slice(1));
-if(h0&&h0!==S.sel&&(P[h0]||GR[h0]||TR[h0.slice(2)]||SH[h0.slice(2)])){select(h0);if(P[h0]||GR[h0])treeFocus(h0)}}
-addEventListener('hashchange',fromHash);
-setTimeout(fromHash,50);
+ const stay=netSel!==sel&&drawNet.whole&&nsvg?d3.zoomTransform(nsvg.node()):null;netSel=sel;
+ const wrap=$('#netView'),r=wrap.getBoundingClientRect(),w=r.width,h=r.height;if(!w)return;
+ nsvg=d3.select('#netSvg');nsvg.selectAll('*').remove();gN=nsvg.append('g');
+ const fam=$('#tFam').checked,rel1=sel&&!PI[sel],here=sel&&(PI[sel]||(fam&&NETREL.includes(sel))),foc=here&&!nWhole,lit=here&&!foc?netLit():null;drawNet.whole=!foc;
+ $('#nall').hidden=!here;$('#nall').setAttribute('aria-pressed',!foc);$('#nmsg').textContent=rel1&&!here?(NETREL.includes(sel)?`Tick Family to see ${GN[sel].n}.`:`${GN[sel].n} is only on the family tree.`):'';
+ nzoom=d3.zoom().scaleExtent([.3,6]).on('zoom',e=>gN.attr('transform',e.transform));nsvg.call(nzoom);
+ let nodes,bl,fl,fit;
+ if(foc){const{nb,ed,biz}=netLit(),ids=[...nb],cnt=d3.rollup(ids,v=>v.length,netName),wide=innerWidth>760,fs=wide?14:12.5,top=wide?92:58,W=w-24-(wide?52:0),H=h-top-(wide?14:64);
+  const N=ids.map(id=>{const t=netName(id),two=cnt.get(t)>1?(PI[id]?life(PI[id]):GN[id].l||''):'',rr=netR(id),me=id===sel,f=me?fs+2:fs,tw=Math.max(twid(t,f,!PI[id])*(me?1.08:1),two?twid(two,fs-2.5):0);return{id,p:PI[id]||{n:t,v:[],fam:''},rel:!PI[id],t,two,r:rr,f,bw:Math.max(tw,2*rr)+14,up:rr+4,dn:rr+f+5+(two?fs-1:0),bh:2*rr+f+9+(two?fs-1:0)}});
+  const L=NETE.filter(([a,b])=>ed.has(ekey(a,b))&&nb.has(a)&&nb.has(b)).map(([a,b,t])=>({source:a,target:b,t:'f',close:t==='c'})).concat(biz.map(x=>({source:x.a,target:x.b,t:'b',n:x.n})));
+  const s=spread(N,L,W,H);nodes=s.n;fl=s.l.filter(e=>e.t==='f');bl=s.l.filter(e=>e.t==='b');
+  const x0=d3.min(nodes,d=>d.x-d.bw/2),x1=d3.max(nodes,d=>d.x+d.bw/2),y0=d3.min(nodes,d=>d.y-d.up),y1=d3.max(nodes,d=>d.y+d.dn),k=Math.min(1.25,W/(x1-x0),H/(y1-y0));
+  fit=d3.zoomIdentity.translate(12+W/2-k*(x0+x1)/2,top+H/2-k*(y0+y1)/2).scale(k);
+ }else{
+  nodes=P.map(p=>({id:p.id,p})).concat(fam?NETREL.map(k=>({id:k,p:{n:GN[k].n,label:GN[k].n,v:[],fam:''},rel:1})):[]);
+  fl=fam?NETE.map(([a,b,t])=>({source:a,target:b,t:'f',close:t==='c'})):[];bl=$('#tBiz').checked?DATA.business.map(x=>({source:x.a,target:x.b,t:'b',n:x.n})):[];
+  netSim=d3.forceSimulation(nodes).force('link',d3.forceLink(bl.concat(fl)).id(d=>d.id).distance(d=>d.t==='f'?(d.close?46:34):130).strength(d=>d.t==='f'?.8:Math.min(.3,d.n/80)))
+   .force('charge',d3.forceManyBody().strength(d=>d.rel?-130:-290)).force('x',d3.forceX(w/2).strength(.075)).force('y',d3.forceY(h/2).strength(d=>d.rel?.045:.072))
+   .force('col',d3.forceCollide(d=>(d.rel?9:13)+Math.sqrt(d.p.v.length)*1.4)).stop();
+  for(let i=0;i<500;i++)netSim.tick()}
+ gN.append('g').selectAll('line').data(bl).join('line').attr('class','bl').attr('stroke-width',d=>Math.min(9,1.3+d.n/6)).attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y).append('title').text(d=>`${d.source.p.n} and ${d.target.p.n}: ${d.n} voyage${d.n===1?'':'s'} together`);
+ gN.append('g').selectAll('line').data(fl).join('line').attr('class',d=>'fl'+(d.close?'':' m')).attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+ const g=gN.append('g').selectAll('g').data(nodes).join('g').attr('class',d=>'gn'+(d.rel?' rl':'')).attr('transform',d=>`translate(${d.x},${d.y})`);
+ g.append('circle').attr('r',d=>foc?d.r:d.rel?3.6:netR(d.id)).attr('fill',d=>d.rel?'var(--paper)':fcol(d.p.fam));
+ // point at or near a dot for the name; click it to choose that person
+ const tip=$('#ntip'),R=d=>+g.nodes()[d.i].firstChild.getAttribute('r');nodes.forEach((d,i)=>d.i=i);tip.hidden=true;
+ const near=e=>{const z=d3.zoomTransform(nsvg.node()).k,[x,y]=d3.pointer(e,gN.node());let b=null,m=13;nodes.forEach(d=>{const q=Math.max(0,Math.hypot(d.x-x,d.y-y)-R(d))*z;if(q<m||(q===m&&!b)){m=q;b=d}});return b};
+ let tw8=null,at=null;const hide=()=>{clearTimeout(tw8);at=null;tip.hidden=true;nsvg.style('cursor',null);g.classed('hov',false)};
+ nzoom.on('start.tip',hide);
+ nsvg.on('pointermove.tip',e=>{const d=e.buttons||e.pointerType==='touch'?null:near(e);if(!d)return hide();
+  if(d===at)return;hide();at=d;g.classed('hov',q=>q===d);nsvg.style('cursor','pointer');
+  // only a dot with no name showing gets a label, and only once the pointer rests on it
+  const el=g.nodes()[d.i].querySelector('text');if(foc||(el&&!el.classList.contains('hid')))return;
+  tw8=setTimeout(()=>{tip.textContent=d.p.n;tip.hidden=false;const t=d3.zoomTransform(nsvg.node()),X=t.applyX(d.x),Y=t.applyY(d.y),q=R(d)*t.k+6,tw=tip.offsetWidth,th=tip.offsetHeight;
+   tip.style.left=Math.max(6,Math.min(w-tw-6,X-tw/2))+'px';tip.style.top=(Y-q-th<6?Y+q:Y-q-th)+'px'},350)}).on('pointerleave.tip',hide).on('click.pick',e=>{const d=near(e);if(d){hide();if(!foc)nWhole=true;pick(d.id)}});
+ gN.classed('foc',!!foc).classed('dim',!!lit);
+ // everyone: the chosen person and their connections stand out, the rest are faded but can still be clicked
+ if(lit){const bk=new Set(lit.biz.map(x=>ekey(x.a,x.b)));g.classed('on',d=>lit.nb.has(d.id)).filter(d=>lit.nb.has(d.id)).raise();
+  gN.selectAll('line.bl').classed('on',d=>bk.has(ekey(d.source.id,d.target.id))).filter('.on').raise();gN.selectAll('line.fl').classed('on',d=>lit.ed.has(ekey(d.source.id,d.target.id)))}
+ if(foc){g.append('text').attr('text-anchor','middle').attr('y',d=>d.r+d.f).style('font-size',d=>d.f+'px').text(d=>d.t);g.filter(d=>d.two).append('text').attr('class','ny').attr('text-anchor','middle').attr('y',d=>d.r+d.f*2-1).style('font-size',d=>d.f-2.5+'px').text(d=>d.two)}
+ else{const bb=gN.node().getBBox(),k=Math.min(1.4,(innerWidth>760?.92:.76)*Math.min(w/bb.width,h/bb.height));fit=d3.zoomIdentity.translate(w/2-k*(bb.x+bb.width/2),h/2+16-k*(bb.y+bb.height/2)).scale(k);
+  // whole network: biggest traders are named first; a name with no room is left off until you point at it or zoom in
+  // dots and lines grow more slowly than the gaps between them, so zooming in makes room for names
+  const names=()=>{const z=d3.zoomTransform(nsvg.node()).k,s=Math.min(1,Math.pow(fit.k/z,.7));g.select('circle').attr('r',d=>(d.rel?3.6:netR(d.id))*s).style('stroke-width',d=>(d.id===sel?2.5:1.6)*s);
+   gN.selectAll('line.bl').attr('stroke-width',d=>Math.min(9,1.3+d.n/6)*s);gN.selectAll('line.fl').style('stroke-width',1.8*s).style('stroke-dasharray',d=>d.close?null:5*s+' '+4*s);
+   const used=nodes.map(d=>({d,x0:d.x*z-4,x1:d.x*z+4,y0:d.y*z-4,y1:d.y*z+4}));
+   g.selectAll('text').remove();const el=g.nodes();
+   nodes.map((d,i)=>[d,i]).filter(([d])=>!d.rel||d.id===sel||(lit&&lit.nb.has(d.id))||z>fit.k*1.35).sort((a,b)=>(b[0].id===sel)-(a[0].id===sel)||(lit?lit.nb.has(b[0].id)-lit.nb.has(a[0].id):0)||!!a[0].rel-!!b[0].rel||b[0].p.v.length-a[0].p.v.length).forEach(([d,i])=>{const t=netName(d.id),f=12.5,tw=twid(t,f,d.rel)*(lit&&lit.nb.has(d.id)?1.09:1),q=(d.rel?3.6:netR(d.id))*z*s,X=d.x*z,Y=d.y*z;
+    const o=[[X-tw/2,Y-q-5],[X-tw/2,Y+q+f],[X+q+4,Y+4],[X-q-4-tw,Y+4]].find(([x,y])=>!used.some(u=>u.d!==d&&x<u.x1+3&&x+tw>u.x0-3&&y-f+2<u.y1&&y+3>u.y0))||(d.id===sel?[X-tw/2,Y-q-5]:null);
+    if(o)used.push({d,x0:o[0],x1:o[0]+tw,y0:o[1]-f+2,y1:o[1]+3});const[x,y]=o||[X-tw/2,Y-q-5];
+    d3.select(el[i]).append('text').attr('class',o?'':'hid').attr('x',(x-X)/z).attr('y',(y-Y)/z).style('font-size',f/z+'px').style('stroke-width',3.5/z).text(t)})};
+  let lz=0;nzoom.on('zoom',e=>{gN.attr('transform',e.transform);if(Math.abs(e.transform.k/lz-1)>.04){lz=e.transform.k;names()}})}
+ nsvg.call(nzoom.transform,stay&&!foc?stay:fit);nsvg.on('dblclick.zoom',null);drawNet.fit=fit;
+ highlight();}
+$('#tFam').onchange=$('#tBiz').onchange=drawNet;
+$('#nall').onclick=()=>{nWhole=!nWhole;drawNet()};
+document.querySelectorAll('[data-nz]').forEach(b=>b.onclick=()=>{const z=+b.dataset.nz;if(!z)nsvg.transition().call(nzoom.transform,drawNet.fit);else nsvg.transition().call(nzoom.scaleBy,z)});
+function highlight(){
+ if(cur==='net'&&gN){if(netSel!==sel)drawNet();else gN.selectAll('.gn').classed('me',d=>d.id===sel)}
+ if(cur==='all')litAll();
+ document.querySelectorAll('#rcards .stc button').forEach(b=>b.classList.toggle('sel',b.dataset.p===sel));if(cur==='map')hotG(null);
+ if(cur==='map'){hot(sel&&PI[sel]&&PI[sel].home?PI[sel].home.k:null)}
+ document.querySelectorAll('.stc button').forEach(b=>b.classList.toggle('sel',b.dataset.p===sel));}
+// ---------- voyages ----------
+const vFilter={p:'',ship:'',from:1690,to:1810,sort:'y'};
+function drawVoy(){
+ const el=$('#voyView');
+ const opts=[...P].sort((a,b)=>a.label.localeCompare(b.label)).map(p=>`<option value="${p.id}" ${p.id===vFilter.p?'selected':''}>${esc(p.label)}</option>`).join('');
+ let ids=Object.keys(VO);
+ if(vFilter.p)ids=PI[vFilter.p].v.slice();
+ if(vFilter.ship)ids=ids.filter(v=>VO[v][0]===vFilter.ship);
+ ids=ids.filter(v=>VO[v][1]>=vFilter.from&&VO[v][1]<=vFilter.to);
+ const key={y:v=>VO[v][1],e:v=>-(VO[v][4]||0),s:v=>VO[v][0]}[vFilter.sort];
+ ids.sort((a,b)=>d3.ascending(key(a),key(b))||d3.ascending(VO[a][1],VO[b][1]));
+ const dec=d3.rollup(ids,vs=>d3.sum(vs,v=>VO[v][4]||0),v=>Math.floor(VO[v][1]/10)*10);
+ const decs=d3.range(1690,1810,10),mx=d3.max(decs,d=>dec.get(d)||0)||1;
+ const tE=d3.sum(ids,v=>VO[v][4]||0);
+ el.innerHTML=`<div class="vctl"><label>Trader <select id="vp"><option value="">All traders</option>${opts}</select></label>
+  ${vFilter.ship?`<span class="chip">Ship: ${esc(vFilter.ship)} <button class="lnk" id="vsx">clear</button></span>`:''}
+  <label>From <input id="vf" type="number" min="1690" max="1810" step="1" value="${vFilter.from}" style="width:90px"></label><label>to <input id="vt" type="number" min="1690" max="1810" value="${vFilter.to}" style="width:90px"></label></div>
+  <div class="note">${fmt(ids.length)} voyage${ids.length===1?'':'s'}${vFilter.p?' by '+esc(PI[vFilter.p].label)+'. Choose “All traders” to see everyone’s. They':', which'} carried an estimated ${fmt(tE)} people from Africa. About ${fmt(lost(ids))} died before landing. Bars show people embarked in each decade.</div>
+  <div class="hist">${decs.map(d=>{const n=dec.get(d)||0;return `<div style="height:${n/mx*100}%" title="${d}s: ${fmt(n)} people embarked">${n?`<span>${n>=1000?Math.round(n/1000)+'k':n}</span>`:''}</div>`}).join('')}</div>
+  <div class="hlab">${decs.map(d=>`<span>${d%20?'':d}</span>`).join('')}</div>
+  <table class="vt"><thead><tr><th data-s="y">Year</th><th data-s="s">Ship</th><th>From Africa</th><th>To</th><th data-s="e" class="n">Embarked</th><th class="n">Landed</th><th>Traders</th><th></th></tr></thead><tbody>
+  ${ids.slice(0,400).map(v=>{const x=VO[v];return `<tr><td class="yr">${x[1]}</td><td>${esc(x[0])}</td><td>${esc(x[6])}</td><td>${esc(x[7])}</td><td class="n">${x[4]?fmt(x[4]):''}</td><td class="n">${x[5]?fmt(x[5]):''}</td><td class="who">${(ON[v]||[]).map(o=>`<button class="lnk" data-p="${o}">${esc(PI[o].label)}</button>`).join(', ')}</td><td><a href="${svURL(v)}" target="_blank" rel="noopener">#${v}</a></td></tr>`}).join('')}
+  </tbody></table>${ids.length>400?`<p class="note">Showing the first 400 of ${fmt(ids.length)}. Narrow the years or choose a trader to see the rest.</p>`:''}
+  <div class="notes"><p>Voyage data: SlaveVoyages, Trans-Atlantic Slave Trade Database (slavevoyages.org). Numbers embarked and landed are the database’s estimates, licensed CC BY-NC 3.0. Only voyages from Liverpool that began by 1807 are shown.</p></div>`;
+ $('#vp').onchange=e=>{vFilter.p=e.target.value;vFilter.all=!vFilter.p;if(vFilter.p)pick(vFilter.p);drawVoy()};
+ $('#vf').onchange=e=>{vFilter.from=+e.target.value;drawVoy()};$('#vt').onchange=e=>{vFilter.to=+e.target.value;drawVoy()};
+ const sx=$('#vsx');if(sx)sx.onclick=()=>{vFilter.ship='';drawVoy()};
+ el.querySelectorAll('th[data-s]').forEach(t=>t.onclick=()=>{vFilter.sort=t.dataset.s;drawVoy()});
+ bindGo(el);}
+// ---------- A to Z ----------
+// ---------- the book's register: partners and ships ----------
+function openOther(id){const t=id.slice(2),ship=id[0]==='s',V0=ship?BOOK.SH[t]:BOOK.TR[t].v,vs=V0.slice().sort((a,b)=>(a.y||0)-(b.y||0)),T=BOOK.TR[t];sel=null;highlight();
+ const nm=e=>e[2]?`<button class="lnk" data-p="${BOOK.k(e[2])}">${esc((PI[BOOK.k(e[2])]||GN[BOOK.k(e[2])]).n)}</button>`:`<button class="lnk" data-open="t:${esc(e[1])}">${esc(e[1])}</button>`,
+  who=v=>{const m=new Map();v.en.forEach(e=>{const i=e[2]||e[1];if(!ship&&e[1]===t&&!e[2])return;if(!m.has(i))m.set(i,[e,new Set()]);m.get(i)[1].add(e[0])});return[...m.values()].map(([e,r])=>nm(e)+(r.has('C')?r.size>1?' (captain and investor)':' (captain)':'')).join(', ')},
+  ys=vs.map(v=>v.y).filter(Boolean),fam={};vs.forEach(v=>new Set(v.en.filter(e=>e[2]).map(e=>e[2])).forEach(f=>fam[f]=(fam[f]||0)+1));
+ $('#panel').innerHTML=`<button class="go closep" onclick="welcome()">Close</button><div class="eyebrow">${ship?'Ship':'Partner in the trade'}</div><h2>${esc(ship?'The '+t:t)}</h2><div class="dates">${ship?`${vs.length} slaving voyage${vs.length>1?'s':''} linked to the family`:`Named on ${vs.length} of the family’s voyages`}, ${d3.min(ys)}${d3.max(ys)!==d3.min(ys)?'–'+d3.max(ys):''}</div>
+ ${ship?(t==='Duke of Cumberland'?'<div class="bio"><p>A family ship. When the book finds her in Liverpool in 1754, her owners included Bryan Blundell, his sons William and Richard, his son-in-law James Crosbie and his grandson Samuel Shaw, and her captain was John Crosbie.</p></div>':''):`<div class="bio"><p>${esc(BOOK.notes[t]||'Not in the family trees. The voyages below name this person alongside the family.')}</p><p class="src">${[T.cap?'Captain on '+T.cap:'',T.inv?'investor in '+T.inv:''].filter(Boolean).join(', ').replace(/^i/,'I')}.</p></div><dl class="rel"><dt>Sailed or invested with</dt>${Object.entries(fam).sort((a,b)=>b[1]-a[1]).map(([f,n])=>`<dd>${nm(['','',f])} (${n})</dd>`).join('')}</dl>`}
+ <div class="vh"><h3>Voyages</h3><span>${vs.length} in the book’s list. Each links to its record on SlaveVoyages.</span></div>`+
+ vs.map(v=>`<div class="voy"><div class="l1"><span class="yr">${v.y||'?'}</span><b>${ship?'':`<button class="lnk" data-open="s:${esc(v.s)}">${esc(v.s)}</button>`}</b><span class="rt">${esc(v.f||'Africa')} → ${esc(v.t||'not recorded')}</span><a class="id" href="${svURL(v.id)}" target="_blank" rel="noopener">#${v.id}</a></div><div class="nums">${fmt(v.e)} embarked, ${fmt(v.d)} landed</div><div class="pt">${who(v)}</div>${v.o&&v.o!=='Voyage completed as intended'?`<div class="oc">${esc(v.o)}</div>`:''}${v.r?`<div class="oc">Resistance recorded: ${esc(v.r.toLowerCase())}</div>`:''}</div>`).join('');
+ $('#panel').scrollTop=0;bindGo($('#panel'));if(innerWidth<=900)$('#panel').scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openOther(o.dataset.open)});
+function drawAZ(){const sn=n=>{const w=bare(n).replace(/ \(Jr\)$/,'').split(' ');return w[w.length-1]+' '+bare(n)},first=k=>{const t=(PI[k]?(MORE.bio[k]||{t:['']}).t[0]:KIN[k]?KIN[k].t[0]:'');return(t.replace(/\b(Rev|St|Dr|Mr|Mrs|c)\. /g,'$1.\u00a0').match(/^.*?[.!?](?= |$)/)||[t])[0]},
+  ent=k=>`<li><button class="lnk" data-${PI[k]?'p':'r'}="${esc(k)}">${esc((PI[k]||GN[k]).n)}</button> <small>${esc(PI[k]?life(PI[k])+(PI[k].v.length?' · '+PI[k].v.length+(PI[k].v.length===1?' voyage':' voyages'):''):GN[k].l||'')}</small><div class="note" style="margin:0">${esc(first(k))}</div></li>`,
+  parts=Object.entries(BOOK.TR).filter(t=>t[1].v.length>1).sort((a,b)=>sn(a[0]).localeCompare(sn(b[0]))),ships=Object.entries(BOOK.SH).sort((a,b)=>a[0].localeCompare(b[0]));
+ $('#azView').innerHTML=`<p class="note">Everyone in the family trees, then the traders and captains who appear beside the family in the book’s list of voyages, and the ships.</p><div class="azcols">${MORE.gene.b.map(b=>`<div class="fam" style="break-inside:auto"><h3><span class="fdot" style="background:${fcol(b[0])}"></span>${esc(b[1])}</h3><ul>${b[2].map(x=>x[0]).sort((a,c)=>GN[a].b-GN[c].b).map(ent).join('')}</ul></div>`).join('')}</div>
+ <h3 class="azh">Partners in the trade</h3><p class="note">Named on at least two of the family’s voyages, with the number shared.</p><div class="azl">${parts.map(([n,t])=>`<button class="lnk" data-open="t:${esc(n)}">${esc(n)}</button> <small>${t.v.length}</small>`).map(x=>`<div>${x}</div>`).join('')}</div>
+ <h3 class="azh">The ships</h3><p class="note">Every vessel in the book’s list, with the number of slaving voyages under that name.</p><div class="azl">${ships.map(([n,v])=>`<div><button class="lnk" data-open="s:${esc(n)}">${esc(n)}</button> <small>${v.length}</small></div>`).join('')}</div>`;
+ bindGo($('#azView'))}
+// ---------- start ----------
+window.addEventListener('resize',()=>{if(cur==='map')drawMap();if(cur==='net')drawNet();if(cur==='all'&&sel)centreOn(sel)});
+const hs=decodeURIComponent(location.hash.slice(1)).split('/');if(BOOK.ID[hs[0]]||GN[hs[0]]){hs[1]=BOOK.k(hs[0]);hs[0]='all'}else if(/^[ts]:/.test(hs[0]))hs[1]=null;if(hs[0]==='tree')hs[0]='all';
+welcome();show(VIEWS[hs[0]]?hs[0]:'all');// everyone starts on Bryan Blundell unless the link names someone else
+{const k=PI[hs[1]]||GN[hs[1]]?hs[1]:'382559137012';pick(k);if(cur==='all')centreOn(k,1);}
 </script>
-</body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50ad4c76dd9146de8ef9f88a80dfe9ea"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
