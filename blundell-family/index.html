@@ -266,7 +266,13 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
 .notes p{margin:0 0 8px}
 #view{min-height:0}
 @media(max-width:760px){#mapView .hint,#netView .hint{display:none}.yrbar,.toggles{top:10px}.offmap{left:12px;right:auto;max-width:calc(100% - 80px)}}
-@media(min-width:901px){.stage{height:clamp(560px,100vh,1000px)}}
+/* the menu, title and tabs stay in place; so do Previous, Next and the name above each profile */
+.sitebar{position:sticky!important;top:0}.top{position:sticky;top:var(--tt,0px);z-index:90;background:var(--bg)}
+.small .sitebar{position:relative!important}
+.stage,.view,#panel{scroll-margin-top:var(--hd,0px)}
+@media(min-width:901px){.stage{height:max(420px,calc(100vh - var(--hd,0px)))}#netView{position:relative;height:auto;align-self:stretch}}
+#panel h2{position:sticky;top:calc(var(--st,20px) - 20px);z-index:2;background:var(--paper);margin:2px -22px 0;padding:4px 22px 6px;font-size:32px}
+@media(max-width:900px){#panel .step{top:var(--hd,0px)}#panel h2{top:calc(var(--hd,0px) + var(--st,0px));font-size:28px}}
 </style>
 </head>
 <body>
@@ -325,7 +331,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
   <div class="zoom"><button data-mz="1.25" aria-label="Zoom in">+</button><button data-mz="0.8" aria-label="Zoom out">−</button><button id="mwide" aria-pressed="false" aria-label="Hide or show the profile panel" title="Hide or show the profile panel" style="font-size:15px">⤢</button></div></div>
  </section>
  <section class="view" id="netView" aria-label="Family and business network" hidden>
-  <div class="hint">Red: voyages together (thicker means more). Solid gold: parent and child. Dashed gold: married. Small open circles: relatives.</div>
+  <div class="hint">Red: voyages together. Gold: parent and child. Dashed: married. Open circles: relatives.</div>
   <div class="toggles"><label><input type="checkbox" id="tFam" checked> Family</label><label><input type="checkbox" id="tBiz" checked> Voyages together</label><button id="nall" aria-pressed="false" hidden>Show everyone</button><span id="nmsg" role="status"></span></div>
   <svg id="netSvg" role="img" aria-label="Network of family and business links between Liverpool slave traders"></svg>
   <div id="ntip" hidden></div>
@@ -367,8 +373,13 @@ const ON={};P.forEach(p=>p.v.forEach(v=>(ON[v]=ON[v]||[]).push(p.id)));
 (function(){const t=APPE_TOTAL;
  $('#big').innerHTML=`<div><b>${t.voyages}</b>voyages, 1722 to 1808</div><div class="bl"><b>${fmt(t.e)}</b>people embarked</div><div><b>${fmt(t.d)}</b>landed</div><div class="bl"><b>${fmt(t.dead)}</b>died at sea</div>`;
  $('#introp').innerHTML='These are the six family trees from Appendix C of <i>The Slave Trader</i>: the Blundells, Shaws, Crosbies, Williamsons, Preesons and Bassnetts, with the closest relations they married into. Names in red were slave traders.';})();
+// measure the parts that stay in place at the top
+function bars(){const tp=$('.top'),sm=innerWidth<=900||innerHeight<520,r=document.documentElement;document.body.classList.toggle('small',sm);
+ const sb=$('.sitebar').offsetHeight,off=Math.round($('.tabs').getBoundingClientRect().top-tp.getBoundingClientRect().top)-8,tt=sm?-Math.max(0,off):sb;
+ r.style.setProperty('--tt',tt+'px');r.style.setProperty('--hd',tp.offsetHeight+tt+'px')}
+bars();if(document.fonts)document.fonts.ready.then(bars);window.addEventListener('resize',bars);
 // tabs
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const s=$('.stage');if(innerWidth>900&&innerHeight-s.getBoundingClientRect().top<330)s.scrollIntoView({block:'start'});show(b.dataset.tab)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const s=$('.stage');if(innerWidth>900&&(innerHeight-s.getBoundingClientRect().top<330||s.getBoundingClientRect().top<0))s.scrollIntoView({block:'start'});show(b.dataset.tab)});
 const VIEWS={all:'#allView',net:'#netView',az:'#azView'};
 let cur='all';
 function show(t){cur=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
@@ -424,6 +435,7 @@ const STEPS=MORE.gene.b.slice().sort((a,b)=>(a[0]==='Single')-(b[0]==='Single')|
 function stepTo(d){let i=STEPS.indexOf(sel);if(i<0)return;do i=(i+d+STEPS.length)%STEPS.length;while(!READ.includes(STEPS[i]));const f=document.activeElement&&document.activeElement.dataset.st;
  pick(STEPS[i]);if(cur==='all')centreOn(sel);const b=f&&$('#panel [data-st="'+f+'"]');if(b)b.focus({preventScroll:true});if(innerWidth<=900)$('#panel').scrollIntoView({block:'start'})}
 function stepper(){const n=READ.indexOf(sel)+1;$('#panel').insertAdjacentHTML('afterbegin',`<nav class="step" aria-label="Go through the profiles"><button data-st="-1">‹ Previous</button><span>${n?n+' of '+READ.length:''}</span><button data-st="1">Next ›</button></nav>`);
+ document.documentElement.style.setProperty('--st',$('#panel .step').offsetHeight+'px');
  $('#panel').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>stepTo(+b.dataset.st))}
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!/^Arrow(Left|Right)$/.test(e.key))return;const a=document.activeElement;if(a&&a!==document.body&&!a.closest('#panel'))return;e.preventDefault();stepTo(e.key==='ArrowRight'?1:-1)});
 // a relative who is not a trader
