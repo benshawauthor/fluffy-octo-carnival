@@ -5,6 +5,8 @@ const BOOK=(()=>{
  const G=MORE.gene,N=G.n,k=i=>ID[i]||i,curl=s=>s.replace(/(^|[\s(])"/g,'$1“').replace(/"/g,'”').replace(/'/g,'’'),
   SRC=[['Ben Shaw, The Slave Trader (Pen & Sword, 2026), Appendix C','../the-slave-trader.html']],
   FAM={P:'Preeson',C:'Crosbie',B:'Blundell',S:'Shaw',W:'Williamson',N:'Bassnett'},NAME={P:'Preesons',C:'Crosbies',B:'Blundells',S:'Shaws',W:'Williamsons',N:'Bassnetts'};
+ // fuller wording where the book's short note relies on the appendix, and only the voyages inside Appendix E's dates for the younger William Crosbie
+ const say={wcrosbie3:'Son of James Crosbie and Elizabeth Blundell, and a grandson of Bryan Blundell. He was Mayor of Liverpool in 1779. Appendix E of The Slave Trader records 12 slaving voyages for him between 1767 and 1780.',jcrosbie2:'Son of James Crosbie and Elizabeth Blundell, and a grandson of Bryan Blundell. Appendix E of The Slave Trader records one slaving voyage for him, the Angola in 1768.',henry:'Son of Jonathan Blundell, and a grandson of Bryan Blundell. Appendix E of The Slave Trader records one slaving voyage for him, in 1784. As Henry Blundell Hollinshead he was Mayor of Liverpool in 1807, the year the Abolition Act was passed.'};PEOPLE.forEach(p=>{if(say[p.id])p.note=say[p.id]});
  const all={...N},T66=new Set(DATA.people.map(p=>p.id));
  // people who are only in the book
  PEOPLE.forEach(p=>{const i=k(p.id),was=!!ID[p.id];
@@ -33,7 +35,7 @@ const BOOK=(()=>{
  VOYAGES.forEach(v=>{const x=V[v.id],own=v.en.filter(e=>e[0]==='I').map(e=>flip(e[1])).join('; '),cap=v.en.filter(e=>e[0]==='C').map(e=>flip(e[1])).join('; ');
   if(!x)V[v.id]=[v.s,v.y,own,cap,v.e,v.d,v.f,v.t,(v.o||'')+fix(v)];else if(v.r)x[8]=(/completed as intended/i.test(x[8])?'Voyage completed':x[8]||'')+fix(v)});
  const older={wcrosbie3:'382583826440',jcrosbie2:'382583826439',henry:null,wwill:null},by=Object.fromEntries(DATA.people.map(p=>[p.id,p]));
- const extra=Object.entries(older).map(([i,o])=>{const p=PEOPLE.find(x=>x.id===i),v=VOYAGES.filter(x=>x.en.some(e=>e[2]===i)).map(x=>String(x.id)).filter(x=>!o||!by[o].v.includes(x)),ys=v.map(x=>V[x][1]).sort();
+ const extra=Object.entries(older).map(([i,o])=>{const p=PEOPLE.find(x=>x.id===i),v=VOYAGES.filter(x=>x.en.some(e=>e[2]===i)).map(x=>String(x.id)).filter(x=>(!o||!by[o].v.includes(x))&&(i!=='wcrosbie3'||V[x][1]>=1767)),ys=v.map(x=>V[x][1]).sort();
   MORE.bio[i]={t:[curl(p.note)],s:SRC};delete KIN[i];
   return{id:i,n:p.n,b:+p.b,d:+p.d,fam:FAM[p.band],v,emb:d3.sum(v,x=>V[x][4]||0),dis:d3.sum(v,x=>V[x][5]||0),y0:ys[0],y1:ys[ys.length-1],reg:null,src:'Book',label:p.n+' ('+p.b+'–'+p.d+')',home:null,also:[]}});
  const tree=DATA.people.filter(p=>inb.has(p.id)).concat(extra),mine=new Set(tree.flatMap(p=>p.v));
