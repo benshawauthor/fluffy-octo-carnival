@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liverpool’s Slave Traders: Families, Homes and Voyages</title>
+<meta name="description" content="Sixty-six Liverpool slave traders, 1699 to 1807: where they lived, how their families were joined by marriage, and the 1,016 slaving voyages they financed or commanded.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ben Shaw, Author">
+<meta property="og:title" content="Liverpool’s Slave Traders: Families, Homes and Voyages">
+<meta property="og:description" content="Where Liverpool’s slave traders lived, how their families were joined, and the voyages they financed, 1699 to 1807.">
+<meta property="og:url" content="https://benshawauthor.co.uk/liverpool-slave-traders/">
+<meta property="og:image" content="https://benshawauthor.co.uk/images/share-liverpool-slave-traders.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_GB">
+<link rel="canonical" href="https://benshawauthor.co.uk/liverpool-slave-traders/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a register, plain and exact. The traders are named; the people they carried are counted, because their names were not kept.
+   PICTURE: the Liverpool town plan, a network of kinship and partnership, and a ledger of voyages. Oxblood for the trade, gold for family. */
+
+/* VOICE: archival and plain; a register of names, not a celebration of them.
+   IDEA: six family trees from the appendix, laid down a single timeline and stitched together where marriages joined them.
+   PICTURE: an engraved genealogical chart, generations falling down the page by year of birth, gold threads marking the marriages.
+   COLOUR and TYPE: parchment and iron-gall ink; one muted ink per family; the slave trade alone in oxblood. IM Fell English titles, Libre Caslon text.
+   LAYOUT: chart left and wide, register card right; a network view and an A to Z register as the other two tabs. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#efe5cd,#10171c);--paper:light-dark(#f6eedb,#172129);--ink:light-dark(#2a2016,#e8dfca);--soft:light-dark(#6b5a43,#a99b82);
+ --line:light-dark(#cdbb94,#33414b);--sea:light-dark(#f3ead4,#121c23);
+ --blood:light-dark(#8a1c17,#e46a5e);--gold:light-dark(#9a7a32,#d0b46a);
+ --fP:light-dark(#4f6b3a,#9cbf84);--fC:light-dark(#355a7a,#8fb5d6);--fB:light-dark(#5a3d22,#d2b48c);
+ --fS:light-dark(#2f6b68,#7fc4bf);--fW:light-dark(#8a6418,#d8b25e);--fN:light-dark(#6a3d6b,#c99bd0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;display:flex;flex-direction:column;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Caslon Text",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px max(2vw,14px) 10px;border-bottom:1px solid var(--line);flex:none}
+.top h1{font-size:clamp(26px,2.6vw,38px)}
+.top .sub{color:var(--soft);font-size:13.5px;margin-top:3px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;align-items:center}
+.tabs button,.tabs a{flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 13px;min-height:44px;cursor:pointer;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs a{border-style:dashed}
+@media(max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;width:calc(100% + 28px)}}
+
+.searchrow{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px max(2vw,14px);border-bottom:1px solid var(--line);background:var(--paper);flex:none}
+.sbox{position:relative;flex:1 1 320px;max-width:520px}
+.sbox input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:8px 16px 8px 40px;font-size:15px}
+.sbox svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:17px;height:17px;stroke:var(--soft);fill:none;stroke-width:2}
+#results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.18);z-index:30;max-height:60vh;overflow:auto;display:none;padding:4px}
+#results.on{display:block}
+#results button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer}
+#results button:hover,#results button.hi{background:color-mix(in srgb,var(--gold) 16%,transparent)}
+#results .k{font-size:12px;color:var(--soft);margin-left:auto;white-space:nowrap}
+#results .none{padding:10px;color:var(--soft);font-style:italic}
+.totals{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft)}
+.totals b{color:var(--blood);font-weight:700}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 420px;flex:1;min-height:0}
+.view{position:relative;background:var(--sea);overflow:hidden;border-right:1px solid var(--line)}
+.view>svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.view>svg:active{cursor:grabbing}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zoom button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;line-height:1}
+.key{position:absolute;left:12px;bottom:10px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12.5px;max-width:min(560px,80%);display:flex;flex-wrap:wrap;gap:3px 14px;z-index:5}
+.key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--soft);background:var(--paper)}
+.key i.tr{background:var(--blood)}
+.key i.my{outline:1.3px solid var(--gold);outline-offset:2px}
+.key i.mar{width:22px;height:0;border:0;border-top:2px dashed var(--gold);border-radius:0}
+.hint{position:absolute;left:12px;top:10px;max-width:calc(100% - 84px);font-size:12.5px;color:var(--soft);font-style:italic;z-index:5;background:color-mix(in srgb,var(--sea) 80%,transparent);padding:2px 6px;border-radius:6px}
+
+/* panel */
+#panel{overflow-y:auto;background:var(--paper);padding:20px 22px 48px;min-height:0}
+#panel .eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#panel .eyebrow i{width:11px;height:11px;border-radius:50%;display:inline-block}
+#panel h2{font-size:34px;margin:6px 0 2px}
+#panel .dates{color:var(--soft);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.chip.st{border-color:var(--blood);color:var(--blood)}
+.chip.my{border-color:var(--gold);color:var(--gold)}
+.rel{margin:14px 0 4px;font-size:15px}
+.rel dt{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:10px}
+.rel dd{margin:2px 0 0}
+.lnk{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-align:left}
+.lnk:hover{text-decoration-color:currentColor}
+.lnk.fm{color:var(--fB)}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.stat div{font-size:12px;color:var(--soft);line-height:1.25}
+.stat b{display:block;font-size:22px;color:var(--ink);font-family:"IM Fell English",serif;font-weight:400}
+.stat .bl b{color:var(--blood)}
+.src{font-size:12.5px;color:var(--soft);font-style:italic}
+.vh{margin:22px 0 6px}
+.vh h3{font-size:23px}
+.vh span{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.voy{border-top:1px solid var(--line);padding:9px 0 8px;font-size:14.5px}
+.voy .l1{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.voy .yr{font-family:"IM Fell English",serif;font-size:19px;color:var(--blood);min-width:42px}
+.voy .rt{color:var(--soft);font-size:13.5px}
+.voy .nums{font-size:13.5px}
+.voy .pt{font-size:13px;color:var(--soft);margin-top:3px;line-height:1.6}
+.voy .pt .lnk{color:var(--ink)}
+.voy .pt .lnk.fm{color:var(--blood)}
+.voy .oc{font-size:12.5px;color:var(--soft);font-style:italic}
+.voy .id{font-size:12px;color:var(--soft);margin-left:auto}
+#panel .office{margin:-4px 0 12px;padding-left:9px;border-left:3px solid var(--gold);font-size:14.5px;line-height:1.45}
+.gobar{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}.gobar .go{margin:0;padding:5px 9px;min-height:36px;font-size:13.5px}
+.go{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-height:40px;background:var(--bg);cursor:pointer;text-decoration:none;font-size:14px}
+.welcome p{margin:0 0 12px}
+.welcome .try{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.closep{display:none}
+.more{margin-top:8px}
+
+@media (max-width:900px){
+ body{height:auto}
+ .stage{grid-template-columns:1fr;flex:none}
+ .view{height:68vh;border-right:0;border-bottom:1px solid var(--line)}
+ #dir{height:auto;overflow:visible}
+ #panel{max-height:none}
+}
+[hidden]{display:none!important}
+
+:root{--land:light-dark(#e2d1a8,#26343d);--landedge:light-dark(#7a6440,#7d8f99)}
+.intro{padding:12px max(2vw,14px);border-bottom:1px solid var(--line);background:var(--paper);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start;flex:none}
+.intro p{margin:0;max-width:760px;font-size:14.5px}
+.fig{margin-top:4px;font-size:13.5px;color:var(--soft)}.fig summary{cursor:pointer;padding:4px 0}.intro .fig p{font-size:13.5px}.intro .big{display:flex;gap:22px;flex-wrap:wrap}
+.intro .big div{font-size:12px;color:var(--soft);line-height:1.2}
+.intro .big b{display:block;font-family:"IM Fell English",serif;font-weight:400;font-size:27px;color:var(--ink)}
+.intro .big .bl b{color:var(--blood)}
+.fdot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:baseline;margin-right:5px}
+/* map */
+.plabel{fill:var(--soft);paint-order:stroke;stroke:var(--land);stroke-width:3px;font-style:italic}
+.plabel.late{fill:color-mix(in srgb,var(--soft) 80%,var(--gold))}
+.ocean{fill:var(--soft);font-family:"IM Fell English",serif;letter-spacing:.18em;font-style:italic}
+.cont{fill:var(--ink);font-family:"IM Fell English",serif;letter-spacing:.25em;opacity:.55}
+.pin{cursor:pointer}
+.pin circle{stroke:var(--paper);stroke-width:1.6}
+.pin.approx circle{stroke-dasharray:2 2;stroke:var(--ink)}
+.pin text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px;pointer-events:none}
+.pin.sel circle{stroke:var(--ink);stroke-width:3}
+.stage{flex:none;height:1000px}.top>div:first-child{flex:1 1 420px}
+#mapView{overflow:auto;display:flex;flex-direction:column;background:color-mix(in srgb,var(--land) 55%,var(--sea))}
+.plan{position:relative;flex:1 0 740px;display:flex;justify-content:space-between}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.stc{padding:4px 9px 5px}.col{position:relative;z-index:2;width:226px;display:flex;flex-direction:column;justify-content:space-around;gap:8px;padding:12px 0 12px 12px;pointer-events:none}
+.col.r{padding:12px 12px 12px 0}
+.stc{pointer-events:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 9px 7px}
+.stc.hot,.stc:hover{border-color:var(--ink)}
+.stc h3{font-size:17px;white-space:nowrap;display:flex;gap:7px;align-items:center;line-height:1.2}
+.stc h3 i{flex:none;font:700 12px/20px "Libre Caslon Text",Georgia,serif;width:20px;height:20px;border-radius:50%;background:var(--blood);color:var(--paper);text-align:center}
+.stc h3 small{font:italic 11.5px "Libre Caslon Text",Georgia,serif;color:var(--soft)}
+.stc button{display:flex;width:100%;justify-content:space-between;gap:8px;background:none;border:0;padding:2px 0 1px;text-align:left;cursor:pointer;font-size:14px;line-height:1.3}
+.stc button:hover span,.stc button.sel span{text-decoration:underline}
+.stc button.sel{font-weight:700;color:var(--blood)}
+.stc button small{color:var(--soft);font-size:12.5px;font-weight:400}
+.mk{cursor:pointer}
+.mk circle{fill:var(--blood);stroke:var(--paper);stroke-width:2}
+.mk text{fill:var(--paper);font-size:12.5px;font-weight:700;text-anchor:middle}
+.mk.hot circle{fill:var(--ink)}
+.lead{stroke:var(--blood);stroke-width:1;opacity:.45;fill:none}
+.lead.hot{stroke:var(--ink);opacity:1;stroke-width:1.8}
+.offmap{flex:none;padding:12px 16px 16px;border-top:1px solid var(--line);background:var(--paper);font-size:14px}
+.offmap h3{font-size:18px;margin-bottom:3px}
+.offmap ul{margin:0;padding:0;list-style:none;columns:2 300px;column-gap:26px}
+.offmap li{break-inside:avoid;padding:2px 0}
+.offmap p{margin:8px 0 0;color:var(--soft);font-size:13px}
+/* family trees */
+
+.fchips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 6px}
+.fchips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.fchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tkey{display:flex;flex-wrap:wrap;gap:3px 18px;padding:2px 16px 8px;font-size:13px;color:var(--soft)}
+.tkey i{display:inline-block;width:14px;height:11px;border:1px solid var(--soft);border-radius:3px;margin-right:6px;background:var(--paper)}.tkey i.t{background:var(--blood);border-color:var(--blood)}
+.tscroll{flex:1;overflow:auto;min-height:0}
+.tm{font-size:11.5px;font-style:italic;color:var(--soft);background:var(--bg);padding:1px 4px;border-block:1px solid var(--line)}
+.see{display:block;width:100%;border:0;border-top:1px dotted var(--line);background:none;font-size:12px;padding:4px;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.stage{height:auto}
+ #mapView{height:auto}
+ .plan{display:flex;flex-direction:column;flex:none}.plan svg{position:static;height:420px;display:block;order:-1}
+ .offmap{position:static;max-width:none;max-height:none}.offmap ul{columns:1}#panel{overflow:visible}.col,.col.r{width:auto;padding:8px 14px;display:block}.stc{margin-bottom:8px}.stc button{min-height:36px;align-items:center;font-size:15px}
+ .tscroll{overflow:auto}}
+
+/* additions: commentary, wider map, master tree */
+.bio{margin:4px 0 6px;font-size:15.5px;line-height:1.6}.bio p{margin:0 0 10px}.bio .src{font-size:12.5px;line-height:1.5}
+.mjump{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;background:var(--paper);border-bottom:1px solid var(--line);flex:none}
+.mjump button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 13px;min-height:36px;cursor:pointer;font-size:14px}.mjump button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{flex:0 0 auto;min-height:790px}#mapView .col{gap:5px;padding-top:8px;padding-bottom:8px}#mapView .plan .stc{padding:3px 9px 4px}#mapView .plan .stc h3{font-size:16px}#mapView .plan .stc button{font-size:13.5px;line-height:1.25;padding:1px 0}
+#allSvg.dim .aname:not(.on){stroke:none}
+.mk.noad circle{fill:var(--paper);stroke:var(--blood);stroke-width:2.4}.mk.noad text{fill:var(--blood)}.mk.noad.hot circle{fill:var(--ink)}.mk.noad.hot text{fill:var(--paper)}
+.stc .cn{margin:1px 0 3px;font-size:12.5px;line-height:1.35;color:var(--soft);font-style:italic}.stc .al{font-style:italic}
+.region{flex:none;border-top:1px solid var(--line);background:var(--paper);padding:14px 16px 16px}.region .rh,.offmap h3{font-size:22px}.rp{margin:3px 0 10px!important;max-width:700px;font-size:14px;color:var(--soft)}
+.rwrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}#regSvg{width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:light-dark(#cfdcdc,#1a2c38);display:block}
+.rcards{columns:2;column-gap:8px}.rcards .stc{break-inside:avoid;margin-bottom:8px}.rcards .stc h3{white-space:normal;font-size:16px;align-items:flex-start}.rcards .stc button small{white-space:normal;text-align:right}
+.rtown{font-family:"IM Fell English",serif;font-size:15px;fill:var(--ink);paint-order:stroke;stroke:light-dark(#cfdcdc,#1a2c38);stroke-width:3px}
+.nb{white-space:nowrap}.offmap li span{color:var(--soft)}
+#allView{display:flex;flex-direction:column}.kgold{display:inline-block;width:2px;height:14px;background:var(--gold);margin-right:7px;vertical-align:-2px}.kink{display:inline-block;width:14px;height:0;border-top:1.6px solid var(--soft);margin-right:7px;vertical-align:4px}
+.mwrap{position:relative;flex:1;min-height:0;border-top:1px solid var(--line)}#ascroll{position:absolute;inset:0;overflow:auto;cursor:grab;overscroll-behavior:contain}#ascroll.drag{cursor:grabbing;user-select:none}
+#msize{position:relative;overflow:hidden}#mcanvas{position:absolute;left:0;top:0;transform-origin:0 0;--kin:light-dark(#2f5f6b,#8fc3cd)}#mlines{position:absolute;left:0;top:0}.tkey i.k{background:light-dark(#2f5f6b,#8fc3cd);border-color:light-dark(#2f5f6b,#8fc3cd)}
+#maxis{position:absolute;left:0;top:0;bottom:0;width:46px;overflow:hidden;background:color-mix(in srgb,var(--paper) 92%,transparent);border-right:1px solid var(--line);pointer-events:none;z-index:4}#myears{position:absolute;inset:0 0 auto 0}#myears span{position:absolute;right:7px;translate:0 -50%;font-size:12.5px;color:var(--soft)}#myears span.c{font-weight:700;color:var(--ink);font-size:14px}
+.mband{fill:color-mix(in srgb,var(--paper) 70%,transparent)}.mgrid{stroke:var(--line);stroke-opacity:.45}.mgrid.c{stroke-opacity:1}
+.mpar{fill:none;stroke:var(--soft);stroke-width:1.6}.mwed{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-opacity:.6}
+#panel .step{position:sticky;top:-20px;z-index:3;display:flex;justify-content:space-between;align-items:center;margin:-20px -22px 12px;padding:5px 14px;background:var(--paper);border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}#panel .step button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:6px 8px;min-height:36px}#panel .step button:hover{color:var(--blood)}#panel .step button:focus-visible{outline:2px solid var(--gold);border-radius:6px}
+#panel .per{display:inline;font:inherit;color:inherit;text-align:inherit}@media(max-width:900px){#panel .step{top:0}}#panel .plc{color:var(--blood);font:inherit;text-decoration:underline;text-underline-offset:3px;border:0}#msolo{position:absolute;left:58px;top:12px;z-index:5;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px;cursor:pointer}#msolo[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#mcanvas .off{display:none}
+.mfam{position:absolute;font-family:"IM Fell English",serif;font-size:26px;line-height:1.1;white-space:nowrap;translate:-50% 0;color:var(--ink)}
+.mc{position:absolute;width:158px;border:1px solid var(--soft);border-radius:7px;background:var(--bg);overflow:hidden;box-shadow:0 1px 3px rgb(0 0 0/.12)}.mc.est{border-style:dashed}
+.mc button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 9px 6px;font-size:13.5px;line-height:1.22;cursor:pointer;color:var(--ink)}.mc button b{display:block;font-weight:700}.mc button small{display:block;font-size:11.5px;line-height:1.3;opacity:.92}.mc button small.ro{font-style:italic;opacity:1}
+.mc button+button{border-top:1px solid var(--line);padding-top:4px;font-size:12.5px}.mc button+button b{font-weight:400}.mc button.t{background:var(--blood);color:light-dark(#fff8ea,#1a0c0a)}.mc button.k{background:light-dark(#2f5f6b,#8fc3cd);color:light-dark(#f6fbfb,#0d1f24)}
+.mc button.me{outline:3px solid var(--gold);outline-offset:-3px}.mc button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#mcanvas.dim .mc:not(.on){opacity:.3}#mcanvas.dim .mpar:not(.on),#mcanvas.dim .mwed:not(.on){opacity:.18}#mcanvas.dim .mpar.on{stroke:var(--ink);stroke-width:2.6}#mcanvas.dim .mwed.on{stroke-width:3.4;stroke-opacity:1}
+#mcanvas.far .mfam{font-size:46px;translate:-50% -50%}#achips{flex-wrap:nowrap;overflow-x:auto;flex:none;scrollbar-width:thin}#achips button{white-space:nowrap;flex:none}#mcanvas.far .mc small{visibility:hidden}
+main.wide{grid-template-columns:1fr!important}main.wide #panel{display:none}
+.gn.rl circle{stroke:var(--gold);stroke-width:1.8}.gn text.mn{font-size:10.5px;fill:var(--soft)}.gn.rl text{font-style:italic}.gn.me circle{stroke:var(--ink);stroke-width:2.5}
+@media(max-width:900px){.rwrap{grid-template-columns:1fr}.rcards{columns:1}#regSvg{height:430px}.plan{min-height:0}#allView{height:80vh}#achips{flex-wrap:nowrap;overflow-x:auto;flex:none}#achips button{white-space:nowrap}.mjump{position:static}}
+@media(max-width:1250px) and (min-width:901px){.rwrap{grid-template-columns:1fr}}
+/* network */
+.fl{stroke:var(--gold);stroke-width:1.8;fill:none}
+.fl.m{stroke-dasharray:5 4}
+.bl{stroke:var(--blood);stroke-opacity:.36;fill:none}
+.gn{cursor:pointer}
+.gn circle{stroke:var(--paper);stroke-width:1.5}
+.gn text{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3.5px;pointer-events:none}
+@media(max-width:760px){#netView .zoom{top:auto;bottom:10px;flex-direction:row}#netView .toggles{left:8px;gap:4px}#netView .toggles label,#netView .toggles button{padding:4px 9px}}
+.foc .fl{stroke-width:2.6}.foc .bl{stroke-opacity:.5}.gn.rl .ny,.gn .ny{fill:var(--soft)}.foc .gn.rl text{display:block}.foc .gn.me text:not(.ny){font-weight:700}.gn text.hid{display:none}.dim .gn:not(.on){opacity:.42}.dim .bl:not(.on){opacity:.22}.dim .fl:not(.on){opacity:.25}.dim .bl.on{stroke-opacity:.6}.dim .gn.on text{font-weight:600}.dim .gn.hov{opacity:1}
+.gn.hov circle{stroke:var(--ink)}
+#ntip{position:absolute;z-index:7;pointer-events:none;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px;white-space:nowrap}#ntip[hidden]{display:none}
+.toggles button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;min-height:36px;font-size:13px;cursor:pointer}.toggles button[aria-pressed=true]{background:var(--ink);color:var(--paper)}#nmsg:not(:empty){align-self:center;font-size:13px;font-style:italic;background:var(--sea);padding:2px 6px}
+@media(min-width:901px){#netView{position:sticky;top:0;align-self:start;height:min(100%,100vh)}}
+.toggles{position:absolute;left:12px;top:44px;display:flex;flex-wrap:wrap;gap:6px;z-index:6}
+.toggles label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px;min-height:36px;font-size:13px;cursor:pointer}
+/* voyages */
+#voyView{overflow:auto;padding:14px max(2vw,14px) 40px}
+.vctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.vctl select,.vctl input{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:4px 10px}
+.hist{display:flex;align-items:flex-end;gap:3px;height:130px;margin:8px 0 4px;border-bottom:1px solid var(--line)}
+.hist div{flex:1;background:var(--blood);opacity:.78;position:relative;min-height:1px}
+.hist div span{position:absolute;bottom:100%;left:50%;translate:-50% 0;font-size:11px;color:var(--soft);white-space:nowrap}
+.hlab{display:flex;gap:3px;font-size:11px;color:var(--soft)}
+.hlab span{flex:1;text-align:center}
+table.vt{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+.vt th{text-align:left;font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line);padding:6px 8px;position:sticky;top:-14px;background:var(--sea);cursor:pointer}
+.vt td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.vt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.vt .yr{font-family:"IM Fell English",serif;font-size:17px;color:var(--blood)}
+.vt .who{font-size:13px}
+/* A to Z */
+#azView{overflow:auto;padding:16px max(2vw,14px) 40px}
+.fam{margin:0 0 18px;break-inside:avoid}
+.fam h3{font-size:24px;display:flex;align-items:center;gap:8px}
+.fam ul{list-style:none;margin:4px 0 0;padding:0}
+.fam li{padding:3px 0;font-size:15px}
+.fam li small{color:var(--soft)}
+.azcols{columns:3 300px;column-gap:34px}
+.note{font-size:13px;color:var(--soft);font-style:italic;margin:10px 0}
+.notes{font-size:13px;color:var(--soft);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+.notes p{margin:0 0 8px}
+#view{min-height:0}
+@media(max-width:760px){#mapView .hint,#netView .hint{display:none}.yrbar,.toggles{top:10px}.offmap{left:12px;right:auto;max-width:calc(100% - 80px)}}
+</style>
+</head>
+<body>
+
+<style>.sitebar{flex:none;position:relative;z-index:100;background:#142538;border-bottom:3px solid #b08d3e;font-family:"EB Garamond","Libre Caslon Text",Georgia,serif}.sitebar .in{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px 10px;padding:4px max(2vw,14px)}.sitebar .home{font-family:"IM Fell English",Georgia,serif;font-size:17px;color:#f6f1e5;text-decoration:none;white-space:nowrap}.sitebar .mainnav{background:none;border:0;padding:0}.sitebar .mainnav>a,.sitebar .mainnav .dd-btn{font-size:14.5px;padding:3px 8px}.sitebar .mainnav .explore .dd-btn{padding:2px 12px}.sitebar .mainnav .dd-menu a{font-size:15px}
+.mainnav{position:relative;z-index:100;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1rem .2rem}.mainnav>a,.mainnav .dd-btn{color:#f6f1e5;text-decoration:none;padding:.4rem .9rem;display:inline-block;font-variant:small-caps;letter-spacing:.06em;font-size:1.05rem;font-family:inherit;background:none;border:0;cursor:pointer;line-height:1.5}.mainnav .dd-btn::after{content:"";display:inline-block;margin-left:.4em;border:.28em solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:.18em}.mainnav>a:hover,.mainnav>a.current,.mainnav .dd-btn:hover,.mainnav .dd-btn.current,.mainnav .dd.open .dd-btn{color:#d4b878}.mainnav .dd{position:relative}.mainnav .dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:15rem;background:#142538;border:1px solid #b08d3e;border-top:3px solid #b08d3e;padding:.4rem 0;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.3)}.mainnav .dd:hover .dd-menu,.mainnav .dd.open .dd-menu{display:block}.mainnav .dd-menu a{display:block;color:#f6f1e5;text-decoration:none;padding:.45rem 1.1rem;font-size:1.02rem;letter-spacing:.02em;font-variant:normal;white-space:nowrap}.mainnav .dd-menu a.buy{color:#d4b878;font-weight:600;border-bottom:1px solid rgba(176,141,62,.4);margin-bottom:.2rem}.mainnav .dd-menu a small{display:block;font-size:.82rem;color:#c9bfa8;letter-spacing:0}.mainnav .dd-menu a:hover,.mainnav .dd-menu a.current{background:rgba(176,141,62,.18);color:#d4b878}.mainnav .explore .dd-btn{background:#b08d3e;color:#142538;border-radius:999px;margin:0 .3rem;padding:.3rem 1rem;font-weight:600}.mainnav .explore .dd-btn:hover,.mainnav .explore.open .dd-btn,.mainnav .explore .dd-btn.current{background:#d4b878;color:#142538}@media (max-width:700px){.mainnav .dd{position:static}.mainnav .dd-menu{left:.5rem;right:.5rem;transform:none;min-width:0}.mainnav .dd-menu a{white-space:normal}.mainnav>a,.mainnav .dd-btn{padding:.35rem .6rem;font-size:1rem}}@media (hover:none){.mainnav .dd:hover .dd-menu{display:none}.mainnav .dd.open .dd-menu{display:block}}</style>
+<div class="sitebar"><div class="in"><a class="home" href="/">Ben Shaw · Author</a><nav class="mainnav" aria-label="Main"><a href="/">Home</a>
+  <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">The Book</button><div class="dd-menu"><a class="buy" href="../the-slave-trader.html#buy">Buy the Book<small>Pen &amp; Sword, Amazon, Waterstones and more</small></a><a href="../the-slave-trader.html">About the Book</a><a href="../reviews.html">Reviews</a><a href="../in-the-news.html">In the News</a><a href="../listen.html">Listen</a></div></div>
+  <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">The History</button><div class="dd-menu"><a href="../bryan-blundell.html">Bryan Blundell</a><a href="../blue-coat.html">The Blue Coat School</a><a href="../christopher-bassnett.html">Christopher Bassnett</a><a href="../the-sermon.html">The Sermon</a><a href="../bassnett-today.html">Five Lessons from Bassnett</a><a href="../breeches-bible.html">The Breeches Bible</a></div></div>
+  <div class="dd explore"><button type="button" class="dd-btn current" aria-expanded="false">Explore</button><div class="dd-menu"><a href="../blundell-voyages/">Interactive Voyages<small>Map of every voyage</small></a><a href="../blundell-places/">Places He Knew<small>Ports, coasts and events at sea</small></a><a href="../blundell-liverpool/">Liverpool Then and Now<small>The town he knew, and today</small></a><a href="../blundell-family/">Family Tree and Network<small>Six families, linked by marriage and trade</small></a><a href="../liverpool-slave-traders/" class="current" aria-current="page">Liverpool’s Slave Traders<small>Their families, homes and voyages</small></a><a href="../walking-tour.html">Walking Tour<small>Self-guided walk and PDF</small></a></div></div>
+  <a href="../events.html">Events</a>
+  <a href="../study-guides.html">For Schools</a>
+  <a href="../contact.html">Contact</a></nav></div></div><script>(function(){var d=document.querySelectorAll(".dd");function shut(x){d.forEach(function(e){if(e!==x){e.classList.remove("open");e.querySelector(".dd-btn").setAttribute("aria-expanded","false")}})}d.forEach(function(e){var b=e.querySelector(".dd-btn");b.addEventListener("click",function(ev){ev.stopPropagation();var o=!e.classList.contains("open");shut(e);e.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(){shut()});document.addEventListener("keydown",function(ev){if(ev.key==="Escape")shut()})})();</script>
+
+<header class="top">
+ <div>
+  <h1>Liverpool’s Slave Traders</h1>
+  <div class="sub">Families, homes and voyages, 1699 to 1807.</div>
+ </div>
+ <nav class="tabs" aria-label="Views">
+  <button data-tab="map" aria-pressed="true">Where they lived</button>
+  <button data-tab="all" aria-pressed="false">Family tree</button>
+  <button data-tab="net" aria-pressed="false">Network</button>
+  <button data-tab="voy" aria-pressed="false">Voyages</button>
+  <button data-tab="az" aria-pressed="false">A to Z</button>
+ </nav>
+</header>
+<div class="intro">
+ <div class="big" id="big"></div>
+ <div><p id="introp"></p><details class="fig"><summary>About the figures</summary><p>Voyages and numbers come from SlaveVoyages and the Register of British Slave-Traders. The numbers are estimates, and partners share voyages, so people’s totals overlap. The true number who died was higher, because some ships have no record of who landed. Each entry lists its own sources.</p></details></div>
+</div>
+<div class="searchrow">
+ <div class="sbox">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  <input id="q" type="search" placeholder="Search a name or a ship, e.g. Earle, Tarleton, Duke of Cumberland" autocomplete="off" aria-label="Search traders and ships" aria-controls="results">
+  <div id="results" role="listbox"></div>
+ </div>
+</div>
+<main class="stage">
+ <section class="view" id="mapView" aria-label="Map of where they lived">
+  <nav class="mjump" aria-label="Parts of the map"><button data-j="plan" aria-pressed="true">In the town</button><button data-j="region" aria-pressed="false">Beyond the town</button><button data-j="noaddr" aria-pressed="false">No known address</button></nav>
+  <div class="plan" id="plan">
+   <div class="col" id="colL"></div>
+   <svg id="mapSvg" role="img" aria-label="Plan of Liverpool showing the streets where slave traders lived"></svg>
+   <div class="col r" id="colR"></div>
+  </div>
+  <div class="region" id="region"><h3 class="rh">Beyond the town</h3><p class="rp">Country houses and estates. Many of the traders moved out of Liverpool as they grew rich. Names in italics have their main address on the town plan.</p>
+   <div class="rwrap"><svg id="regSvg" role="img" aria-label="Map of Liverpool, Wirral and Cheshire showing the traders’ country houses"></svg><div class="rcards" id="rcards"></div></div></div>
+  <div class="offmap" id="offmap"></div>
+ </section>
+ <section class="view" id="allView" aria-label="Family tree" hidden>
+  <div class="fchips" id="achips" role="group" aria-label="Jump to a family"></div>
+  <div class="tkey"><span><i class="t"></i>Slave trader</span><span><i class="k"></i>Relative with a story to read</span><span><i></i>Other relative</span><span><b class="kgold"></b>Marriage joining two families</span><span>Each card sits at the year of birth. Drag to move around. Click any name for the profile.</span></div>
+  <div class="mwrap"><button type="button" id="msolo" aria-pressed="false"></button><div id="ascroll" tabindex="0" aria-label="Family tree, scrolls in both directions"><div id="msize"><div id="mcanvas"><svg id="mlines" aria-hidden="true"></svg><div id="mcards"></div></div></div></div>
+  <div id="maxis" aria-hidden="true"><div id="myears"></div></div>
+  <div class="zoom"><button data-mz="1.25" aria-label="Zoom in">+</button><button data-mz="0.8" aria-label="Zoom out">−</button><button id="mwide" aria-pressed="false" aria-label="Hide or show the profile panel" title="Hide or show the profile panel" style="font-size:15px">⤢</button></div></div>
+ </section>
+ <section class="view" id="netView" aria-label="Family and business network" hidden>
+  <div class="hint">Red: voyages together (thicker means more). Solid gold: parent and child. Dashed gold: married. Small open circles: relatives.</div>
+  <div class="toggles"><label><input type="checkbox" id="tFam" checked> Family</label><label><input type="checkbox" id="tBiz" checked> Voyages together</label><button id="nall" aria-pressed="false" hidden>Show everyone</button><span id="nmsg" role="status"></span></div>
+  <svg id="netSvg" role="img" aria-label="Network of family and business links between Liverpool slave traders"></svg>
+  <div id="ntip" hidden></div>
+  <div class="zoom"><button data-nz="1.4" aria-label="Zoom in">+</button><button data-nz="0.7" aria-label="Zoom out">−</button><button data-nz="0" aria-label="Fit" style="font-size:15px">⤢</button></div>
+ </section>
+ <section class="view" id="voyView" aria-label="Voyages" hidden></section>
+ <section class="view" id="azView" aria-label="A to Z" hidden></section>
+ <aside id="panel" aria-live="polite"></aside>
+</main>
+<style>.everyone{padding:26px max(2vw,14px) 40px;border-top:1px solid var(--line);background:var(--paper)}.everyone h2{font-size:26px;margin:0 0 4px}.everyone h3{font-size:20px;margin:20px 0 6px}.everyone ul{list-style:none;margin:0;padding:0;columns:4 230px;column-gap:26px}.everyone li{padding:3px 0;break-inside:avoid;font-size:15px}.everyone span{color:var(--soft);font-size:13px}.pglink{font-size:13.5px;margin:0 0 14px}</style>
+<section class="everyone"><h2>Read about each person</h2><p>Each name opens a page of its own, which is easy to share or print.</p><h3>The slave traders</h3><ul><li><a href="people/john-ashton.html">John Ashton</a> <span>1711–1759</span></li><li><a href="people/nathaniel-bassnett-1702.html">Nathaniel Bassnett</a> <span>1702–1777</span></li><li><a href="people/bryan-blundell-1674.html">Bryan Blundell</a> <span>1674–1756</span></li><li><a href="people/bryan-blundell-1720.html">Bryan Blundell</a> <span>1720–1790</span></li><li><a href="people/jonathan-blundell.html">Jonathan Blundell</a> <span>1723–1800</span></li><li><a href="people/richard-blundell.html">Richard Blundell</a> <span>1721–?</span></li><li><a href="people/william-blundell.html">William Blundell</a> <span>1714–1766</span></li><li><a href="people/john-brooks-1682.html">John Brooks</a> <span>1682–1750</span></li><li><a href="people/john-brooks-1716.html">John Brooks</a> <span>1716–?</span></li><li><a href="people/jonathan-brooks.html">Jonathan Brooks</a> <span>1713–1787</span></li><li><a href="people/joseph-brooks-1706.html">Joseph Brooks</a> <span>1706–1788</span></li><li><a href="people/joseph-brooks-1746.html">Joseph Brooks</a> <span>1746–1823</span></li><li><a href="people/william-bulkeley.html">William Bulkeley</a> <span>1716–1790</span></li><li><a href="people/thomas-case.html">Thomas Case</a> <span>1731–1790</span></li><li><a href="people/william-clayton.html">William Clayton</a> <span>1660–1715</span></li><li><a href="people/john-cleveland-1661.html">John Cleveland</a> <span>1661–1716</span></li><li><a href="people/william-cleveland.html">William Cleveland</a> <span>1695–1724</span></li><li><a href="people/edward-cropper.html">Edward Cropper</a> <span>1704–1776</span></li><li><a href="people/thomas-cropper.html">Thomas Cropper</a> <span>1737–1821</span></li><li><a href="people/elizabeth-crosbie.html">Elizabeth Crosbie (née Blundell)</a> <span>1715–1771</span></li><li><a href="people/james-crosbie.html">James Crosbie</a> <span>1713–1755</span></li><li><a href="people/john-crosbie.html">John Crosbie</a> <span>1716–1791</span></li><li><a href="people/william-crosbie.html">William Crosbie</a> <span>1710–1785</span></li><li><a href="people/sir-ellis-cunliffe.html">Sir Ellis Cunliffe</a> <span>1717–1767</span></li><li><a href="people/sir-foster-cunliffe.html">Sir Foster Cunliffe</a> <span>1683–1758</span></li><li><a href="people/sir-robert-cunliffe.html">Sir Robert Cunliffe</a> <span>1719–1778</span></li><li><a href="people/john-earle.html">John Earle</a> <span>1674–1749</span></li><li><a href="people/ralph-earle.html">Ralph Earle</a> <span>1715–1790</span></li><li><a href="people/thomas-earle-1719.html">Thomas Earle</a> <span>1719–1781</span></li><li><a href="people/thomas-earle-1754.html">Thomas Earle</a> <span>1754–1822</span></li><li><a href="people/william-earle-1721.html">William Earle</a> <span>1721–1788</span></li><li><a href="people/william-earle-1760.html">William Earle</a> <span>1760–1839</span></li><li><a href="people/george-gildart.html">George Gildart</a> <span>1716–1746</span></li><li><a href="people/james-gildart-1711.html">James Gildart</a> <span>1711–1790</span></li><li><a href="people/james-gildart-1750.html">James Gildart</a> <span>1750–1811</span></li><li><a href="people/johnson-gildart.html">Johnson Gildart</a> <span>1710–1740</span></li><li><a href="people/richard-gildart.html">Richard Gildart</a> <span>1673–1770</span></li><li><a href="people/thomas-gildart.html">Thomas Gildart</a> <span>1731–1816</span></li><li><a href="people/arthur-heywood.html">Arthur Heywood</a> <span>1717–1795</span></li><li><a href="people/benjamin-arthur-heywood.html">Benjamin Arthur Heywood</a> <span>1755–1828</span></li><li><a href="people/benjamin-heywood-1723.html">Benjamin Heywood</a> <span>1723–1795</span></li><li><a href="people/nathaniel-heywood.html">Nathaniel Heywood</a> <span>1759–1815</span></li><li><a href="people/edmund-ogden.html">Edmund Ogden</a> <span>dates not found</span></li><li><a href="people/samuel-ogden.html">Samuel Ogden</a> <span>1689–1752</span></li><li><a href="people/john-pemberton-1666.html">John Pemberton</a> <span>1666–1743</span></li><li><a href="people/charles-pole-1695.html">Charles Pole</a> <span>1695–1776</span></li><li><a href="people/charles-pole-1735.html">Charles Pole</a> <span>1735–1804</span></li><li><a href="people/william-pole-1699.html">William Pole</a> <span>1699–1759</span></li><li><a href="people/william-pole-1737.html">William Pole</a> <span>1737–1820</span></li><li><a href="people/owen-pritchard.html">Owen Pritchard</a> <span>1687–1770</span></li><li><a href="people/william-roe.html">William Roe</a> <span>1746–1827</span></li><li><a href="people/christopher-shaw.html">Christopher Shaw</a> <span>1751–1821</span></li><li><a href="people/john-shaw.html">John Shaw</a> <span>1751–1829</span></li><li><a href="people/samuel-shaw-1718.html">Samuel Shaw</a> <span>1718–1781</span></li><li><a href="people/spencer-steers.html">Spencer Steers</a> <span>1721–1764</span></li><li><a href="people/clayton-tarleton.html">Clayton Tarleton</a> <span>1762–1797</span></li><li><a href="people/john-tarleton-1719.html">John Tarleton</a> <span>1719–1773</span></li><li><a href="people/john-tarleton-1755.html">John Tarleton</a> <span>1755–1841</span></li><li><a href="people/thomas-tarleton-1690.html">Thomas Tarleton</a> <span>1690–1730</span></li><li><a href="people/thomas-tarleton-1753.html">Thomas Tarleton</a> <span>1753–1820</span></li><li><a href="people/henry-townsend.html">Henry Townsend</a> <span>1700–?</span></li><li><a href="people/george-tyrer.html">George Tyrer</a> <span>1683–?</span></li><li><a href="people/david-wright.html">David Wright</a> <span>1717–?</span></li><li><a href="people/fortunatus-wright.html">Fortunatus Wright</a> <span>1712–1757</span></li><li><a href="people/john-elworthy-fortunatus-wright.html">John Elworthy Fortunatus Wright</a> <span>1753–1798</span></li><li><a href="people/william-naylor-wright.html">William Naylor Wright</a> <span>1752–1809</span></li></ul><h3>Their families</h3><ul><li><a href="people/dorothy-aldersey.html">Dorothy Aldersey</a> <span>1714–1784</span></li><li><a href="people/anna-hannah-ashton.html">Anna (Hannah) Ashton</a> <span>1747–1785</span></li><li><a href="people/ann-bassnett.html">Ann Bassnett</a> <span>1723–1779</span></li><li><a href="people/rev-christopher-bassnett.html">Rev. Christopher Bassnett</a> <span>1677–1744</span></li><li><a href="people/elizabeth-bassnett.html">Elizabeth Bassnett</a> <span>1747–1822</span></li><li><a href="people/frances-bassnett.html">Frances Bassnett</a> <span>1715–1769</span></li><li><a href="people/nathaniel-bassnett-1626.html">Nathaniel Bassnett</a> <span>1626–1699</span></li><li><a href="people/william-bassnett.html">William Bassnett</a> <span>1672–1731</span></li><li><a href="people/hannah-blundell.html">Hannah Blundell</a> <span>1697–1731</span></li><li><a href="people/elizabeth-brooks.html">Elizabeth Brooks</a> <span>1709–1778</span></li><li><a href="people/mary-bulkeley.html">Mary Bulkeley</a> <span>born 1712</span></li><li><a href="people/margaret-carter.html">Margaret Carter</a> <span>1687–1759</span></li><li><a href="people/anne-clayton.html">Anne Clayton</a> <span>1697–1767</span></li><li><a href="people/eleanor-clayton.html">Eleanor Clayton</a> <span>born 1694</span></li><li><a href="people/jemima-clayton.html">Jemima Clayton</a> <span>1705–1733</span></li><li><a href="people/margaret-clayton.html">Margaret Clayton</a> <span>1698–1769</span></li><li><a href="people/john-cleveland-1613.html">John Cleveland</a> <span>1613–1658</span></li><li><a href="people/joseph-cleveland.html">Joseph Cleveland</a> <span>1620–1674</span></li><li><a href="people/richard-cleveland.html">Richard Cleveland</a> <span>1633–1683</span></li><li><a href="people/rev-thomas-cleveland.html">Rev. Thomas Cleveland</a> <span>1585–1654</span></li><li><a href="people/isabella-collingwood.html">Isabella Collingwood</a> <span>1768–1838</span></li><li><a href="people/anna-cropper.html">Anna Cropper</a> <span>1739–1791</span></li><li><a href="people/arabella-cropper.html">Arabella Cropper</a> <span>1736–1815</span></li><li><a href="people/frances-arabella-cropper.html">Frances Arabella Cropper</a> <span>1741–?</span></li><li><a href="people/anne-cunliffe.html">Anne Cunliffe</a> <span>1684–1741</span></li><li><a href="people/rev-ellis-cunliffe.html">Rev. Ellis Cunliffe</a> <span>1650–1714</span></li><li><a href="people/mary-cunliffe.html">Mary Cunliffe</a> <span>1690–1730</span></li><li><a href="people/daniel-danvers.html">Daniel Danvers</a> <span>1644–1710</span></li><li><a href="people/susanna-danvers.html">Susanna Danvers</a> <span>1638–1685</span></li><li><a href="people/mary-earle.html">Mary Earle</a> <span>1761–1831</span></li><li><a href="people/phillipa-elworthy.html">Phillipa Elworthy</a> <span>1686–1757</span></li><li><a href="people/susannah-prideaux-evelyn.html">Susannah Prideaux Evelyn</a> <span>1757–1814</span></li><li><a href="people/mary-finch.html">Mary Finch</a> <span>1684–1751</span></li><li><a href="people/anne-gildart.html">Anne Gildart</a> <span>1721–1800</span></li><li><a href="people/anne-graham.html">Anne Graham</a> <span>1685–1747</span></li><li><a href="people/benjamin-heywood-1687.html">Benjamin Heywood</a> <span>1687–1725</span></li><li><a href="people/ann-hosken.html">Ann Hosken</a> <span>1725–1785</span></li><li><a href="people/bridget-houghton.html">Bridget Houghton</a> <span>1689–1773</span></li><li><a href="people/margaret-houghton.html">Margaret Houghton</a> <span>1717–1786</span></li><li><a href="people/ann-johnson.html">Ann Johnson</a> <span>1690–1742</span></li><li><a href="people/sir-thomas-johnson.html">Sir Thomas Johnson</a> <span>1664–1728</span></li><li><a href="people/elizabeth-leigh.html">Elizabeth Leigh</a> <span>1670–1745</span></li><li><a href="people/elizabeth-livesley.html">Elizabeth Livesley</a> <span>1693–1725</span></li><li><a href="people/mary-morts.html">Mary Morts</a> <span>1734–1785</span></li><li><a href="people/anne-mundy.html">Anne Mundy</a> <span>1660–1732</span></li><li><a href="people/robert-nicholson.html">Robert Nicholson</a> <span>1727–1779</span></li><li><a href="people/phoebe-ogden.html">Phoebe Ogden</a> <span>1726–1810</span></li><li><a href="people/sarah-ogden.html">Sarah Ogden</a> <span>died 1750</span></li><li><a href="people/jane-parker.html">Jane Parker</a> <span>1723–1797</span></li><li><a href="people/martha-paynter.html">Martha Paynter</a> <span>1712–1737</span></li><li><a href="people/john-pemberton-1632.html">John Pemberton</a> <span>1632–1705</span></li><li><a href="people/sarah-pemberton.html">Sarah Pemberton</a> <span>1655–1733</span></li><li><a href="people/ann-percival.html">Ann Percival</a> <span>1768–1811</span></li><li><a href="people/anna-maria-pole.html">Anna Maria Pole</a> <span>1738–1821</span></li><li><a href="people/samuel-pole.html">Samuel Pole</a> <span>1651–1731</span></li><li><a href="people/charles-roe.html">Charles Roe</a> <span>1715–1781</span></li><li><a href="people/hannah-shaw.html">Hannah Shaw</a> <span>1753–1817</span></li><li><a href="people/rev-john-shaw.html">Rev. John Shaw</a> <span>1649–1685</span></li><li><a href="people/rev-samuel-shaw.html">Rev. Samuel Shaw</a> <span>1650–1718</span></li><li><a href="people/samuel-shaw-1692.html">Samuel Shaw</a> <span>1692–1718</span></li><li><a href="people/margaret-sorocold.html">Margaret Sorocold</a> <span>dates uncertain</span></li><li><a href="people/thomas-steers.html">Thomas Steers</a> <span>c. 1672–1750</span></li><li><a href="people/banastre-tarleton.html">Banastre Tarleton</a> <span>1754–1833</span></li><li><a href="people/eleanor-tyrer.html">Eleanor Tyrer</a> <span>1681–1702</span></li><li><a href="people/edward-williamson.html">Edward Williamson</a> <span>c.1646–1686</span></li><li><a href="people/frances-williamson.html">Frances Williamson</a> <span>1750–1787</span></li><li><a href="people/rev-john-williamson.html">Rev. John Williamson</a> <span>1706–1749</span></li><li><a href="people/ralph-williamson.html">Ralph Williamson</a> <span>1673–1736</span></li><li><a href="people/samuela-williamson.html">Samuela Williamson</a> <span>1672–1704</span></li><li><a href="people/captain-john-wright.html">Captain John Wright</a> <span>1684–1717</span></li><li><a href="people/mary-wright.html">Mary Wright</a> <span>1721–1791</span></li><li><a href="people/philadelphia-wright.html">Philadelphia Wright</a> <span>1732–1809</span></li></ul></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="town.js"></script>
+<script src="data.js"></script>
+<script src="more.js"></script>
+<script src="kin.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const fmt=d3.format(',');
+const P=DATA.people, PI=Object.fromEntries(P.map(p=>[p.id,p])), VO=DATA.voyages;
+// extra addresses, commentary and relationships
+Object.entries(MORE.streets).forEach(([k,v])=>DATA.streets[k]=v);
+Object.entries(MORE.home).forEach(([i,h])=>{PI[i].home=h;delete PI[i].out});
+Object.entries(MORE.out).forEach(([i,o])=>PI[i].out=o);
+Object.entries(MORE.also).forEach(([i,a])=>PI[i].also=PI[i].also.concat(a));
+MORE.fam2.forEach(([a,b,ab,ba,via])=>DATA.family.push({a,b,ab,ba,via:[via],close:false}));
+const GN=MORE.gene.n;
+const FAMS=['Blundell','Earle','Tarleton','Heywood','Crosbie','Gildart','Cunliffe','Brooks','Pole','Shaw','Cropper','Wright'];
+const FCOL=['#8a1c17','#355a7a','#4f6b3a','#8a6418','#6a3d6b','#2f6b68','#5a3d22','#a0522d','#3b4f8a','#7a2f4f','#56713a','#2d5f7a'];
+const fcol=f=>{const i=FAMS.indexOf(f);return i<0?'#7d7365':FCOL[i]};
+const life=p=>p.b||p.d?(p.b||'?')+'–'+(p.d||'?'):'dates not found';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svURL=id=>'https://www.slavevoyages.org/voyage/'+id+'/variables';
+// deaths before landing, only where a landing figure survives
+const lost=vs=>vs.reduce((s,v)=>s+(VO[v][4]&&VO[v][5]?VO[v][4]-VO[v][5]:0),0);
+// who is on each voyage
+const ON={};P.forEach(p=>p.v.forEach(v=>(ON[v]=ON[v]||[]).push(p.id)));
+// intro
+(function(){const t=DATA.totals;
+ $('#big').innerHTML=`<div><b>${t.people}</b>traders</div><div><b>${fmt(t.voyages)}</b>voyages</div><div class="bl"><b>${fmt(Math.round(t.emb/100)*100)}</b>people carried from Africa (estimated)</div><div class="bl"><b>${fmt(Math.round(lost(Object.keys(VO))/100)*100)}</b>died before landing (estimated)</div>`;
+ $('#introp').innerHTML=`These are Liverpool merchants and ship captains who financed or commanded slaving voyages, most of them linked to Bryan Blundell’s family by marriage or business. Their ships carried an estimated ${fmt(Math.round(t.emb/1000)*1000)} African men, women and children across the Atlantic. Almost none of their names were recorded. The traders are named here so that the business can be traced: who they were, where they lived, and how few families it took.`;
+})();
+// tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+const VIEWS={map:'#mapView',all:'#allView',net:'#netView',voy:'#voyView',az:'#azView'};
+let cur='map';
+function show(t){cur=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+ Object.entries(VIEWS).forEach(([k,s])=>$(s).hidden=k!==t);
+ if(t==='map')drawMap(); if(t==='all')drawAll(); if(t==='net')drawNet(); if(t==='voy'){if(!vFilter.ship&&!vFilter.all)vFilter.p=sel&&PI[sel]?sel:'';drawVoy()} if(t==='az')drawAZ();
+ history.replaceState(null,'',location.pathname+'#'+t+(sel?'/'+sel:''));}
+// ---------- panel ----------
+let sel=null;
+const ORD=['father','mother','husband','wife','son','daughter','brother','sister'];
+function rels(id){
+ const out=[];DATA.family.forEach(f=>{if(f.a===id)out.push([f.b,f.ab,f.via]);else if(f.b===id)out.push([f.a,f.ba,f.via])});
+ const o=r=>{const i=ORD.indexOf(r);return i<0?99:i};
+ return out.sort((a,b)=>o(a[1])-o(b[1])||a[1].localeCompare(b[1])||(PI[a[0]].b||0)-(PI[b[0]].b||0));}
+function partners(id){return DATA.business.filter(x=>x.a===id||x.b===id).map(x=>[x.a===id?x.b:x.a,x.n]).sort((a,b)=>b[1]-a[1]);}
+function welcome(){sel=null;highlight();
+ $('#panel').innerHTML=`<div class="welcome"><div class="eyebrow">Liverpool’s slave traders and their families</div><h2>Choose a name</h2>
+ <p>Click a name on the map, in the family tree or in the A to Z. Each entry opens with a short account of the person, then lists their voyages, family, business partners and known addresses.</p>
+ <p>Start with:</p><div class="try">${['382559137012','382834976189','382595404003','382835120497','382592820654','382419384605'].map(i=>PI[i]?`<button class="go" data-p="${i}">${esc(PI[i].label)}</button>`:'').join('')}</div>
+ </div>`;
+ bindGo($('#panel'));}
+// turn a street or house we have on the map into a link to it
+// names of people we have a profile for become links too. Where a name is shared, dates in the text decide, then the closest relative
+const bare=n=>n.replace(/^(Sir|Rev\.|Captain) /,'').replace(/ \(.*?\)/g,''),NAMED={};
+Object.keys(GN).forEach(k=>{const n=bare(PI[k]?PI[k].n:GN[k].n);if(n.includes(' ')&&!/^Parents/.test(n))(NAMED[n]=NAMED[n]||[]).push(k)});
+let NRE;
+function near(id){const d={[id]:0},q=[id];for(const x of q)for(const y of FADJ[x]||[])if(!(y in d)){d[y]=d[x]+1;q.push(y)}return d}
+const NOLINK={'382624026099':[],'Mary Bulkeley|born 1712':['William Bulkeley']},PICK={'382624026099':{'Charles Pole':'382592822133'},'RC':{'John Cleveland':'382779707447'},'William Bassnett|1672–1731':{'John Cleveland':'382779707447','John Pemberton':'382595072269'}};
+function whoIs(name,dates,before,id,title){if((NOLINK[id]||[]).includes(name))return null;if(PICK[id]&&PICK[id][name])return PICK[id][name];
+ let c=NAMED[name].filter(k=>k!==id);if(dates){const m=c.filter(k=>(PI[k]?life(PI[k]):GN[k].l||'')===dates);if(m.length)return m[0]}
+ if(name==='Bryan Blundell')return c.find(k=>GN[k].b===(/younger $/.test(before)?1720:1674))||null;
+ const t=title.replace(/^the /,'');if(t){const m=c.filter(k=>(PI[k]||GN[k]).n.startsWith(t));if(m.length)c=m}
+ if(/slave traders? $/.test(before)||/Mayor $/.test(before)){const m=c.filter(k=>PI[k]);if(m.length)c=m}
+ if(c.length<2)return c[0]||null;
+ const wed=(WED[id]||[]).map(x=>x[0]),sen=before.split('. ').pop(),biz=k=>PI[id]&&PI[k]?(DATA.business.find(b=>(b.a===id&&b.b===k)||(b.b===id&&b.a===k))||{n:0}).n:0,d=near(id),top=c.slice().sort((a,b)=>biz(b)-biz(a));
+ if(/partner|shared/i.test(sen)&&biz(top[0])>biz(top[1]))return top[0];
+ const w=c.find(k=>wed.includes(k));if(w&&/married|husband|widow|wife/i.test(sen))return w;
+ c=c.filter(k=>k in d).sort((a,b)=>d[a]-d[b]);if(!c.length)return null;if(d[c[0]]>2&&biz(top[0])>biz(top[1]))return top[0];
+ if(c.length<2||d[c[0]]<d[c[1]])return c[0];if(w)return w;const p=c.filter(k=>PI[k]&&d[k]===d[c[0]]);return p.length===1?p[0]:null}
+function people(s,id,K,seen){NRE=NRE||new RegExp('((?:Sir |Rev\\. |the Rev\\. |Captain )?)\\b('+Object.keys(NAMED).sort((a,b)=>b.length-a.length).map(n=>esc(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?: \\((\\d{4}–[\\d?]+)\\))?(?! (?:Street|Square|Junior))(?!\\w)','g');
+ return s.replace(NRE,(m,t,n,dt,at)=>{const k=whoIs(n,dt,s.slice(0,at),id,t);if(!k||seen.has(k))return m;seen.add(k);K.push(`<button class="lnk per" ${PI[k]?'data-p':'data-r'}="${esc(k)}">${m.replace(/^the /,'')}</button>`);return(/^the /.test(m)?'the ':'')+'\u0001'+(K.length-1)+'\u0002'})}
+function places(t,id,seen){let s=esc(t);const L=byStreet.map(x=>[x.n,'data-street="'+x.k+'"']).concat(REG.map((g,i)=>[g[0].split(',')[0],'data-reg="'+i+'"'])).sort((a,b)=>b[0].length-a[0].length),K=[];
+ if(id)s=people(s,id,K,seen);
+ L.forEach(([n,a])=>{const e=esc(n);s=s.replace(new RegExp('(^|[^\\w])('+e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w’])'),(m,b,w)=>{K.push(`<button class="lnk plc" ${a} title="See it on the map">${w}</button>`);return b+'\u0001'+(K.length-1)+'\u0002'})});
+ return s.replace(/\u0001(\d+)\u0002/g,(m,i)=>K[i])}
+function goStreet(k){show('map');hot(k);$('#mapView').scrollIntoView({block:'nearest'});const c=document.querySelector('.stc[data-k="'+k+'"]');$('.mjump [data-j=plan]').click();c.scrollIntoView({block:'center'});hot(k)}
+function goReg(i){show('map');$('#mapView').scrollIntoView({block:'nearest'});$('.mjump [data-j=region]').click();hotG(i)}
+function bindGo(el){el.querySelectorAll('[data-street]').forEach(b=>b.onclick=()=>goStreet(b.dataset.street));el.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>goReg(+b.dataset.reg));el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pick(b.dataset.p);if(cur==='all')centreOn(b.dataset.p)});el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{pickRel(b.dataset.r);if(cur==='all')centreOn(b.dataset.r)});}
+function bio(id){const b=MORE.bio[id];if(!b)return'';
+ return `<div class="bio">${(seen=>b.t.map(x=>`<p>${places(x,id,seen)}</p>`))(new Set([id])).join('')}<p class="src">Sources: ${offSrc(id)}${b.s.map(([n,u])=>u?`<a href="${esc(u)}"${/^http/.test(u)?' target="_blank" rel="noopener"':''}>${esc(n)}</a>`:esc(n)).join('; ')}. Voyage details from SlaveVoyages.</p></div>`;}
+// step through everyone who has something to read: family by family in A to Z order, as on the family tree buttons
+const STEPS=MORE.gene.b.slice().sort((a,b)=>(a[0]==='Single')-(b[0]==='Single')||a[1].localeCompare(b[1])).flatMap(b=>b[2].map(x=>x[0])),READ=STEPS.filter(k=>PI[k]||KIN[k]);
+function stepTo(d){let i=STEPS.indexOf(sel);if(i<0)return;do i=(i+d+STEPS.length)%STEPS.length;while(!READ.includes(STEPS[i]));const f=document.activeElement&&document.activeElement.dataset.st;
+ pick(STEPS[i]);if(cur==='all')centreOn(sel);const b=f&&$('#panel [data-st="'+f+'"]');if(b)b.focus({preventScroll:true});if(innerWidth<=900)$('#panel').scrollIntoView({block:'start'})}
+function stepper(){const n=READ.indexOf(sel)+1;$('#panel').insertAdjacentHTML('afterbegin',`<nav class="step" aria-label="Go through the profiles"><button data-st="-1">‹ Previous</button><span>${n?n+' of '+READ.length:''}</span><button data-st="1">Next ›</button></nav>`);
+ $('#panel').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>stepTo(+b.dataset.st))}
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!/^Arrow(Left|Right)$/.test(e.key))return;const a=document.activeElement;if(a&&a!==document.body&&!a.closest('#panel'))return;e.preventDefault();stepTo(e.key==='ArrowRight'?1:-1)});
+// a relative who is not a trader
+function pickRel(k){sel=k;const n=GN[k],btn=o=>PI[o]?`<button class="lnk" data-p="${o}">${esc(PI[o].label)}</button> <span class="src">slave trader</span>`:`<button class="lnk" data-r="${o}">${esc(GN[o].n)}</button> <span class="src">${esc(GN[o].l)}</span>`;
+ const row=(t,a)=>a.length?`<dt>${t}</dt>`+a.map(o=>`<dd>${btn(o)}</dd>`).join(''):'';
+ $('#panel').innerHTML=`<button class="go closep" onclick="welcome()">Close</button><div class="eyebrow"><i style="background:light-dark(#2f5f6b,#8fc3cd)"></i>${esc(KIN[k]?KIN[k].r:'Relative')}</div><h2>${esc(n.n)}</h2><div class="dates">${esc(n.l||'')}</div>${office(k)}${goBar(k)}${KIN[k]?`<div class="bio">${(seen=>KIN[k].t.map(x=>`<p>${places(x,k,seen)}</p>`))(new Set([k])).join('')}<p class="src">Sources: ${offSrc(k)}${KIN[k].s.map(([a,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)).join('; ')}.</p></div>`:''}<p class="src">Not one of the ${P.length} slave traders here, but part of their families.</p><dl class="rel">${row('Parents',PAR[k]||[])}${row('Married',(WED[k]||[]).map(x=>x[0]))}${row('Children',KID[k]||[])}</dl>`;$('#panel').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>full(sel));$('#panel').querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>solo(sel));
+ stepper();$('#panel').scrollTop=0;bindGo($('#panel'));$('#panel').querySelectorAll('[data-net]').forEach(b=>b.onclick=goNet);$('#panel').querySelectorAll('[data-voys]').forEach(b=>b.onclick=goVoys);highlight();}
+function pick(id){if(GN[id]&&!PI[id])return pickRel(id);sel=id;const p=PI[id];if(!p)return;
+ const r=rels(id), pt=partners(id), dead=lost(p.v);
+ const vs=p.v.map(v=>[v,VO[v]]).sort((a,b)=>a[1][1]-b[1][1]);
+ const ships=new Set(vs.map(x=>x[1][0])),who=/^Elizabeth /.test(p.n)?'she':'he';
+ let h=`<button class="go closep" onclick="welcome()">Close</button><div class="eyebrow"><i style="background:${fcol(p.fam)}"></i>${esc(p.fam)} family</div><h2>${esc(p.n)}</h2><div class="dates">${life(p)}</div>${office(id)}${goBar(id)}${bio(id)}`;
+ h+=`<div class="stat"><div><b>${p.v.length}</b>voyages</div><div><b>${p.y0??''}${p.y1&&p.y1!==p.y0?'–'+String(p.y1).slice(2):''}</b>years</div><div class="bl"><b>${fmt(p.emb)}</b>people embarked</div><div class="bl"><b>${fmt(dead)}</b>died at sea</div></div>`;
+ h+=`<div class="src">${p.src==='Register'?'Voyages as listed for this person in the Register of British Slave-Traders.':'Voyages matched by name and date in SlaveVoyages; not confirmed by the Register.'}${p.add?` ${p.add} more ${p.add===1?'is':'are'} credited because ${p.src==='Register'?who+' is named as an owner in SlaveVoyages':who+' is named as an owner there under the same or a similar name'}.`:''} Figures are estimates and include voyages shared with partners.</div>`;
+ h+='<dl class="rel">';
+ if(p.home)h+=`<dt>Lived</dt><dd><b><button class="lnk plc" data-street="${p.home.k}" title="See it on the map">${esc(p.home.st)}</button></b>${p.home.y?', '+p.home.y:''}${p.home.occ?', '+esc(p.home.occ):''} <span class="src">(${esc(p.home.src)})</span></dd>`;
+ else if(p.out)h+=`<dt>Lived</dt><dd>${places(p.out)}</dd>`;
+ if(p.also.length)h+='<dt>Also recorded at</dt>'+p.also.map(x=>`<dd>${places(x)}</dd>`).join('');
+ if(r.length){h+='<dt>Family who were slave traders</dt>'+r.map(([o,rel,via])=>`<dd>${esc(rel[0].toUpperCase()+rel.slice(1))}: <button class="lnk" data-p="${o}">${esc(PI[o].label)}</button>${via.length&&!/^(father|mother|son|daughter|husband|wife|brother|sister)$/.test(rel)?` <span class="src">through ${via.map(esc).join(' and ')}</span>`:''}</dd>`).join('');}
+ {const nt=a=>(a||[]).filter(k=>!PI[k]&&!/^Parents/.test(GN[k].n)),li=(t,a)=>a.map(k=>`<dd>${t}: <button class="lnk" data-r="${esc(k)}">${esc(GN[k].n)}</button> <span class="src">${esc(GN[k].l||'')}</span></dd>`).join('');
+  const o=li('Parent',nt(PAR[id]))+li('Married',nt((WED[id]||[]).map(x=>x[0])))+li('Child',nt(KID[id]));if(o)h+='<dt>Other close family</dt>'+o;}
+ if(pt.length){h+='<dt>Partners among the traders here</dt><dd>'+pt.slice(0,14).map(([o,n])=>`<button class="lnk" data-p="${o}">${esc(PI[o].label)}</button> (${n})`).join(', ')+(pt.length>14?`, and ${pt.length-14} more`:'')+'</dd>';}
+ else{const me=p.n.replace(/^Sir /,'').split(' (')[0].split(' ').pop(),co=[...new Set(p.v.flatMap(v=>String(VO[v][2]||'').split(';').map(s=>s.trim())).filter(s=>s&&!s.startsWith(me)))];h+=`<dt>Voyages together</dt><dd>No recorded voyage shared with any of the other traders here.${co.length?` Others named as owners on the same voyages: ${co.map(s=>esc(s.split(', ').reverse().join(' '))).join(', ')}.`:''}</dd>`;}
+ h+='</dl>';
+ h+=`<div class="vh"><h3>Voyages</h3><span>${p.v.length} voyage${p.v.length===1?'':'s'} in ${ships.size} ship${ships.size===1?'':'s'}. Each links to its record on SlaveVoyages.</span></div>`;
+ h+=vs.slice(0,60).map(([v,x])=>`<div class="voy"><div class="l1"><span class="yr">${x[1]}</span><b>${esc(x[0])}</b><span class="rt">${esc(x[6]||'Africa')} → ${esc(x[7]||'unknown')}</span><a class="id" href="${svURL(v)}" target="_blank" rel="noopener">#${v}</a></div><div class="nums">${x[4]?fmt(x[4])+' embarked':''}${x[5]?', '+fmt(x[5])+' landed':''}</div><div class="pt">${(ON[v]||[]).filter(o=>o!==id).map(o=>`<button class="lnk" data-p="${o}">${esc(PI[o].label)}</button>`).join(', ')}</div>${x[8]&&!/completed as intended/i.test(x[8])?`<div class="oc">${esc(x[8])}</div>`:''}</div>`).join('');
+ if(vs.length>60)h+=`<button class="go more" id="allv">Show all ${vs.length} voyages in the table</button>`;
+ if(p.reg)h+=`<p class="src" style="margin-top:14px">See also: <a href="https://britishslavetraders.org/individuals/?s=${encodeURIComponent((p.rn||p.n).replace(/^Sir /,''))}" target="_blank" rel="noopener">${esc(p.rn||p.n)} in the Register of British Slave-Traders</a>.</p>`;
+ $('#panel').innerHTML=h;stepper();$('#panel').scrollTop=0;bindGo($('#panel'));$('#panel').querySelectorAll('[data-net]').forEach(b=>b.onclick=goNet);$('#panel').querySelectorAll('[data-voys]').forEach(b=>b.onclick=goVoys);
+ $('#panel').querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>solo(id));
+ $('#panel').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>full(sel));$('#panel').querySelectorAll('[data-tree]').forEach(b=>b.onclick=()=>solo(sel));
+ const av=$('#allv');if(av)av.onclick=()=>{vFilter.ship='';vFilter.all=false;show('voy')};
+ highlight();history.replaceState(null,'',location.pathname+'#'+cur+'/'+id);}
+// ---------- search ----------
+(function(){const q=$('#q'),res=$('#results');
+ const ships=[...new Set(Object.values(VO).map(x=>x[0]))];
+ q.oninput=()=>{const s=q.value.trim().toLowerCase();if(s.length<2){res.classList.remove('on');return}
+  const ps=P.filter(p=>p.label.toLowerCase().includes(s)).slice(0,10).map(p=>`<button data-p="${p.id}">${esc(p.label)}<span class="k">${p.v.length} voyages</span></button>`);
+  Object.keys(GN).filter(k=>!PI[k]&&GN[k].n.toLowerCase().includes(s)).slice(0,6).forEach(k=>ps.push(`<button data-r="${esc(k)}">${esc(GN[k].n)}<span class="k">${esc(KIN[k]?KIN[k].r:'relative')}</span></button>`));
+  const ss=ships.filter(n=>n&&n.toLowerCase().includes(s)).slice(0,6).map(n=>`<button data-s="${esc(n)}">The ${esc(n)}<span class="k">ship</span></button>`);
+  res.innerHTML=ps.concat(ss).join('')||'<div class="none">No match</div>';res.classList.add('on');
+  res.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pick(b.dataset.p);if(cur==='all')centreOn(b.dataset.p);res.classList.remove('on');q.value=''});
+  res.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{pickRel(b.dataset.r);if(cur==='all')centreOn(b.dataset.r);res.classList.remove('on');q.value=''});
+  res.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{vFilter.ship=b.dataset.s;vFilter.p='';res.classList.remove('on');q.value='';show('voy')});};
+ document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))res.classList.remove('on')});})();
+// ---------- map ----------
+const ADDED=[['Paradise St',[[-2.9862,53.4055],[-2.9864,53.4040],[-2.9866,53.4026]]],['Hanover St',[[-2.9808,53.4046],[-2.98345,53.4031],[-2.9859,53.4019]]],['Duke St',[[-2.9861,53.4024],[-2.9810,53.4016],[-2.9767,53.4001]]],['Park Lane',[[-2.9862,53.4014],[-2.9849,53.4002],[-2.9838,53.3990]]],['Pool Lane',[[-2.9912,53.4050],[-2.9896,53.4043],[-2.9890,53.4031]]],['Redcross St',[[-2.9898,53.4043],[-2.9932,53.4036]]],['St Anne St',[[-2.9800,53.4093],[-2.9793,53.4107]]],['Brunswick St',[[-2.9914,53.4060],[-2.9952,53.4050]]],['Fenwick St',[[-2.9925,53.4071],[-2.9927,53.4058]]],['Lancelots Hey',[[-2.9949,53.4079],[-2.9952,53.4093]]]];
+const SQ={queen:1,clayton:1};
+let byStreet;
+(function(){const o={};P.filter(p=>p.home).forEach(p=>(o[p.home.k]=o[p.home.k]||[]).push(p));
+ byStreet=Object.entries(o).map(([k,ps])=>({k,n:DATA.streets[k][0],at:DATA.streets[k][1],ps:ps.sort((a,b)=>String(a.home.y).replace(/\D/g,'')-String(b.home.y).replace(/\D/g,'')||a.n.localeCompare(b.n))}));
+ const hgt=s=>46+s.ps.length*22+(s.k==='school'?52:0),L=byStreet.slice().sort((a,b)=>a.at[0]-b.at[0]),tot=d3.sum(L,hgt);let run=0;
+ L.forEach(s=>{s.side=run+hgt(s)/2<tot/2?'L':'R';run+=hgt(s)});
+ byStreet=['L','R'].flatMap(c=>L.filter(s=>s.side===c).sort((a,b)=>b.at[1]-a.at[1]));
+ byStreet.forEach((s,i)=>s.num=i+1);
+ const card=s=>`<div class="stc" data-k="${s.k}"><h3><i>${s.num}</i>${esc(s.n)}${s.k==='anne'?' <small>(further north)</small>':''}</h3>${s.k==='school'?'<p class="cn">No known address. Placed at the Blue Coat School, which he helped to found.</p>':''}${s.ps.map(p=>`<button data-p="${p.id}"><span>${esc(p.n)}${p.label!==p.n?` <small>(${life(p)})</small>`:''}</span><small>${p.home.y}</small></button>`).join('')}</div>`;
+ $('#colL').innerHTML=byStreet.filter(s=>s.side==='L').map(card).join('');$('#colR').innerHTML=byStreet.filter(s=>s.side==='R').map(card).join('');bindGo($('#plan'));
+ const none=P.filter(p=>!p.home&&!p.out).sort((a,b)=>a.fam.localeCompare(b.fam)||(a.b||0)-(b.b||0));
+ $('#offmap').innerHTML='<h3>No known address</h3><p class="rp">No street or house has been found yet for these '+none.length+' traders. Where there is a clue, it is given.</p><ul>'+none.map(p=>`<li><button class="lnk" data-p="${p.id}">${esc(p.label)}</button>${MORE.clue[p.id]?`: <span>${esc(MORE.clue[p.id])}</span>`:''}</li>`).join('')+'</ul><p>Each trader is shown once, at the main address found, with the year it was recorded. Other addresses are in the profile. Streets on the town plan follow the plan of 1725 with later streets added, so positions are approximate. Positions on the wider map are approximate too. Coastline: contains National Statistics and Ordnance Survey data © Crown copyright and database right.</p>';
+ bindGo($('#offmap'));})();
+function hot(k){document.querySelectorAll('.stc,.mk,.lead').forEach(e=>e.classList.toggle('hot',!!k&&e.dataset.k===k))}
+function drawMap(){
+ const plan=$('#plan'),svg=d3.select('#mapSvg');svg.selectAll('*').remove();
+ const r=svg.node().getBoundingClientRect(),w=r.width,h=r.height;if(!w)return;
+ const wide=getComputedStyle($('#colL')).position==='relative'&&getComputedStyle(plan).flexDirection==='row',m=wide?262:18;
+ const pr=d3.geoMercator().fitExtent([[m,34],[w-m,h-24]],{type:'MultiPoint',coordinates:[[-2.9966,53.3990],[-2.9767,53.4106]]});
+ const X=d=>pr(d)[0],Y=d=>pr(d)[1],lp=d3.line().curve(d3.curveCatmullRom.alpha(.5)).x(X).y(Y),ls=d3.line().x(X).y(Y),g=svg.append('g');
+ g.append('path').attr('d',ls([[-3.06,53.43],...TOWN.river1725,[-2.984,53.394],[-3.06,53.39]])+'Z').attr('fill','light-dark(#cfdcdc,#1a2c38)').attr('stroke','var(--landedge)').attr('stroke-width',1.4);
+ g.append('path').attr('d',ls(TOWN.dock)+'Z').attr('fill','light-dark(#cfdcdc,#1a2c38)').attr('stroke','var(--ink)').attr('stroke-width',1.2);
+ const roads=TOWN.streets.filter(x=>x[0]!=='Hanover St').concat(ADDED);
+ roads.forEach(([n,p])=>g.append('path').attr('d',lp(p)).attr('fill','none').attr('stroke','var(--landedge)').attr('stroke-width',10).attr('stroke-linecap','round').attr('opacity',.55));
+ roads.forEach(([n,p])=>g.append('path').attr('d',lp(p)).attr('fill','none').attr('stroke','var(--paper)').attr('stroke-width',8).attr('stroke-linecap','round'));
+ byStreet.filter(s=>SQ[s.k]).forEach(s=>g.append('rect').attr('x',X(s.at)-15).attr('y',Y(s.at)-13).attr('width',30).attr('height',26).attr('fill','var(--paper)').attr('stroke','var(--landedge)'));
+ const used=new Set(byStreet.map(s=>s.n.replace(/ Street$/,' St')));
+ if(wide)roads.filter(([n])=>!used.has(n)).forEach(([n,p])=>{const a=pr(p[0]),b=pr(p[p.length-1]);let an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(an>90)an-=180;if(an<-90)an+=180;
+  const c=pr(p[Math.floor(p.length/2)]),q=p.length>2?c:[(a[0]+b[0])/2,(a[1]+b[1])/2];g.append('text').attr('transform',`translate(${q}) rotate(${an})`).attr('y',-8).attr('text-anchor','middle').attr('font-size',12.5).attr('class','plabel').text(n)});
+ g.append('text').attr('transform',`translate(${X([-2.9942,53.4014])},${Y([-2.9942,53.4014])}) rotate(38)`).attr('text-anchor','middle').attr('font-size',wide?18:14).attr('class','ocean').text('THE MERSEY');
+ g.append('text').attr('x',X([-2.98905,53.40165])).attr('y',Y([-2.98905,53.40165])+4).attr('text-anchor','middle').attr('font-size',12).attr('class','ocean').style('letter-spacing','.02em').text('Old Dock');
+ if(wide){const b=svg.node().getBoundingClientRect();byStreet.forEach(s=>{const c=document.querySelector(`.stc[data-k="${s.k}"]`).getBoundingClientRect(),x=s.side==='L'?c.right-b.left:c.left-b.left,y=c.top-b.top+17;
+  g.append('path').attr('class','lead').attr('data-k',s.k).attr('d',`M${x},${y}H${x+(s.side==='L'?12:-12)}L${X(s.at)},${Y(s.at)}`)})}
+ const mk=g.append('g').selectAll('g').data(byStreet).join('g').attr('class','mk').attr('data-k',s=>s.k).attr('transform',s=>`translate(${pr(s.at)})`)
+  .on('mouseenter',(e,s)=>hot(s.k)).on('mouseleave',()=>highlight()).on('click',(e,s)=>{if(s.ps.length===1)pick(s.ps[0].id);hot(s.k);if(!wide)document.querySelector(`.stc[data-k="${s.k}"]`).scrollIntoView({block:'center',behavior:'smooth'})});
+ mk.classed('noad',s=>s.k==='school');mk.append('circle').attr('r',11.5);mk.append('text').attr('y',4.5).text(s=>s.num);mk.append('title').text(s=>s.n+': '+s.ps.map(p=>p.n).join(', '));
+ document.querySelectorAll('.stc').forEach(c=>{c.onmouseenter=()=>hot(c.dataset.k);c.onmouseleave=()=>highlight()});
+ drawRegion();highlight();}
+// ---------- beyond the town ----------
+const REG=MORE.region.slice().sort((a,b)=>b[1][1]-a[1][1]),LET='ABCDEFGHIJKLMN';
+$('#rcards').innerHTML=REG.map((g,i)=>`<div class="stc" data-g="${i}"><h3><i>${LET[i]}</i>${esc(g[0])}</h3>${g[2]?`<p class="cn">${esc(g[2])}</p>`:''}${g[3].map(([p,t,al])=>`<button data-p="${p}"><span${al?' class="al"':''}>${esc(PI[p].label).replace(/(\(\d[^)]*\))/,'<span class="nb">$1</span>')}</span><small>${esc(t)}</small></button>`).join('')}</div>`).join('');bindGo($('#rcards'));
+function hotG(i){document.querySelectorAll('#rcards .stc,.rk').forEach(e=>e.classList.toggle('hot',i!=null&&+e.dataset.g===i))}
+function drawRegion(){const sv=d3.select('#regSvg');sv.selectAll('*').remove();const b=sv.node().getBoundingClientRect(),w=b.width,h=b.height;if(!w)return;
+ const pr=d3.geoMercator().fitExtent([[22,26],[w-26,h-26]],{type:'MultiPoint',coordinates:[[-3.12,53.095],[-2.47,53.495]]}),ln=d3.line().x(d=>pr(d)[0]).y(d=>pr(d)[1]);
+ sv.append('g').selectAll('path').data(MORE.land).join('path').attr('d',d=>ln(d)+'Z').attr('fill','var(--land)').attr('stroke','var(--landedge)').attr('stroke-width',1.1).attr('stroke-linejoin','round');
+ const T=(t,at,c,f,an)=>sv.append('text').attr('x',pr(at)[0]).attr('y',pr(at)[1]).attr('text-anchor',an||'middle').attr('class',c).attr('font-size',f).text(t);
+ T('Wirral',[-3.055,53.335],'plabel',14);T('Cheshire',[-2.66,53.25],'plabel',14);T('Lancashire',[-2.60,53.478],'plabel',14);T('Chester',[-2.891,53.183],'plabel',12.5);T('Warrington',[-2.595,53.378],'plabel',12.5);T('Prescot',[-2.80,53.437],'plabel',12.5);
+ const c=[[-2.9966,53.4125],[-2.9966,53.3985],[-2.972,53.3985],[-2.972,53.4125]].map(pr);sv.append('path').attr('d','M'+c.join('L')+'Z').attr('fill','var(--paper)').attr('stroke','var(--ink)').attr('stroke-width',1.3);
+ const lp=pr([-2.998,53.405]);sv.append('path').attr('d',`M${lp}l-34,-34`).attr('stroke','var(--ink)').attr('stroke-width',1).attr('fill','none');['Liverpool','(town plan)'].forEach((t,i)=>sv.append('text').attr('x',lp[0]-37).attr('y',lp[1]-46+i*16).attr('text-anchor','end').attr('class','rtown').text(t));
+ const pts=REG.map((g,i)=>{const q=pr(g[1]);return{i,g,x:q[0],y:q[1],ox:q[0],oy:q[1]}}),fs=d3.forceSimulation(pts).force('x',d3.forceX(d=>d.ox).strength(.4)).force('y',d3.forceY(d=>d.oy).strength(.4)).force('c',d3.forceCollide(13)).stop();for(let i=0;i<120;i++)fs.tick();
+ const k=sv.append('g').selectAll('g').data(pts).join('g').attr('class','mk rk').attr('data-g',d=>d.i).attr('transform',d=>`translate(${d.x},${d.y})`).on('mouseenter',(e,d)=>hotG(d.i)).on('mouseleave',()=>highlight()).on('click',(e,d)=>pick(d.g[3][0][0]));
+ k.append('circle').attr('r',11.5);k.append('text').attr('y',4.5).text(d=>LET[d.i]);k.append('title').text(d=>d.g[0]+': '+d.g[3].map(x=>PI[x[0]].label).join(', '));
+ document.querySelectorAll('#rcards .stc').forEach(c=>{c.onmouseenter=()=>hotG(+c.dataset.g);c.onmouseleave=()=>highlight()});}
+document.querySelectorAll('.mjump button').forEach(b=>b.onclick=()=>{const t={plan:'#plan',region:'#region',noaddr:'#offmap'}[b.dataset.j];$(t).scrollIntoView({block:'nearest',behavior:'auto'});const v=$('#mapView');if(v.scrollHeight>v.clientHeight+4)v.scrollTop=$(t).offsetTop-$('.mjump').offsetHeight;else $(t).scrollIntoView({block:'start'})});
+$('#mapView').addEventListener('scroll',()=>{const v=$('#mapView'),y=v.scrollTop+v.clientHeight*.45,c=y>$('#offmap').offsetTop||v.scrollTop+v.clientHeight>v.scrollHeight-6?'noaddr':y>$('#region').offsetTop?'region':'plan';document.querySelectorAll('.mjump button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===c))});
+// ---------- family trees ----------
+// ---------- the joined-up family ----------
+const PAR=Object.fromEntries(MORE.gene.p),KID={},WED={},ekey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+MORE.gene.p.forEach(([c,ps])=>ps.forEach(p=>(KID[p]=KID[p]||[]).push(c)));
+MORE.gene.m.forEach(([a,b,y])=>{(WED[a]=WED[a]||[]).push([b,y]);(WED[b]=WED[b]||[]).push([a,y])});
+// network: keep the relatives who have a story or are needed to join traders
+const NETE=[],NETREL=[],NADJ={};
+(function(){const keep=new Set(Object.keys(GN));let go=true;const nb=k=>[...new Set([...(PAR[k]||[]),...(KID[k]||[]),...(WED[k]||[]).map(x=>x[0])])].filter(x=>keep.has(x));
+ while(go){go=false;for(const k of [...keep]){if(PI[k]||KIN[k])continue;const n=nb(k),kids=(KID[k]||[]).filter(x=>keep.has(x));
+  if(n.length<2||(!(PAR[k]||[]).some(x=>keep.has(x))&&(WED[k]||[]).filter(x=>keep.has(x[0])).length===1&&kids.every(c=>PAR[c].some(p=>p!==k&&keep.has(p))))){keep.delete(k);go=true}}}
+ keep.forEach(k=>{if(!PI[k])NETREL.push(k);NADJ[k]=[]});
+ MORE.gene.p.forEach(([c,ps])=>ps.forEach(p=>{if(keep.has(c)&&keep.has(p))NETE.push([p,c,'c'])}));MORE.gene.m.forEach(([a,b])=>{if(keep.has(a)&&keep.has(b))NETE.push([a,b,'m'])});
+ NETE.forEach(([a,b])=>{NADJ[a].push(b);NADJ[b].push(a)});})();
+// the chain of relatives from one person to every member of their family in the register
+function famPaths(id,adj=NADJ){const nb=new Set(id?[id]:[]),ed=new Set();if(!id||!adj[id])return{nb,ed};const pr={[id]:null},q=[id];for(const x of q)for(const y of adj[x])if(!(y in pr)){pr[y]=x;q.push(y)}
+ const go=PI[id]?rels(id).map(r=>r[0]).concat(adj[id]):adj[id];
+ go.forEach(t=>{let x=t;if(!(t in pr))return;while(x!==id){nb.add(x);ed.add(ekey(x,pr[x]));x=pr[x]}});
+ // widen the circle: two steps for a trader; for a relative three steps, and further if that finds fewer than three traders
+ const d={[id]:0};q.forEach(x=>{if(pr[x]!==null)d[x]=d[pr[x]]+1});let m=PI[id]?2:3;while(!PI[id]&&m<6&&q.filter(x=>d[x]<=m&&PI[x]).length<3)m++;
+ q.forEach(x=>{if(d[x]<=m)nb.add(x)});nb.forEach(x=>adj[x].forEach(y=>{if(nb.has(y))ed.add(ekey(x,y))}));return{nb,ed};}
+// ---------- master tree ----------
+const FADJ={};Object.keys(GN).forEach(k=>FADJ[k]=[]);MORE.gene.p.forEach(([c,ps])=>ps.forEach(p=>{FADJ[c].push(p);FADJ[p].push(c)}));MORE.gene.m.forEach(([a,b])=>{FADJ[a].push(b);FADJ[b].push(a)});
+const MS={y0:1576,k:10.5,w:158,g:18,top:70},HOME={},CARDOF={},KIDS={},MX={};let MZ=.9,mDone=false,MW=0,MH=0,mFam=null,mOnly=false,OX=0,OY=0,BW=0,BH=0;
+const mel={},mht={},MB={};const famName=i=>{const b=MORE.gene.b[i];return(['NWright','Single'].includes(b[0])?'':'The ')+b[1]};
+$('#achips').innerHTML=MORE.gene.b.map((b,i)=>[b[1].replace('No family link found yet','Not linked'),i,b[0]==='Single']).sort((a,b)=>a[2]-b[2]||a[0].localeCompare(b[0])).map(([t,i])=>`<button data-b="${i}">${esc(t)}</button>`).join('');
+// one card for each person born into a family (or who heads it); husbands and wives share the card
+(function(){MORE.gene.b.forEach((b,i)=>b[2].forEach(([k],j)=>{HOME[k]=i;if(PAR[k]||j===0||b[0]==='Single')CARDOF[k]={k,b:i,rows:[]}}));
+ Object.values(CARDOF).forEach(c=>{const add=(o,y)=>{if(o!==c.k&&!c.rows.some(r=>r[0]===o))c.rows.push([o,y])};
+  (WED[c.k]||[]).slice().sort((a,b)=>(a[1]||GN[a[0]].b+22)-(b[1]||GN[b[0]].b+22)).forEach(([o,y])=>{add(o,y);if(!CARDOF[o])(WED[o]||[]).forEach(([q,z])=>{if(!CARDOF[q])add(q,z)})})});
+ MORE.gene.p.forEach(([c,ps])=>{const own=ps.filter(p=>CARDOF[p]),h=own.find(p=>HOME[p]===HOME[c])||own[0]||Object.values(CARDOF).find(x=>x.rows.some(r=>ps.includes(r[0]))).k;CARDOF[c].up=h;(KIDS[h]=KIDS[h]||[]).push(c)});
+ Object.values(KIDS).forEach(a=>a.sort((x,y)=>GN[x].b-GN[y].b))})();
+const cardFor=k=>CARDOF[k]?k:(Object.values(CARDOF).find(c=>c.rows.some(r=>r[0]===k))||{}).k;
+// order the families so that those joined by marriage stand close together
+const JOIN=MORE.gene.m.filter(([a,b])=>CARDOF[a]&&CARDOF[b]);
+const kc=k=>PI[k]?'t':KIN[k]?'k':'';
+function buildAll(){mDone=true;const box=$('#mcards'),el=mel,ht=mht;
+ const btn=(k,lead,z)=>`<button class="${kc(k)}" data-k="${esc(k)}"><b>${lead}${esc((PI[k]||GN[k]).n)}</b><small>${esc(PI[k]?life(PI[k]):GN[k].l||'')}${PI[k]?' · '+PI[k].v.length+(PI[k].v.length===1?' voyage':' voyages'):''}</small>${KIN[k]?`<small class="ro">${esc(KIN[k].r)}</small>`:''}${z?`<small class="ro">${esc(z)}</small>`:''}</button>`,
+ mum=k=>{const u=CARDOF[k].up;if(!u)return'';const w=(PAR[k]||[]).find(q=>q!==u);return w&&CARDOF[u].rows.length>1&&(WED[u]||[]).length>1?'by '+GN[w].n:''};
+ box.innerHTML=Object.values(CARDOF).map(c=>`<div class="mc${GN[c.k].e?' est':''}" data-c="${esc(c.k)}">${btn(c.k,'',mum(c.k))}${c.rows.map(([o,y])=>btn(o,`m. ${y||''} `)).join('')}</div>`).join('');
+ box.querySelectorAll('.mc').forEach(e=>{el[e.dataset.c]=e});Object.keys(el).forEach(k=>ht[k]=el[k].offsetHeight);
+ const step=MS.w+MS.g,wid={},w=k=>wid[k]=Math.max(1,(KIDS[k]||[]).reduce((s,c)=>s+w(c),0));
+ const roots=MORE.gene.b.map((b,i)=>b[2].map(x=>x[0]).filter(k=>CARDOF[k]&&!CARDOF[k].up)),rel={};
+ const put=(k,x)=>{const ks=KIDS[k]||[];let u=x;ks.forEach(c=>{put(c,u);u+=wid[c]});rel[k]=ks.length?(rel[ks[0]]+rel[ks[ks.length-1]])/2:x};
+ const bw=roots.map(r=>{let u=0;r.forEach(k=>{w(k);put(k,u);u+=wid[k]});return u});
+ const n=roots.length-1,last=n,cost=o=>{const at={};let u=0;o.forEach(i=>{at[i]=u;u+=bw[i]+.35});return JOIN.reduce((s,[a,b])=>s+Math.abs(at[HOME[a]]+rel[a]-at[HOME[b]]-rel[b]),0)};
+ let o=d3.range(n),best=cost(o),go=true;while(go){go=false;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){const t=o.slice();t.splice(j,0,t.splice(i,1)[0]);const c=cost(t);if(c<best-1e-6){best=c;o=t;go=true}}}
+ o.push(last);let x=66;
+ o.forEach(i=>{const x0=x,W=bw[i]*step-MS.g,all=MORE.gene.b[i][2].map(a=>a[0]).filter(k=>CARDOF[k]);all.forEach(k=>MX[k]={x:x0+rel[k]*step,h:ht[k]});
+  const rx=roots[i].length>1?x0+W/2:MX[roots[i][0]].x+MS.w/2,nw=famName(i).length*6.5;MB[i]={x:x0-14,w:W+28,all,rx,hx:nw*2>W?x0+W/2:Math.max(x0+nw,Math.min(rx,x0+W-nw))};x=x0+W+46});
+ MW=x+20;box.insertAdjacentHTML('beforeend',Object.keys(MB).map(i=>`<div class="mfam" data-h="${i}" style="left:${MB[i].hx}px">${esc(famName(i))}</div>`).join(''));
+ Object.keys(el).forEach(k=>el[k].style.left=MX[k].x+'px');
+ // moving around
+ const sc=$('#ascroll');let g=null,moved=false;sc.addEventListener('scroll',axis);
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){g=[e.clientX,e.clientY,sc.scrollLeft,sc.scrollTop];moved=false}});
+ window.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g[0],dy=e.clientY-g[1];if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;sc.classList.add('drag');sc.scrollLeft=g[2]-dx;sc.scrollTop=g[3]-dy});
+ window.addEventListener('pointerup',()=>{g=null;sc.classList.remove('drag')});
+ sc.addEventListener('click',e=>{if(moved){moved=false;return}const b=e.target.closest('[data-k]');if(b){pick(b.dataset.k);const f=HOME[b.closest('.mc').dataset.c];if(!mOnly&&f!==mFam){mFam=f;famBar()}}});
+ sc.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();mzoom(Math.exp(-e.deltaY/300),e.offsetX,e.offsetY,e)}},{passive:false});
+ document.querySelectorAll('[data-mz]').forEach(b=>b.onclick=()=>mzoom(+b.dataset.mz));
+ $('#mwide').onclick=()=>{const on=document.querySelector('main').classList.toggle('wide');$('#mwide').setAttribute('aria-pressed',on)};
+ $('#achips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;if(mOnly)return setView(true,i);mFam=i;famBar();sc.scrollTo({left:MB[i].rx*MZ-sc.clientWidth/2-20,top:(MB[i].top-60)*MZ,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ $('#msolo').onclick=()=>setView(!mOnly,mFam)}
+// heights and lines for a given year scale; one family alone when only is set
+function place(){const Y=v=>MS.top+(v-MS.y0)*MS.k,on=i=>!mOnly||+i===+mFam,vis=k=>on(HOME[k]),el=mel;
+ Object.keys(MX).forEach(k=>{MX[k].y=Y(GN[k].b);el[k].style.top=MX[k].y+'px';el[k].classList.toggle('off',!vis(k))});
+ Object.keys(MB).forEach(i=>{MB[i].top=d3.min(MB[i].all,k=>MX[k].y);MB[i].bot=d3.max(MB[i].all,k=>MX[k].y+MX[k].h)});
+ document.querySelectorAll('.mfam').forEach(e=>{e.style.top=MB[e.dataset.h].top-40+'px';e.classList.toggle('off',!on(e.dataset.h))});
+ MH=d3.max(Object.values(MB),b=>b.bot)+40;const sv=d3.select('#mlines');sv.selectAll('*').remove();sv.attr('width',MW).attr('height',MH);
+ if(!mOnly)sv.append('g').selectAll('rect').data(Object.values(MB)).join('rect').attr('class','mband').attr('x',d=>d.x).attr('width',d=>d.w).attr('y',4).attr('height',MH-8).attr('rx',10);
+ sv.append('g').selectAll('line').data(d3.range(1580,1801,10)).join('line').attr('class',v=>'mgrid'+(v%50?'':' c')).attr('x1',0).attr('x2',MW).attr('y1',Y).attr('y2',Y);
+ // marriages between families: from the card of one to the card of the other
+ sv.append('g').selectAll('path').data(JOIN.filter(([a,b])=>vis(a)&&vis(b)).map(([a,b,y])=>({k:[ekey(a,b)],a,b,y}))).join('path').attr('class','mwed').attr('d',d=>{let A=MX[d.a],B=MX[d.b];if(A.x>B.x)[A,B]=[B,A];
+   const ro=(P,o)=>{const e=[...el[P].querySelectorAll('button')].find(e=>e.dataset.k===o);return MX[P].y+e.offsetTop+e.offsetHeight/2},l=MX[d.a].x<=MX[d.b].x?[d.a,d.b]:[d.b,d.a],y1=ro(l[0],l[1]),y2=ro(l[1],l[0]),x1=A.x+MS.w,x2=B.x,m=Math.min(60,(x2-x1)/2);
+   return `M${x1},${y1}C${x1+m},${y1} ${x1+m},${(y1+y2)/2} ${(x1+x2)/2},${(y1+y2)/2}S${x2-m},${y2} ${x2},${y2}`}).append('title').text(d=>`${GN[d.a].n} and ${GN[d.b].n}${d.y?', married '+d.y:''}`);
+ // parent and child
+ const gp=sv.append('g');Object.entries(KIDS).filter(([p])=>vis(p)).forEach(([p,ks])=>{const P=MX[p],px=P.x+MS.w/2,pb=P.y+P.h,first=d3.min(ks,c=>MX[c].y),by=Math.max(pb+8,first-22);
+  ks.forEach(c=>{const C=MX[c],cx=C.x+MS.w/2;gp.append('path').datum({k:(PAR[c]||[]).map(q=>ekey(q,c))}).attr('class','mpar').attr('d',`M${px},${pb}V${by}H${cx}V${C.y}`)})});
+ $('#myears').innerHTML=d3.range(1580,1801,10).map(v=>`<span data-y="${Y(v)}"${v%50?'':' class="c"'}>${v}</span>`).join('')}
+function setView(only,i,k){if(!mDone)buildAll();const sc=$('#ascroll'),was=mOnly;mOnly=only;mFam=+(i??mFam);
+ if(only){const b=MB[mFam];MS.k=Math.max(3.4,Math.min(10.5,d3.max(b.all.filter(c=>CARDOF[c].up),c=>(MX[CARDOF[c].up].h+36)/Math.max(1,GN[c].b-GN[CARDOF[c].up].b))||3.4));
+  place();BW=b.w+20;BH=b.bot-b.top+90;const W=sc.clientWidth-66,H=sc.clientHeight-56;MZ=Math.max(.62,Math.min(1.15,W/BW,H/BH));
+  const ex=Math.max(0,(W/MZ-BW)/2);OX=b.x-10-ex-52/MZ;OY=b.top-54-46/MZ;BW+=ex*2+60/MZ;BH+=50/MZ;msize();const f=sel&&HOME[sel]===mFam?MX[cardFor(sel)]:null;sc.scrollTop=0;sc.scrollLeft=((f?f.x+79:b.rx)-OX)*MZ-sc.clientWidth/2}
+ else{MS.k=10.5;place();OX=OY=0;BW=MW;BH=MH;if(was||!mSeen)MZ=.9;msize();if(k)centreOn(k,1);else{sc.scrollLeft=MB[mFam].rx*MZ-sc.clientWidth/2-20;sc.scrollTop=(MB[mFam].top-60)*MZ}}
+ mSeen=true;famBar();litAll();axis()}
+function famBar(){const s=$('#msolo'),n=MORE.gene.b[mFam][0]==='Single'?'those not linked':famName(mFam).replace(/^The/,'the');s.setAttribute('aria-pressed',mOnly);s.textContent=mOnly?'Show every family':'Show only '+n;
+ $('#achips').querySelectorAll('button').forEach(b=>{const on=+b.dataset.b===mFam;b.setAttribute('aria-pressed',on);if(on){const c=$('#achips');if(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth)c.scrollLeft=b.offsetLeft-60}})}
+const office=k=>MORE.office[k]?`<div class="office">${MORE.office[k].map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:'',
+ offSrc=k=>(MORE.office[k]||[]).some(t=>/^Mayor of Liverpool/.test(t))?'<a href="https://liverpoolcityhalls.co.uk/civic-honours/" target="_blank" rel="noopener">Liverpool City Halls, list of Mayors</a>; ':'';
+const PAGE={"NB0": "nathaniel-bassnett-1626", "William Bassnett|1672–1731": "william-bassnett", "382571547920": "nathaniel-bassnett-1702", "Elizabeth Bassnett|1747–1822": "elizabeth-bassnett", "Ann Percival|1768–1811": "ann-percival", "CB": "rev-christopher-bassnett", "FB2": "frances-bassnett", "Ann Bassnett|1723–1779": "ann-bassnett", "382559137012": "bryan-blundell-1674", "Elizabeth Livesley|1693–1725": "elizabeth-livesley", "Hannah Blundell|1697–1731": "hannah-blundell", "382561372946": "william-blundell", "382561372958": "elizabeth-crosbie", "382561372948": "bryan-blundell-1720", "382561372960": "richard-blundell", "382561372947": "jonathan-blundell", "382595963757": "john-brooks-1682", "382595964284": "joseph-brooks-1706", "Elizabeth Brooks|1709–1778": "elizabeth-brooks", "382610141931": "john-ashton", "Anna (Hannah) Ashton|1747–1785": "anna-hannah-ashton", "382595963722": "jonathan-brooks", "382563950105": "joseph-brooks-1746", "382595964280": "john-brooks-1716", "382592004525": "william-clayton", "Elizabeth Leigh|1670–1745": "elizabeth-leigh", "Eleanor Clayton|born 1694": "eleanor-clayton", "Margaret Houghton|1717–1786": "margaret-houghton", "Anne Clayton|1697–1767": "anne-clayton", "Jane Parker|1723–1797": "jane-parker", "Margaret Clayton|1698–1769": "margaret-clayton", "382628245135": "thomas-case", "Jemima Clayton|1705–1733": "jemima-clayton", "TC": "rev-thomas-cleveland", "JCP": "john-cleveland-1613", "JOC": "joseph-cleveland", "RC": "richard-cleveland", "382779707447": "john-cleveland-1661", "382779708134": "william-cleveland", "382563949399": "edward-cropper", "ACN": "arabella-cropper", "RN": "robert-nicholson", "382563949610": "thomas-cropper", "ANC": "anna-cropper", "Frances Arabella Cropper|born 1741": "frances-arabella-cropper", "382583826440": "william-crosbie", "382583490545": "james-crosbie", "382583826439": "john-crosbie", "Rev. Ellis Cunliffe|1650–1714": "rev-ellis-cunliffe", "382592820654": "sir-foster-cunliffe", "Margaret Carter|1687–1759": "margaret-carter", "382835150180": "sir-ellis-cunliffe", "382592821189": "sir-robert-cunliffe", "Mary Wright|1721–1791": "mary-wright", "Anne Cunliffe|1684–1741": "anne-cunliffe", "Mary Cunliffe|1690–1730": "mary-cunliffe", "SD": "susanna-danvers", "DD": "daniel-danvers", "MS": "margaret-sorocold", "382834975548": "john-earle", "Mary Finch|1684–1751": "mary-finch", "382834976148": "ralph-earle", "Dorothy Aldersey|1714–1784": "dorothy-aldersey", "382834976178": "thomas-earle-1719", "Mary Morts|1734–1785": "mary-morts", "Mary Earle|1761–1831": "mary-earle", "382834976189": "william-earle-1721", "Ann Hosken|1725–1785": "ann-hosken", "382834979288": "thomas-earle-1754", "382834979289": "william-earle-1760", "382835120497": "richard-gildart", "382835121149": "johnson-gildart", "382835121150": "james-gildart-1711", "382835121481": "james-gildart-1750", "382835121154": "george-gildart", "Anne Gildart|1721–1800": "anne-gildart", "382835121485": "thomas-gildart", "Benjamin Heywood|1687–1725": "benjamin-heywood-1687", "Anne Graham|1685–1747": "anne-graham", "382835148520": "arthur-heywood", "382595958672": "benjamin-heywood-1723", "382595958680": "benjamin-arthur-heywood", "382571548382": "nathaniel-heywood", "TJ": "sir-thomas-johnson", "Ann Johnson|1690–1742": "ann-johnson", "382750526771": "samuel-ogden", "382835120456": "edmund-ogden", "Sarah Ogden|died 1750": "sarah-ogden", "Phoebe Ogden|1726–1810": "phoebe-ogden", "PP": "john-pemberton-1632", "SP": "sarah-pemberton", "JSR": "rev-john-shaw", "382595072269": "john-pemberton-1666", "Samuel Pole|1651–1731": "samuel-pole", "Anne Mundy|1660–1732": "anne-mundy", "382592822133": "charles-pole-1695", "382624026099": "william-pole-1699", "382712807111": "charles-pole-1735", "382712807114": "william-pole-1737", "Anna Maria Pole|1738–1821": "anna-maria-pole", "CRo": "charles-roe", "382559002673": "william-roe", "RS": "rev-samuel-shaw", "Samuel Shaw|1692–1718": "samuel-shaw-1692", "382558995556": "samuel-shaw-1718", "382560163393": "christopher-shaw", "382419384605": "john-shaw", "Hannah Shaw|1753–1817": "hannah-shaw", "TS": "thomas-steers", "382835126355": "spencer-steers", "382574226005": "thomas-tarleton-1690", "Bridget Houghton|1689–1773": "bridget-houghton", "382595404003": "john-tarleton-1719", "382595404086": "thomas-tarleton-1753", "382595404085": "john-tarleton-1755", "Isabella Collingwood|1768–1838": "isabella-collingwood", "382595404084": "clayton-tarleton", "BT": "banastre-tarleton", "382562430079": "henry-townsend", "Eleanor Tyrer|1681–1702": "eleanor-tyrer", "382597902828": "george-tyrer", "382594577408": "william-naylor-wright", "EW": "edward-williamson", "Samuela Williamson|1672–1704": "samuela-williamson", "RW": "ralph-williamson", "JW": "rev-john-williamson", "Frances Williamson|1750–1787": "frances-williamson", "Captain John Wright|1684–1717": "captain-john-wright", "Phillipa Elworthy|1686–1757": "phillipa-elworthy", "382788625038": "owen-pritchard", "382605067617": "fortunatus-wright", "Martha Paynter|1712–1737": "martha-paynter", "Mary Bulkeley|born 1712": "mary-bulkeley", "Philadelphia Wright|1732–1809": "philadelphia-wright", "Susannah Prideaux Evelyn|1757–1814": "susannah-prideaux-evelyn", "382612484933": "david-wright", "382693584252": "john-elworthy-fortunatus-wright", "382835157147": "william-bulkeley"};
+// the same row of buttons at the top of every profile
+function goBar(k){const p=PI[k],b=(a,t,l)=>`<button class="go" ${a} title="${l}" aria-label="${l}">${t}</button>`;
+ return `<div class="gobar">${b('data-tree="1"','Family tree','See the family tree')}${b('data-all="1"','Full tree','Find on the full tree')}${p||NETREL.includes(k)?b('data-net="1"','Network','See on the network'):''}${p&&p.home?b('data-street="'+p.home.k+'"','Map','See where they lived on the map'):''}${p&&p.v.length?b('data-voys="1"','Voyages','See their voyages in the table'):''}</div>${PAGE[k]?`<p class="pglink"><a href="people/${PAGE[k]}.html">Page to share or print</a></p>`:''}`}
+function goVoys(){vFilter.ship='';vFilter.all=false;show('voy')}
+function goNet(){if(!PI[sel])$('#tFam').checked=true;nWhole=false;show('net');$('#netView').scrollIntoView({block:innerWidth>900?'start':'nearest'})}
+const goAll=()=>{if(cur!=='all'){mSkip=true;show('all');mSkip=false}};let mSkip=false;
+function solo(k){goAll();setView(true,HOME[cardFor(k)||k])}
+function full(k){goAll();setView(false,HOME[cardFor(k)||k],k)}
+function axis(){const t=$('#ascroll').scrollTop;document.querySelectorAll('#myears span').forEach(s=>s.style.top=((s.dataset.y-OY)*MZ-t)+'px')}
+function msize(){$('#msize').style.cssText=`width:${BW*MZ}px;height:${BH*MZ}px`;$('#mcanvas').style.transform=`scale(${MZ}) translate(${-OX}px,${-OY}px)`;$('#mcanvas').classList.toggle('far',MZ<.5);axis()}
+function mzoom(f,_x,_y,e){const sc=$('#ascroll'),r=sc.getBoundingClientRect(),px=e?e.clientX-r.left:sc.clientWidth/2,py=e?e.clientY-r.top:sc.clientHeight/2,z=Math.max(.25,Math.min(1.6,MZ*f)),cx=(sc.scrollLeft+px)/MZ,cy=(sc.scrollTop+py)/MZ;MZ=z;msize();sc.scrollLeft=cx*z-px;sc.scrollTop=cy*z-py;axis()}
+function centreOn(k,force){const c=cardFor(k);if(!c)return;if(HOME[c]!==mFam){if(mOnly)return setView(true,HOME[c]);mFam=HOME[c];famBar()}const m=MX[c],sc=$('#ascroll'),x=(m.x-OX)*MZ,y=(m.y-OY)*MZ,l=x-sc.scrollLeft,t=y-sc.scrollTop;
+ if(force||l<50||l+MS.w*MZ>sc.clientWidth-10||t<0||t+m.h*MZ>sc.clientHeight){sc.scrollLeft=x+MS.w/2*MZ-sc.clientWidth/2-20;sc.scrollTop=y+m.h/2*MZ-sc.clientHeight/(sel?2:4)}axis()}
+let mSeen=false;
+function drawAll(){if(!mDone)buildAll();if(mSkip)return;const k=sel&&GN[sel]?sel:null;
+ if(!mSeen)setView(innerWidth<900,HOME[cardFor(k||'382559137012')],k||'382559137012');else{highlight();if(k)centreOn(k)}}
+function litAll(){if(!mDone)return;const{nb,ed}=famPaths(sel,FADJ),cv=$('#mcanvas');cv.classList.toggle('dim',!!sel);
+ cv.querySelectorAll('.mc').forEach(e=>{e.classList.toggle('on',nb.has(e.dataset.c)||[...e.querySelectorAll('button')].some(b=>nb.has(b.dataset.k)&&!CARDOF[b.dataset.k]));e.querySelectorAll('button').forEach(b=>b.classList.toggle('me',b.dataset.k===sel))});
+ d3.selectAll('#mlines .mpar,#mlines .mwed').classed('on',d=>d.k.some(e=>ed.has(e)))}
+// ---------- network ----------
+// one person chosen: only the people they connect to, spaced so that no names touch. "Show everyone" draws the whole network.
+let netSim,nsvg,gN,nzoom,nWhole=false,netSel=null;
+const netName=k=>PI[k]?PI[k].n.replace(/^Sir /,'').split(' (')[0]:GN[k].n,netR=k=>PI[k]?4+Math.sqrt(PI[k].v.length)*1.1:4.5;
+function netLit(){const f=$('#tFam').checked,b=$('#tBiz').checked,{nb,ed}=f?famPaths(sel):{nb:new Set(sel?[sel]:[]),ed:new Set()};
+ if(sel&&PI[sel]&&b)partners(sel).forEach(x=>nb.add(x[0]));
+ const biz=b?DATA.business.filter(x=>x.a===sel||x.b===sel||(!PI[sel]&&nb.has(x.a)&&nb.has(x.b))):[];
+ return{nb,ed,biz}}
+let mctx;const twid=(t,s,it)=>{mctx=mctx||document.createElement('canvas').getContext('2d');mctx.font=(it?'italic ':'')+s+'px '+getComputedStyle(document.body).fontFamily;return mctx.measureText(t).width};
+// names sit under their circles; try several starting positions and keep the clearest
+function spread(N,L,w,h){const area=d3.sum(N,d=>d.bw*d.bh),V=Math.max(1,Math.sqrt(area*3.6/(w*h)),d3.max(N,d=>d.bw)*2.2/w),W=w*V,H=h*V;let best=null;
+ for(let s=0;s<14;s++){const n=N.map((d,i)=>({...d,x:W/2+Math.cos(i*2.4+s)*(30+i*9),y:H/2+Math.sin(i*2.4+s*1.7)*(30+i*7)})),l=L.map(e=>({...e}));
+  const hold=()=>n.forEach(d=>{d.x=Math.max(d.bw/2,Math.min(W-d.bw/2,d.x));d.y=Math.max(d.up,Math.min(H-d.dn,d.y))});
+  const part=f=>{let hit=0;for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++){const a=n[i],b=n[j],dx=b.x-a.x,ox=(a.bw+b.bw)/2-Math.abs(dx),dy=(b.y+(b.dn-b.up)/2)-(a.y+(a.dn-a.up)/2),oy=(a.bh+b.bh)/2-Math.abs(dy);
+    if(ox>0&&oy>0){hit++;if(ox/W<oy/H*.8){const m=ox/2*f*(dx<0?-1:1);a.x-=m;b.x+=m}else{const m=oy/2*f*(dy<0?-1:1);a.y-=m;b.y+=m}}}return hit};
+  const sim=d3.forceSimulation(n).force('link',d3.forceLink(l).id(d=>d.id).distance(d=>d.t==='f'?95:170).strength(d=>d.t==='f'?.55:.08)).force('charge',d3.forceManyBody().strength(-900)).force('x',d3.forceX(W/2).strength(.05)).force('y',d3.forceY(H/2).strength(.05*W/H)).stop();
+  for(let i=0;i<220;i++){sim.tick();if(i>60)part(.35);hold()}
+  let hits=1;for(let i=0;i<300&&hits;i++){hits=part(1.02);hold()}
+  // clearest = fewest crossings and fewest lines running through a name or a person
+  let c=hits*50;const X=(a,b,p,q)=>{const o=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);return o(a,b,p)*o(a,b,q)<0&&o(p,q,a)*o(p,q,b)<0};
+  l.forEach((e,i)=>{for(let j=i+1;j<l.length;j++){const f=l[j];if(X(e.source,e.target,f.source,f.target))c+=1}
+   n.forEach(d=>{if(d===e.source||d===e.target)return;const x0=d.x-d.bw/2+4,x1=d.x+d.bw/2-4,y0=d.y-d.up,y1=d.y+d.dn-3;if(X(e.source,e.target,{x:x0,y:y0},{x:x1,y:y1})||X(e.source,e.target,{x:x0,y:y1},{x:x1,y:y0}))c+=2.5})});
+  if(!best||c<best.c)best={c,n,l}}
+ return{...best,W,H}}
+function drawNet(){
+ const stay=netSel!==sel&&drawNet.whole&&nsvg?d3.zoomTransform(nsvg.node()):null;netSel=sel;
+ const wrap=$('#netView'),r=wrap.getBoundingClientRect(),w=r.width,h=r.height;if(!w)return;
+ nsvg=d3.select('#netSvg');nsvg.selectAll('*').remove();gN=nsvg.append('g');
+ const fam=$('#tFam').checked,rel1=sel&&!PI[sel],here=sel&&(PI[sel]||(fam&&NETREL.includes(sel))),foc=here&&!nWhole,lit=here&&!foc?netLit():null;drawNet.whole=!foc;
+ $('#nall').hidden=!here;$('#nall').setAttribute('aria-pressed',!foc);$('#nmsg').textContent=rel1&&!here?(NETREL.includes(sel)?`Tick Family to see ${GN[sel].n}.`:`${GN[sel].n} is only on the family tree.`):'';
+ nzoom=d3.zoom().scaleExtent([.3,6]).on('zoom',e=>gN.attr('transform',e.transform));nsvg.call(nzoom);
+ let nodes,bl,fl,fit;
+ if(foc){const{nb,ed,biz}=netLit(),ids=[...nb],cnt=d3.rollup(ids,v=>v.length,netName),wide=innerWidth>760,fs=wide?14:12.5,top=wide?92:58,W=w-24-(wide?52:0),H=h-top-(wide?14:64);
+  const N=ids.map(id=>{const t=netName(id),two=cnt.get(t)>1?(PI[id]?life(PI[id]):GN[id].l||''):'',rr=netR(id),me=id===sel,f=me?fs+2:fs,tw=Math.max(twid(t,f,!PI[id])*(me?1.08:1),two?twid(two,fs-2.5):0);return{id,p:PI[id]||{n:t,v:[],fam:''},rel:!PI[id],t,two,r:rr,f,bw:Math.max(tw,2*rr)+14,up:rr+4,dn:rr+f+5+(two?fs-1:0),bh:2*rr+f+9+(two?fs-1:0)}});
+  const L=NETE.filter(([a,b])=>ed.has(ekey(a,b))&&nb.has(a)&&nb.has(b)).map(([a,b,t])=>({source:a,target:b,t:'f',close:t==='c'})).concat(biz.map(x=>({source:x.a,target:x.b,t:'b',n:x.n})));
+  const s=spread(N,L,W,H);nodes=s.n;fl=s.l.filter(e=>e.t==='f');bl=s.l.filter(e=>e.t==='b');
+  const x0=d3.min(nodes,d=>d.x-d.bw/2),x1=d3.max(nodes,d=>d.x+d.bw/2),y0=d3.min(nodes,d=>d.y-d.up),y1=d3.max(nodes,d=>d.y+d.dn),k=Math.min(1.25,W/(x1-x0),H/(y1-y0));
+  fit=d3.zoomIdentity.translate(12+W/2-k*(x0+x1)/2,top+H/2-k*(y0+y1)/2).scale(k);
+ }else{
+  nodes=P.map(p=>({id:p.id,p})).concat(fam?NETREL.map(k=>({id:k,p:{n:GN[k].n,label:GN[k].n,v:[],fam:''},rel:1})):[]);
+  fl=fam?NETE.map(([a,b,t])=>({source:a,target:b,t:'f',close:t==='c'})):[];bl=$('#tBiz').checked?DATA.business.map(x=>({source:x.a,target:x.b,t:'b',n:x.n})):[];
+  netSim=d3.forceSimulation(nodes).force('link',d3.forceLink(bl.concat(fl)).id(d=>d.id).distance(d=>d.t==='f'?(d.close?46:34):130).strength(d=>d.t==='f'?.8:Math.min(.3,d.n/80)))
+   .force('charge',d3.forceManyBody().strength(d=>d.rel?-130:-290)).force('x',d3.forceX(w/2).strength(.075)).force('y',d3.forceY(h/2).strength(d=>d.rel?.045:.072))
+   .force('col',d3.forceCollide(d=>(d.rel?9:13)+Math.sqrt(d.p.v.length)*1.4)).stop();
+  for(let i=0;i<500;i++)netSim.tick()}
+ gN.append('g').selectAll('line').data(bl).join('line').attr('class','bl').attr('stroke-width',d=>Math.min(9,1.3+d.n/6)).attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y).append('title').text(d=>`${d.source.p.n} and ${d.target.p.n}: ${d.n} voyage${d.n===1?'':'s'} together`);
+ gN.append('g').selectAll('line').data(fl).join('line').attr('class',d=>'fl'+(d.close?'':' m')).attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+ const g=gN.append('g').selectAll('g').data(nodes).join('g').attr('class',d=>'gn'+(d.rel?' rl':'')).attr('transform',d=>`translate(${d.x},${d.y})`);
+ g.append('circle').attr('r',d=>foc?d.r:d.rel?3.6:netR(d.id)).attr('fill',d=>d.rel?'var(--paper)':fcol(d.p.fam));
+ // point at or near a dot for the name; click it to choose that person
+ const tip=$('#ntip'),R=d=>+g.nodes()[d.i].firstChild.getAttribute('r');nodes.forEach((d,i)=>d.i=i);tip.hidden=true;
+ const near=e=>{const z=d3.zoomTransform(nsvg.node()).k,[x,y]=d3.pointer(e,gN.node());let b=null,m=13;nodes.forEach(d=>{const q=Math.max(0,Math.hypot(d.x-x,d.y-y)-R(d))*z;if(q<m||(q===m&&!b)){m=q;b=d}});return b};
+ let tw8=null,at=null;const hide=()=>{clearTimeout(tw8);at=null;tip.hidden=true;nsvg.style('cursor',null);g.classed('hov',false)};
+ nzoom.on('start.tip',hide);
+ nsvg.on('pointermove.tip',e=>{const d=e.buttons||e.pointerType==='touch'?null:near(e);if(!d)return hide();
+  if(d===at)return;hide();at=d;g.classed('hov',q=>q===d);nsvg.style('cursor','pointer');
+  // only a dot with no name showing gets a label, and only once the pointer rests on it
+  const el=g.nodes()[d.i].querySelector('text');if(foc||(el&&!el.classList.contains('hid')))return;
+  tw8=setTimeout(()=>{tip.textContent=d.p.n;tip.hidden=false;const t=d3.zoomTransform(nsvg.node()),X=t.applyX(d.x),Y=t.applyY(d.y),q=R(d)*t.k+6,tw=tip.offsetWidth,th=tip.offsetHeight;
+   tip.style.left=Math.max(6,Math.min(w-tw-6,X-tw/2))+'px';tip.style.top=(Y-q-th<6?Y+q:Y-q-th)+'px'},350)}).on('pointerleave.tip',hide).on('click.pick',e=>{const d=near(e);if(d){hide();if(!foc)nWhole=true;pick(d.id)}});
+ gN.classed('foc',!!foc).classed('dim',!!lit);
+ // everyone: the chosen person and their connections stand out, the rest are faded but can still be clicked
+ if(lit){const bk=new Set(lit.biz.map(x=>ekey(x.a,x.b)));g.classed('on',d=>lit.nb.has(d.id)).filter(d=>lit.nb.has(d.id)).raise();
+  gN.selectAll('line.bl').classed('on',d=>bk.has(ekey(d.source.id,d.target.id))).filter('.on').raise();gN.selectAll('line.fl').classed('on',d=>lit.ed.has(ekey(d.source.id,d.target.id)))}
+ if(foc){g.append('text').attr('text-anchor','middle').attr('y',d=>d.r+d.f).style('font-size',d=>d.f+'px').text(d=>d.t);g.filter(d=>d.two).append('text').attr('class','ny').attr('text-anchor','middle').attr('y',d=>d.r+d.f*2-1).style('font-size',d=>d.f-2.5+'px').text(d=>d.two)}
+ else{const bb=gN.node().getBBox(),k=Math.min(1.4,(innerWidth>760?.92:.76)*Math.min(w/bb.width,h/bb.height));fit=d3.zoomIdentity.translate(w/2-k*(bb.x+bb.width/2),h/2+16-k*(bb.y+bb.height/2)).scale(k);
+  // whole network: biggest traders are named first; a name with no room is left off until you point at it or zoom in
+  // dots and lines grow more slowly than the gaps between them, so zooming in makes room for names
+  const names=()=>{const z=d3.zoomTransform(nsvg.node()).k,s=Math.min(1,Math.pow(fit.k/z,.7));g.select('circle').attr('r',d=>(d.rel?3.6:netR(d.id))*s).style('stroke-width',d=>(d.id===sel?2.5:1.6)*s);
+   gN.selectAll('line.bl').attr('stroke-width',d=>Math.min(9,1.3+d.n/6)*s);gN.selectAll('line.fl').style('stroke-width',1.8*s).style('stroke-dasharray',d=>d.close?null:5*s+' '+4*s);
+   const used=nodes.map(d=>({d,x0:d.x*z-4,x1:d.x*z+4,y0:d.y*z-4,y1:d.y*z+4}));
+   g.selectAll('text').remove();const el=g.nodes();
+   nodes.map((d,i)=>[d,i]).filter(([d])=>!d.rel||d.id===sel||(lit&&lit.nb.has(d.id))||z>fit.k*1.35).sort((a,b)=>(b[0].id===sel)-(a[0].id===sel)||(lit?lit.nb.has(b[0].id)-lit.nb.has(a[0].id):0)||!!a[0].rel-!!b[0].rel||b[0].p.v.length-a[0].p.v.length).forEach(([d,i])=>{const t=netName(d.id),f=12.5,tw=twid(t,f,d.rel)*(lit&&lit.nb.has(d.id)?1.09:1),q=(d.rel?3.6:netR(d.id))*z*s,X=d.x*z,Y=d.y*z;
+    const o=[[X-tw/2,Y-q-5],[X-tw/2,Y+q+f],[X+q+4,Y+4],[X-q-4-tw,Y+4]].find(([x,y])=>!used.some(u=>u.d!==d&&x<u.x1+3&&x+tw>u.x0-3&&y-f+2<u.y1&&y+3>u.y0))||(d.id===sel?[X-tw/2,Y-q-5]:null);
+    if(o)used.push({d,x0:o[0],x1:o[0]+tw,y0:o[1]-f+2,y1:o[1]+3});const[x,y]=o||[X-tw/2,Y-q-5];
+    d3.select(el[i]).append('text').attr('class',o?'':'hid').attr('x',(x-X)/z).attr('y',(y-Y)/z).style('font-size',f/z+'px').style('stroke-width',3.5/z).text(t)})};
+  let lz=0;nzoom.on('zoom',e=>{gN.attr('transform',e.transform);if(Math.abs(e.transform.k/lz-1)>.04){lz=e.transform.k;names()}})}
+ nsvg.call(nzoom.transform,stay&&!foc?stay:fit);nsvg.on('dblclick.zoom',null);drawNet.fit=fit;
+ highlight();}
+$('#tFam').onchange=$('#tBiz').onchange=drawNet;
+$('#nall').onclick=()=>{nWhole=!nWhole;drawNet()};
+document.querySelectorAll('[data-nz]').forEach(b=>b.onclick=()=>{const z=+b.dataset.nz;if(!z)nsvg.transition().call(nzoom.transform,drawNet.fit);else nsvg.transition().call(nzoom.scaleBy,z)});
+function highlight(){
+ if(cur==='net'&&gN){if(netSel!==sel)drawNet();else gN.selectAll('.gn').classed('me',d=>d.id===sel)}
+ if(cur==='all')litAll();
+ document.querySelectorAll('#rcards .stc button').forEach(b=>b.classList.toggle('sel',b.dataset.p===sel));if(cur==='map')hotG(null);
+ if(cur==='map'){hot(sel&&PI[sel]&&PI[sel].home?PI[sel].home.k:null)}
+ document.querySelectorAll('.stc button').forEach(b=>b.classList.toggle('sel',b.dataset.p===sel));}
+// ---------- voyages ----------
+const vFilter={p:'',ship:'',from:1690,to:1810,sort:'y'};
+function drawVoy(){
+ const el=$('#voyView');
+ const opts=[...P].sort((a,b)=>a.label.localeCompare(b.label)).map(p=>`<option value="${p.id}" ${p.id===vFilter.p?'selected':''}>${esc(p.label)}</option>`).join('');
+ let ids=Object.keys(VO);
+ if(vFilter.p)ids=PI[vFilter.p].v.slice();
+ if(vFilter.ship)ids=ids.filter(v=>VO[v][0]===vFilter.ship);
+ ids=ids.filter(v=>VO[v][1]>=vFilter.from&&VO[v][1]<=vFilter.to);
+ const key={y:v=>VO[v][1],e:v=>-(VO[v][4]||0),s:v=>VO[v][0]}[vFilter.sort];
+ ids.sort((a,b)=>d3.ascending(key(a),key(b))||d3.ascending(VO[a][1],VO[b][1]));
+ const dec=d3.rollup(ids,vs=>d3.sum(vs,v=>VO[v][4]||0),v=>Math.floor(VO[v][1]/10)*10);
+ const decs=d3.range(1690,1810,10),mx=d3.max(decs,d=>dec.get(d)||0)||1;
+ const tE=d3.sum(ids,v=>VO[v][4]||0);
+ el.innerHTML=`<div class="vctl"><label>Trader <select id="vp"><option value="">All traders</option>${opts}</select></label>
+  ${vFilter.ship?`<span class="chip">Ship: ${esc(vFilter.ship)} <button class="lnk" id="vsx">clear</button></span>`:''}
+  <label>From <input id="vf" type="number" min="1690" max="1810" step="1" value="${vFilter.from}" style="width:90px"></label><label>to <input id="vt" type="number" min="1690" max="1810" value="${vFilter.to}" style="width:90px"></label></div>
+  <div class="note">${fmt(ids.length)} voyage${ids.length===1?'':'s'}${vFilter.p?' by '+esc(PI[vFilter.p].label)+'. Choose “All traders” to see everyone’s. They':', which'} carried an estimated ${fmt(tE)} people from Africa. About ${fmt(lost(ids))} died before landing. Bars show people embarked in each decade.</div>
+  <div class="hist">${decs.map(d=>{const n=dec.get(d)||0;return `<div style="height:${n/mx*100}%" title="${d}s: ${fmt(n)} people embarked">${n?`<span>${n>=1000?Math.round(n/1000)+'k':n}</span>`:''}</div>`}).join('')}</div>
+  <div class="hlab">${decs.map(d=>`<span>${d%20?'':d}</span>`).join('')}</div>
+  <table class="vt"><thead><tr><th data-s="y">Year</th><th data-s="s">Ship</th><th>From Africa</th><th>To</th><th data-s="e" class="n">Embarked</th><th class="n">Landed</th><th>Traders</th><th></th></tr></thead><tbody>
+  ${ids.slice(0,400).map(v=>{const x=VO[v];return `<tr><td class="yr">${x[1]}</td><td>${esc(x[0])}</td><td>${esc(x[6])}</td><td>${esc(x[7])}</td><td class="n">${x[4]?fmt(x[4]):''}</td><td class="n">${x[5]?fmt(x[5]):''}</td><td class="who">${(ON[v]||[]).map(o=>`<button class="lnk" data-p="${o}">${esc(PI[o].label)}</button>`).join(', ')}</td><td><a href="${svURL(v)}" target="_blank" rel="noopener">#${v}</a></td></tr>`}).join('')}
+  </tbody></table>${ids.length>400?`<p class="note">Showing the first 400 of ${fmt(ids.length)}. Narrow the years or choose a trader to see the rest.</p>`:''}
+  <div class="notes"><p>Voyage data: SlaveVoyages, Trans-Atlantic Slave Trade Database (slavevoyages.org). Numbers embarked and landed are the database’s estimates, licensed CC BY-NC 3.0. Only voyages from Liverpool that began by 1807 are shown.</p></div>`;
+ $('#vp').onchange=e=>{vFilter.p=e.target.value;vFilter.all=!vFilter.p;if(vFilter.p)pick(vFilter.p);drawVoy()};
+ $('#vf').onchange=e=>{vFilter.from=+e.target.value;drawVoy()};$('#vt').onchange=e=>{vFilter.to=+e.target.value;drawVoy()};
+ const sx=$('#vsx');if(sx)sx.onclick=()=>{vFilter.ship='';drawVoy()};
+ el.querySelectorAll('th[data-s]').forEach(t=>t.onclick=()=>{vFilter.sort=t.dataset.s;drawVoy()});
+ bindGo(el);}
+// ---------- A to Z ----------
+function drawAZ(){
+ const g=d3.groups(P,p=>FAMS.includes(p.fam)?p.fam:'Other families').sort((a,b)=>(a[0]==='Other families')-(b[0]==='Other families')||d3.descending(d3.sum(a[1],p=>p.v.length),d3.sum(b[1],p=>p.v.length)));
+ $('#azView').innerHTML=`<p class="note">Grouped by family, the largest by number of voyages first. Women appear under their married or maiden name as recorded.</p><div class="azcols">${g.map(([f,ps])=>`<div class="fam"><h3><span class="fdot" style="background:${fcol(f)}"></span>${esc(f)}</h3><ul>${ps.sort((a,b)=>(a.b||0)-(b.b||0)).map(p=>`<li><button class="lnk" data-p="${p.id}">${esc(p.n)}</button> <small>${life(p)} · ${p.v.length} voyages</small></li>`).join('')}</ul></div>`).join('')}</div>`;
+ bindGo($('#azView'));}
+// ---------- start ----------
+window.addEventListener('resize',()=>{if(cur==='map')drawMap();if(cur==='net')drawNet();if(cur==='all'&&sel)centreOn(sel)});
+const hs=decodeURIComponent(location.hash.slice(1)).split('/');if(hs[0]==='tree')hs[0]='all';
+welcome();show(VIEWS[hs[0]]?hs[0]:'map');// everyone starts on Bryan Blundell unless the link names someone else
+{const k=PI[hs[1]]||GN[hs[1]]?hs[1]:'382559137012';pick(k);if(cur==='all')centreOn(k,1);if(cur==='voy')show('voy')}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50ad4c76dd9146de8ef9f88a80dfe9ea"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
